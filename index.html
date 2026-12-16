@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>嫻嫻沒事</title>
 <meta name="theme-color" content="#000000">
-<meta name="version" content="standalone10">
+<meta name="version" content="standalone11">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v2.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v2.svg">
@@ -88,7 +88,7 @@ var CATS=[
 ["FB","https://www.facebook.com/"],
 ["IG","https://www.instagram.com/"],
 ["threads","https://www.threads.net/web/"],
-["肉丸threads","https://www.threads.com/@rouwan_yellow_soso"],
+["三狗脆","https://www.threads.com/@rouwan_yellow_soso"],
 ["Dcard","https://www.dcard.tw/f/teacher?tab=latest"],
 ["FB紀錄","https://www.facebook.com/wii687657/allactivity?privacy_source=activity_log_top_menu&entry_point=www_top_menu_button"],
 ["朱官","https://chu2019.com/"],
@@ -119,6 +119,7 @@ var CATS=[
 ["肉丸可樂","https://www.youtube.com/watch?v=If6_6rcQpr0"]
 ]},
 {name:"AI工具",color:"#c39bff",bg:"#c3a6e8",head:"#6a2fc0",links:[
+["Muse","https://muse.ai"],
 ["Gemini","https://gemini.google.com/u/2/app?pageId=none"],
 ["GPT","https://chat.openai.com/chat"],
 ["claude","https://claude.ai/chat/4ac4d937-119c-4870-a6d2-332b970cda85"],
@@ -268,6 +269,7 @@ var CATS=[
 ["號碼","http://www.st-55.com.tw/index8.asp?no=5"]
 ]},
 {name:"姓名學",color:"#f28fd6",bg:"#eaa6d9",head:"#a81e8f",links:[
+["難字","http://g.udn.com.tw/upfiles/B_YR/yrmmr2004/PSN_PHOTO/570/f_19765570_1.jpg"],
 ["建議名","http://www.name104.com/naming.php#.YQFjt44zZPY"],
 ["三才五格","http://www.name104.com/"],
 ["十神姓名","http://www.myfate.com.tw/setName/setName00.asp"],
@@ -281,7 +283,6 @@ var CATS=[
 ["字音","https://www.cns11643.gov.tw/search.jsp?ID=1"],
 ["字畫","http://name.longwin.com.tw/nos.php"],
 ["字庫","http://www.dk101.com/Discuz/viewthread.php?tid=94794"],
-["難字","http://g.udn.com.tw/upfiles/B_YR/yrmmr2004/PSN_PHOTO/570/f_19765570_1.jpg"],
 ["成語","http://chengyu.t086.com/"]
 ]}
 ];
@@ -295,7 +296,7 @@ var OLD_NAMES="FB|IG|threads|Dcard|FB紀錄|矮房子|朱官|小朱脆|小朱首
 var OLD_CATS=["社群部落格", "影音娛樂", "AI工具", "3C工具", "設計繪圖", "學校教育", "金融銀行", "繳費政府", "購物生活", "天氣曆法", "五行命理", "姓名學"];
 function itemKey(it){return it.name+"|"+it.url;}
 var byKey={};ALL.forEach(function(it){byKey[itemKey(it)]=it;});
-var XM_RENAMED={"羅東衛生所|https://luo.ilshb.gov.tw/":"衛生所|https://luo.ilshb.gov.tw/","肉丸愛店|https://soso20261213.github.io/yilan-restaurants/":"米克聚|https://soso20261213.github.io/yilan-restaurants/","肉丸|https://www.youtube.com/watch?v=If6_6rcQpr0":"肉丸可樂|https://www.youtube.com/watch?v=If6_6rcQpr0"};
+var XM_RENAMED={"羅東衛生所|https://luo.ilshb.gov.tw/":"衛生所|https://luo.ilshb.gov.tw/","肉丸愛店|https://soso20261213.github.io/yilan-restaurants/":"米克聚|https://soso20261213.github.io/yilan-restaurants/","肉丸|https://www.youtube.com/watch?v=If6_6rcQpr0":"肉丸可樂|https://www.youtube.com/watch?v=If6_6rcQpr0","肉丸threads|https://www.threads.com/@rouwan_yellow_soso":"三狗脆|https://www.threads.com/@rouwan_yellow_soso"};
 function migrateIds(list){
   var out=[];
   list.forEach(function(v){
@@ -447,7 +448,7 @@ if(selectBtn)selectBtn.addEventListener("click",selectAllCode);
 if(codeBox)codeBox.addEventListener("click",selectAllCode);
 })();
 </script>
-<div class="xm-version">standalone10</div>
+<div class="xm-version">standalone11</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
