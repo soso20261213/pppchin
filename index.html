@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>嫻嫻沒事</title>
 <meta name="theme-color" content="#000000">
-<meta name="version" content="standalone4">
+<meta name="version" content="standalone5">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v2.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v2.svg">
@@ -35,7 +35,7 @@
 #xm-root .xm-recentlabel{font-size:12.5px;color:var(--xm-sub);font-weight:700;margin-right:2px}
 #xm-root .xm-recentrow .xm-item{flex:0 0 88px}
 #xm-root .xm-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--xm-line);border-radius:10px;background:#000;margin-bottom:14px}
-#xm-root table.xm-cols{border-collapse:collapse;table-layout:fixed;width:100%;min-width:1232px;background:#000}
+#xm-root table.xm-cols{border-collapse:collapse;table-layout:fixed;width:100%;min-width:1056px;background:#000}
 #xm-root .xm-cols th,#xm-root .xm-cols td{border:1px solid #26262b;padding:2px;vertical-align:top}
 #xm-root .xm-cols th{color:#fff;font-size:14px;font-weight:800;letter-spacing:.5px;line-height:1.25;padding:6px 2px 5px;text-align:center;word-break:break-all}
 #xm-root .xm-colcount{display:block;font-size:10px;font-weight:700;opacity:.85;letter-spacing:0}
@@ -223,7 +223,10 @@ var CATS=[
 ["勞健保","http://www.bli.gov.tw/"],
 ["勞保印單","http://www.bli.gov.tw/sub.aspx?a=LFZyGrSxiho="],
 ["郵件查詢","http://postserv.post.gov.tw/pstmail/main_mail.html?targetTxn=EB500100"],
-["郵遞區號","http://www.easytravel.com.tw/postid_search.asp"]
+["郵遞區號","http://www.easytravel.com.tw/postid_search.asp"],
+["宜蘭實價","https://house.e-land.gov.tw/map/#/"],
+["實價登錄","https://evertrust.yungching.com.tw/regionall/%E5%AE%9C%E8%98%AD%E7%B8%A3/%E4%BA%A4%E6%98%93%E7%99%BB%E9%8C%84?d=0&t=&a=&c=&l=1&s=1"],
+["查地籍圖","https://easymap.land.moi.gov.tw/P02/Index"]
 ]},
 {name:"購物生活",color:"#ff8a5c",bg:"#b34a2e",links:[
 ["蝦皮小米","https://shopee.tw/xiaomi.tw"],
@@ -233,18 +236,11 @@ var CATS=[
 ["好市多","https://www.costco.com.tw/"],
 ["賣貨便","https://myship.7-11.com.tw/Home"],
 ["肉丸愛店","https://soso20261213.github.io/yilan-restaurants/"],
-["矮房子","https://www.facebook.com/privacy/consent/gdp/?params%5Bapp_id%5D=227581108147337&params%5Bkid_directed_site%5D=false&params%5Blogger_id%5D=%2295896bd9-c14a-4a5c-9b26-92da092a6d4b%22&params%5Bnext%5D=%22confirm%22&params%5Bredirect_uri%5D=%22https%3A%5C%2F%5C%2Filan-admin.littlehouse.shop%5C%2Ffacebook%5C%2Fapi%5C%2Flogin%22&params%5Breturn_scopes%5D=false&params%5Bscope%5D=%5B%22public_profile%22%2C%22email%22%5D&params%5Bstate%5D=%22prod_ilan%22&params%5Bsteps%5D=%7B%7D&params%5Btp%5D=%22unspecified%22&params%5Bcui_gk%5D=%22%5BPASS%5D%3A%22&params%5Bis_limited_login_shim%5D=false&source=gdp_delegated"]
-]},
-{name:"醫療",color:"#ff9a9a",bg:"#9e2b25",links:[
+["矮房子","https://www.facebook.com/privacy/consent/gdp/?params%5Bapp_id%5D=227581108147337&params%5Bkid_directed_site%5D=false&params%5Blogger_id%5D=%2295896bd9-c14a-4a5c-9b26-92da092a6d4b%22&params%5Bnext%5D=%22confirm%22&params%5Bredirect_uri%5D=%22https%3A%5C%2F%5C%2Filan-admin.littlehouse.shop%5C%2Ffacebook%5C%2Fapi%5C%2Flogin%22&params%5Breturn_scopes%5D=false&params%5Bscope%5D=%5B%22public_profile%22%2C%22email%22%5D&params%5Bstate%5D=%22prod_ilan%22&params%5Bsteps%5D=%7B%7D&params%5Btp%5D=%22unspecified%22&params%5Bcui_gk%5D=%22%5BPASS%5D%3A%22&params%5Bis_limited_login_shim%5D=false&source=gdp_delegated"],
 ["博愛看診","https://www.pohai.org.tw/register_vist_search.php#sidebar_3"],
 ["衛生所","https://luo.ilshb.gov.tw/"],
 ["醫貶","http://yibian.hopto.org/"],
 ["超慢跑","https://www.youtube.com/watch?v=1tg1QeLEiow"]
-]},
-{name:"房地產",color:"#cfcfcf",bg:"#616161",links:[
-["宜蘭實價","https://house.e-land.gov.tw/map/#/"],
-["實價登錄","https://evertrust.yungching.com.tw/regionall/%E5%AE%9C%E8%98%AD%E7%B8%A3/%E4%BA%A4%E6%98%93%E7%99%BB%E9%8C%84?d=0&t=&a=&c=&l=1&s=1"],
-["查地籍圖","https://easymap.land.moi.gov.tw/P02/Index"]
 ]},
 {name:"天氣曆法",color:"#5cc8ff",bg:"#3f51a0",links:[
 ["雷達回撥","https://www.cwa.gov.tw/V8/C/W/OBS_Radar.html"],
@@ -442,7 +438,7 @@ if(selectBtn)selectBtn.addEventListener("click",selectAllCode);
 if(codeBox)codeBox.addEventListener("click",selectAllCode);
 })();
 </script>
-<div class="xm-version">standalone4</div>
+<div class="xm-version">standalone5</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
