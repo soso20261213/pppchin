@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>嫻嫻沒事</title>
 <meta name="theme-color" content="#000000">
-<meta name="version" content="standalone8">
+<meta name="version" content="standalone9">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v2.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v2.svg">
@@ -88,6 +88,7 @@ var CATS=[
 ["FB","https://www.facebook.com/"],
 ["IG","https://www.instagram.com/"],
 ["threads","https://www.threads.net/web/"],
+["肉丸threads","https://www.threads.com/@rouwan_yellow_soso"],
 ["Dcard","https://www.dcard.tw/f/teacher?tab=latest"],
 ["FB紀錄","https://www.facebook.com/wii687657/allactivity?privacy_source=activity_log_top_menu&entry_point=www_top_menu_button"],
 ["朱官","https://chu2019.com/"],
@@ -115,7 +116,7 @@ var CATS=[
 ["聽歌","https://www.mixerbox.com/page/featuredPlaylists"],
 ["MB3","https://www.mixerbox.com/page/featuredPlaylists","同\u300c聽歌\u300d"],
 ["老歌","http://m.9ku.com/laoge/"],
-["肉丸","https://www.youtube.com/watch?v=If6_6rcQpr0"]
+["肉丸可樂","https://www.youtube.com/watch?v=If6_6rcQpr0"]
 ]},
 {name:"AI工具",color:"#c39bff",bg:"#c3a6e8",head:"#6a2fc0",links:[
 ["Gemini","https://gemini.google.com/u/2/app?pageId=none"],
@@ -208,7 +209,8 @@ var CATS=[
 ["股東e服務","https://stockservices.tdcc.com.tw/evote/index.html"],
 ["利息計算","https://ebank.taipeifubon.com.tw/B2C/cfhqu/cfhqu018/CFHQU018_Home.faces?menuId=CFH0603&showLogin=true&popupMode=false&popupMode=false&frameMode=false&frameMode=false"],
 ["各類試算","https://www.skyman.url.tw/caculate.htm"],
-["薪資試算","https://www.skyman.url.tw/caculate.htm","同\u300c各類試算\u300d"]
+["薪資試算","https://www.skyman.url.tw/caculate.htm","同\u300c各類試算\u300d"],
+["日圓匯率","https://www.esunbank.com/zh-tw/personal/deposit/rate/forex/foreign-exchange-rates?currency=jpy"]
 ]},
 {name:"繳費政府",color:"#aee65a",bg:"#c4e29a",head:"#4c7a00",links:[
 ["電費","https://service.taipower.com.tw/ebpps2/login"],
@@ -293,7 +295,7 @@ var OLD_NAMES="FB|IG|threads|Dcard|FB紀錄|矮房子|朱官|小朱脆|小朱首
 var OLD_CATS=["社群部落格", "影音娛樂", "AI工具", "3C工具", "設計繪圖", "學校教育", "金融銀行", "繳費政府", "購物生活", "天氣曆法", "五行命理", "姓名學"];
 function itemKey(it){return it.name+"|"+it.url;}
 var byKey={};ALL.forEach(function(it){byKey[itemKey(it)]=it;});
-var XM_RENAMED={"羅東衛生所|https://luo.ilshb.gov.tw/":"衛生所|https://luo.ilshb.gov.tw/","肉丸愛店|https://soso20261213.github.io/yilan-restaurants/":"米克聚|https://soso20261213.github.io/yilan-restaurants/"};
+var XM_RENAMED={"羅東衛生所|https://luo.ilshb.gov.tw/":"衛生所|https://luo.ilshb.gov.tw/","肉丸愛店|https://soso20261213.github.io/yilan-restaurants/":"米克聚|https://soso20261213.github.io/yilan-restaurants/","肉丸|https://www.youtube.com/watch?v=If6_6rcQpr0":"肉丸可樂|https://www.youtube.com/watch?v=If6_6rcQpr0"};
 function migrateIds(list){
   var out=[];
   list.forEach(function(v){
@@ -330,7 +332,7 @@ if(!xmMigrated){
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
 function host(u){try{return new URL(u).hostname;}catch(e){return "";}}
 var byName={};ALL.forEach(function(it){(byName[it.name]=byName[it.name]||[]).push(it);});
-var XM_OLD_EXTRA={"訂單程":"http://railway.hinet.net/","信用卡付":"https://ticket.chinatrust.com.tw/railway/index.php","肉丸愛店":"https://soso20261213.github.io/yilan-restaurants/","圖":"https://unsplash.com/"};
+var XM_OLD_EXTRA={"訂單程":"http://railway.hinet.net/","信用卡付":"https://ticket.chinatrust.com.tw/railway/index.php","肉丸愛店":"https://soso20261213.github.io/yilan-restaurants/","圖":"https://unsplash.com/","肉丸":"https://www.youtube.com/watch?v=If6_6rcQpr0"};
 function origLink(token){
   var parts=token.split("#"),list=byName[parts[0]]||[],it=list[parts[1]?+parts[1]-1:0];
   if(!it&&XM_OLD_EXTRA[parts[0]])return '<a href="'+esc(XM_OLD_EXTRA[parts[0]])+'" target="_blank" rel="noopener">'+esc(parts[0])+'</a>';
@@ -445,7 +447,7 @@ if(selectBtn)selectBtn.addEventListener("click",selectAllCode);
 if(codeBox)codeBox.addEventListener("click",selectAllCode);
 })();
 </script>
-<div class="xm-version">standalone8</div>
+<div class="xm-version">standalone9</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
