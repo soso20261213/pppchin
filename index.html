@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>嫻嫻沒事</title>
 <meta name="theme-color" content="#000000">
-<meta name="version" content="standalone14">
+<meta name="version" content="standalone15">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v2.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v2.svg">
@@ -36,7 +36,7 @@
 #xm-root .xm-recentlabel{font-size:12.5px;color:var(--xm-sub);font-weight:700;margin-right:2px}
 #xm-root .xm-recentrow .xm-item{flex:0 0 88px}
 #xm-root .xm-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--xm-line);border-radius:10px;background:#000;margin-bottom:14px}
-#xm-root table.xm-cols{border-collapse:collapse;table-layout:fixed;width:100%;min-width:1056px;background:#000}
+#xm-root table.xm-cols{border-collapse:collapse;table-layout:fixed;width:100%;min-width:1144px;background:#000}
 #xm-root .xm-cols th,#xm-root .xm-cols td{border:1px solid #26262b;padding:2px;vertical-align:top}
 #xm-root .xm-cols th{color:#fff;font-size:14px;font-weight:800;letter-spacing:.5px;line-height:1.25;padding:6px 2px 5px;text-align:center;word-break:break-all}
 #xm-root .xm-colcount{display:block;font-size:10px;font-weight:700;opacity:.85;letter-spacing:0}
@@ -118,9 +118,17 @@ var CATS=[
 ["老歌","http://m.9ku.com/laoge/"],
 ["肉丸可樂","https://www.youtube.com/watch?v=If6_6rcQpr0"]
 ]},
-{name:"金融銀行",color:"#4db8ff",bg:"#74b7dd",head:"#0b4f9e",links:[
+{name:"金融",color:"#7fdcff",bg:"#a5dcf5",head:"#1a8fc7",links:[
 ["夜盤","https://www.cmoney.tw/forum/futures/TXF1?s=p"],
 ["日圓匯率","https://www.esunbank.com/zh-tw/personal/deposit/rate/forex/foreign-exchange-rates?currency=jpy"],
+["富邦人壽","https://me.fubonlife.com.tw/B01001040000_Login.view"],
+["國泰人壽","https://www.cathaylife.com.tw/ocauth/OCWeb/servlet/HttpDispatcher/OCTxBean/execute?ACTION_NAME=OCC1_0310&METHOD_NAME=initData"],
+["股東e服務","https://stockservices.tdcc.com.tw/evote/index.html"],
+["利息計算","https://ebank.taipeifubon.com.tw/B2C/cfhqu/cfhqu018/CFHQU018_Home.faces?menuId=CFH0603&showLogin=true&popupMode=false&popupMode=false&frameMode=false&frameMode=false"],
+["各類試算","https://www.skyman.url.tw/caculate.htm"],
+["薪資試算","https://www.skyman.url.tw/caculate.htm","同\u300c各類試算\u300d"]
+]},
+{name:"銀行",color:"#4db8ff",bg:"#74b7dd",head:"#0b4f9e",links:[
 ["陽信","https://www.esunnybank.com.tw/sunnyNBWeb/"],
 ["聯邦","https://card.ubot.com.tw/eCard/dspIndex.aspx"],
 ["元大","https://ebank.yuantabank.com.tw/loginmain1.htm"],
@@ -131,13 +139,7 @@ var CATS=[
 ["富邦卡","https://ebank.taipeifubon.com.tw/ibank/html/pages/jsp/home.jsp?menu=0"],
 ["銀行代碼","http://twtc.inbegin.com/html/ezcatfiles/main/img/img/48397/bank.html"],
 ["郵局查款","https://ipost.post.gov.tw/web/CSController"],
-["郵局轉帳","https://webatm.post.gov.tw/postatm/index.jsp?_portal=login?1="],
-["富邦人壽","https://me.fubonlife.com.tw/B01001040000_Login.view"],
-["國泰人壽","https://www.cathaylife.com.tw/ocauth/OCWeb/servlet/HttpDispatcher/OCTxBean/execute?ACTION_NAME=OCC1_0310&METHOD_NAME=initData"],
-["股東e服務","https://stockservices.tdcc.com.tw/evote/index.html"],
-["利息計算","https://ebank.taipeifubon.com.tw/B2C/cfhqu/cfhqu018/CFHQU018_Home.faces?menuId=CFH0603&showLogin=true&popupMode=false&popupMode=false&frameMode=false&frameMode=false"],
-["各類試算","https://www.skyman.url.tw/caculate.htm"],
-["薪資試算","https://www.skyman.url.tw/caculate.htm","同\u300c各類試算\u300d"],
+["郵局轉帳","https://webatm.post.gov.tw/postatm/index.jsp?_portal=login?1="]
 ]},
 {name:"AI工具",color:"#c39bff",bg:"#c3a6e8",head:"#6a2fc0",links:[
 ["Muse","https://muse.ai"],
@@ -447,7 +449,7 @@ if(selectBtn)selectBtn.addEventListener("click",selectAllCode);
 if(codeBox)codeBox.addEventListener("click",selectAllCode);
 })();
 </script>
-<div class="xm-version">standalone14</div>
+<div class="xm-version">standalone15</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
