@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>嫻嫻沒事</title>
+<meta name="theme-color" content="#000000">
+<meta name="version" content="standalone1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-v1.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-v1.svg">
+<style>html,body{margin:0;padding:0;background:#000;color:#e8e6df;}body{padding:6px;}.xm-version{text-align:center;color:#555;font-size:11px;padding:10px 0 4px;font-family:system-ui,sans-serif;}</style>
+</head>
+<body>
+<style>
+#xm-root{--xm-bg:#000;--xm-card:#101012;--xm-ink:#e8e6df;--xm-sub:#9d9da2;--xm-line:#2e2e33;--xm-accent:#d4a017;--xm-chip:#17171a;--xm-shadow:none;color-scheme:dark;
+  font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:var(--xm-ink);background:var(--xm-bg);
+  border-radius:14px;padding:10px;max-width:1440px;margin:0 auto;box-sizing:border-box;line-height:1.4;-webkit-text-size-adjust:100%}
+#xm-root *{box-sizing:border-box}
+#xm-root .xm-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:2px 2px 8px}
+#xm-root .xm-title{font-size:21px;font-weight:800;letter-spacing:2px;margin:0}
+#xm-root .xm-count{font-size:13px;color:var(--xm-sub)}
+#xm-root .xm-bar{margin-bottom:2px}
+#xm-root .xm-searchrow{display:flex;gap:8px;position:sticky;top:0;z-index:50;background:var(--xm-bg);padding:6px 0}
+#xm-root .xm-search::placeholder{color:#8a8a8e}
+#xm-root .xm-search{flex:1;min-width:0;height:46px;font-size:17px;padding:0 14px;border:2px solid var(--xm-accent);border-radius:12px;background:var(--xm-card);color:var(--xm-ink);outline:none}
+#xm-root .xm-clear{flex:0 0 auto;height:46px;padding:0 14px;font-size:15px;border:1px solid var(--xm-line);border-radius:12px;background:var(--xm-chip);color:var(--xm-ink);cursor:pointer;display:none}
+#xm-root .xm-chips{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 4px}
+#xm-root .xm-chip{min-height:39px;padding:6px 13px;font-size:14.5px;font-weight:800;letter-spacing:.5px;border:1px solid transparent;border-radius:999px;background:var(--xm-chip);color:#fff;cursor:pointer}
+#xm-root .xm-chip .xm-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:baseline}
+#xm-root .xm-tools{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+#xm-root .xm-tool{min-height:36px;padding:5px 11px;font-size:13.5px;border:1px dashed var(--xm-sub);border-radius:9px;background:transparent;color:var(--xm-ink);cursor:pointer}
+#xm-root .xm-tool.xm-primary{border:1px solid var(--xm-accent);background:var(--xm-accent);color:#fff;font-weight:700}
+#xm-root .xm-msg{font-size:14px;color:var(--xm-accent);font-weight:700;align-self:center}
+#xm-root .xm-sec{margin:0 0 14px;border:2px solid var(--xm-line);border-radius:14px;overflow:hidden;background:var(--xm-card);box-shadow:none}
+#xm-root .xm-sechead{display:flex;align-items:center;gap:9px;width:100%;min-height:47px;padding:8px 14px;border:0;cursor:pointer;text-align:left;font-family:inherit}
+#xm-root .xm-secname{font-size:18.5px;font-weight:800;letter-spacing:1.5px}
+#xm-root .xm-seccount{font-size:12.5px;font-weight:700;background:rgba(0,0,0,.28);border-radius:999px;padding:1px 9px}
+#xm-root .xm-chev{margin-left:auto;font-size:16px;font-weight:800}
+#xm-root #xm-sections{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+#xm-root #xm-sections .xm-sec{margin:0}
+#xm-root .xm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px}
+@media (max-width:359px){#xm-root .xm-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:700px){
+  #xm-root #xm-sections{grid-template-columns:repeat(2,1fr)}
+  #xm-root .xm-grid{grid-template-columns:repeat(2,1fr)}
+  #xm-root .xm-grid.xm-wide{grid-template-columns:repeat(4,1fr)}
+}
+@media (min-width:1080px){
+  #xm-root #xm-sections{grid-template-columns:repeat(3,1fr)}
+  #xm-root .xm-grid.xm-wide{grid-template-columns:repeat(6,1fr)}
+}
+@media (min-width:1400px){#xm-root #xm-sections{grid-template-columns:repeat(4,1fr)}}
+#xm-root .xm-item{display:flex;align-items:stretch;border:1px solid rgba(255,255,255,.32);border-radius:9px;background:#1b1b1e;overflow:hidden;min-width:0}
+#xm-root .xm-link{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:0;min-height:46px;padding:5px 2px 5px 9px;text-decoration:none;color:#fff}
+#xm-root .xm-name{font-size:15.5px;font-weight:700;line-height:1.25;word-break:break-all}
+#xm-root .xm-note{font-size:10.5px;line-height:1.3;color:rgba(255,255,255,.82);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#xm-root .xm-pin{flex:0 0 30px;border:0;background:transparent;font-size:17px;color:rgba(255,255,255,.92);text-shadow:0 1px 3px rgba(0,0,0,.6);cursor:pointer;padding:0}
+#xm-root .xm-pin.xm-on{color:#ffd94d;text-shadow:0 1px 3px rgba(0,0,0,.65)}
+#xm-root .xm-staro::before{content:"\2606"}
+#xm-root .xm-stars::before{content:"\2605"}
+#xm-root .xm-empty{padding:10px 12px;font-size:14px;color:var(--xm-sub);margin:0}
+#xm-root .xm-hidden{display:none!important}
+#xm-root .xm-foot{font-size:12px;color:var(--xm-sub);text-align:center;padding:8px 0 2px;margin:0}
+
+#xm-root .xm-origlabel{font-size:17px;font-weight:800;color:var(--xm-ink);margin:20px 2px 8px}
+#xm-root .xm-origwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--xm-line);border-radius:10px;background:#000;margin-bottom:14px}
+#xm-root table.xm-orig{border-collapse:collapse;min-width:1020px;width:100%;font-size:15px;background:#000;color:#e8e6df}
+#xm-root .xm-orig th,#xm-root .xm-orig td{border:1px solid #333338;padding:7px 8px;text-align:left;vertical-align:top;white-space:nowrap}
+#xm-root .xm-orig th{background:#1c1c1f;color:#f2f0e9;font-size:15.5px}
+#xm-root .xm-orig a{color:#8ab8ff;font-weight:700;text-decoration:none}
+#xm-root .xm-orig a:visited{color:#c39bd3}
+#xm-root .xm-orig .xm-orighead{font-weight:800}
+#xm-root .xm-favhead{display:flex;align-items:center;gap:9px;min-height:47px;padding:8px 14px;background:#9a6a00;color:#fff3d6}
+#xm-root #xm-fav .xm-sec{margin-bottom:14px}
+#xm-root .xm-newtoggle{display:block;width:100%;min-height:58px;margin:14px 0 0;font-size:19px;font-weight:800;letter-spacing:1px;border:2px solid var(--xm-accent);border-radius:14px;background:var(--xm-card);color:var(--xm-ink);cursor:pointer;font-family:inherit}
+#xm-root #xm-new{margin-top:12px}
+</style>
+<div id="xm-root">
+  <div class="xm-head">
+    <p class="xm-title">嫻嫻沒事</p>
+    <span class="xm-count" id="xm-count"></span>
+  </div>
+  <div class="xm-bar">
+    <div class="xm-searchrow">
+      <input class="xm-search" id="xm-search" type="search" placeholder="搜尋連結名稱，例：銀行、youtube、姓名" aria-label="搜尋連結" />
+      <button class="xm-clear" id="xm-clear" type="button">清除</button>
+    </div>
+    <div class="xm-chips" id="xm-chips"></div>
+  </div>
+  <div id="xm-fav"></div>
+  <div class="xm-tools">
+    <button class="xm-tool" id="xm-expand" type="button">全部展開</button>
+    <button class="xm-tool" id="xm-collapse" type="button">全部收合</button>
+  </div>
+  <div id="xm-results"></div>
+  <div id="xm-recent"></div>
+  <div id="xm-sections"></div>
+  <p class="xm-origlabel">舊版（備用）</p>
+  <div class="xm-origwrap" id="xm-orig"></div>
+  <p class="xm-foot">新版分組在上方，按連結旁的 <span class="xm-staro"></span> 加入「<span class="xm-stars"></span> 我常用」，常用只存在這台裝置；舊版表格在最下方備用，位置沒變、無效網址已刪。</p>
+</div>
+<script>
+(function(){
+"use strict";
+var root=document.getElementById("xm-root");
+var CATS=[
+{name:"社群部落格",color:"#4da3ff",bg:"#2378c8",links:[
+["FB","https://www.facebook.com/"],
+["IG","https://www.instagram.com/"],
+["threads","https://www.threads.net/web/"],
+["Dcard","https://www.dcard.tw/f/teacher?tab=latest"],
+["FB紀錄","https://www.facebook.com/wii687657/allactivity?privacy_source=activity_log_top_menu&entry_point=www_top_menu_button"],
+["矮房子","https://www.facebook.com/privacy/consent/gdp/?params%5Bapp_id%5D=227581108147337&params%5Bkid_directed_site%5D=false&params%5Blogger_id%5D=%2295896bd9-c14a-4a5c-9b26-92da092a6d4b%22&params%5Bnext%5D=%22confirm%22&params%5Bredirect_uri%5D=%22https%3A%5C%2F%5C%2Filan-admin.littlehouse.shop%5C%2Ffacebook%5C%2Fapi%5C%2Flogin%22&params%5Breturn_scopes%5D=false&params%5Bscope%5D=%5B%22public_profile%22%2C%22email%22%5D&params%5Bstate%5D=%22prod_ilan%22&params%5Bsteps%5D=%7B%7D&params%5Btp%5D=%22unspecified%22&params%5Bcui_gk%5D=%22%5BPASS%5D%3A%22&params%5Bis_limited_login_shim%5D=false&source=gdp_delegated"],
+["朱官","https://chu2019.com/"],
+["小朱脆","https://www.threads.net/@cooking_pig2019?xmt=AQGzICxmBCXINgDm_4NYYpoVYugSYDrDyu4Dd3Fnfdaj6g"],
+["小朱首頁","https://taplink.cc/cooking_pig2019"],
+["簡易部落","http://blog.udn.com/z0919902617"],
+["愷嫻","http://blog.udn.com/yrmmr2004"],
+["qq789","http://blog.udn.com/qq789"],
+["玄的","http://blog.udn.com/pppchin888"],
+["皮的","http://blog.udn.com/pppchin7"],
+["姷綺","http://blog.udn.com/donna302"]
+]},
+{name:"影音娛樂",color:"#f7a8c4",bg:"#b03a5b",links:[
+["youtube","https://www.youtube.com/"],
+["netflix","https://www.netflix.com/browse"],
+["迪士尼+","https://www.disneyplus.com/zh-hant/home"],
+["LINE TV","https://www.linetv.tw/"],
+["愛奇藝","http://www.iqiyi.com/dianshiju/?1="],
+["電視","https://tv.wfublog.com/"],
+["ofiii","https://www.ofiii.com/"],
+["94580","https://94itv.net/"],
+["gimy","https://gimy.app/"],
+["獨播庫","https://www.duboku.tv/"],
+["紅果","https://hongguoduanju.com/category/real-drama"],
+["聽歌","https://www.mixerbox.com/page/featuredPlaylists"],
+["MB3","https://www.mixerbox.com/page/featuredPlaylists","同\u300c聽歌\u300d"],
+["老歌","http://m.9ku.com/laoge/"],
+["肉丸","https://www.youtube.com/watch?v=If6_6rcQpr0"]
+]},
+{name:"AI工具",color:"#c4a7f5",bg:"#6a4aa0",links:[
+["Gemini","https://gemini.google.com/u/2/app?pageId=none"],
+["GPT","https://chat.openai.com/chat"],
+["claude","https://claude.ai/chat/4ac4d937-119c-4870-a6d2-332b970cda85"],
+["deepseek","https://chat.deepseek.com/"],
+["NotebookLM","https://notebooklm.google.com/?authuser=3"],
+["chatPDF","https://www.chatpdf.com/?fbclid=IwAR2iFmw2zqe4048RVX9evIkSypl65lSyviCvAaQGhSolpthjMP_a2pZWLp4"],
+["chatdoc","https://chatdoc.com/chatdoc/#/upload"],
+["sharly","https://app.sharly.ai/home"],
+["Everywhere","https://chateverywhere.app/zh"],
+["diffit","https://beta.diffit.me/resources"],
+["gamma","https://gamma.app/"],
+["圖英翻中","https://translate.yandex.com/ocr"],
+["bing畫圖","https://www.bing.com/images/create?FORM=GENILP"],
+["指令","https://www.explainthis.io/zh-hant/chatgpt"],
+["300指令","https://daojiemarketing.notion.site/daojiemarketing/300-Prompt-6f8827528577406dbb6f9fdecbb77eb6"]
+]},
+{name:"3C工具",color:"#8fd14f",bg:"#5f7d1f",links:[
+["信箱","https://mail.google.com/mail/?source=navclient"],
+["雲端硬碟","https://drive.google.com/drive/my-drive"],
+["筆記","https://drive.google.com/?pli=1&authuser=0#my-drive"],
+["ofc365","https://www.office.com/?auth=2"],
+["chrome","https://www.google.com.tw/chrome/browser/desktop/index.html"],
+["android","https://play.google.com/store/apps"],
+["小幫手","https://www.google.com/intl/zh-TW/help/features.html"],
+["轉檔工具","https://www.cleverpdf.com/zh-tw"],
+["PDF","https://smallpdf.com/zh-TW/pdf-converter"],
+["PDF工具","https://www.ilovepdf.com/zh-tw"],
+["轉換E表格","https://thisdavej.com/copy-table-in-excel-and-paste-as-a-markdown-table/"],
+["特殊符號","https://tw.piliapp.com/symbols/multiplication-sign/"],
+["內碼表","http://www.ym.com.tw/BIG-5.htm"],
+["E快速鍵","https://g.udn.com.tw/upfiles/B_YR/yrmmr2004/PSN_PHOTO/739/f_25090739_1.jpg"],
+["工具邦","https://tw.piliapp.com/"],
+["QR碼","http://qr.ioi.tw/cusin.php"],
+["三竹","http://msg.mitake.com.tw/SMS/RealSend.jsp?t=1232095776484D0F5C6B2CBAD6417C5701599F718FF4E"],
+["wiibly","https://www.weebly.com/home"]
+]},
+{name:"設計繪圖",color:"#7fd4c1",bg:"#1e7a5f",links:[
+["canva","https://www.canva.com/"],
+["圖庫","https://cc0.wfublog.com/"],
+["圖","https://unsplash.com/"],
+["插圖","https://icons8.cn/illustrations"],
+["去背","https://www.remove.bg/zh/upload"],
+["圖像放大","https://clipdrop.co/image-upscaler"],
+["畫3D圖","https://app.sketchup.com/app"],
+["流程圖","https://app.diagrams.net/"],
+["繪圖","https://app.diagrams.net/","同\u300c流程圖\u300d"],
+["第一PPT","http://www.1ppt.com/moban/"],
+["優品","https://www.ypppt.com/"],
+["影片","https://www.flexclip.com/editor/"],
+["GIF","https://www.flexclip.com/tw/editor/app?id=8cf46d58ce1d7198bf3bb729d35637c2"],
+["剪鈴聲","https://audiotrimmer.com/"],
+["小人舉牌","http://www.haniboi.com/"]
+]},
+{name:"學校教育",color:"#ff9f2e",bg:"#9c5508",links:[
+["武淵國小","https://www.waes.ilc.edu.tw/"],
+["台師資教","https://www.ice.ntnu.edu.tw/index.php/category/latestnews/"],
+["國北","https://nsa.ntue.edu.tw/"],
+["體","https://pe.ntue.edu.tw/"],
+["學校資料","https://report.ilc.edu.tw/schde/"],
+["教師知能","https://tl-assessment.edu.tw/"],
+["教職工會","http://www.tryit.org.tw/"],
+["職訓","https://its.taiwanjobs.gov.tw/Course/List"],
+["碩博論文","https://ndltd.ncl.edu.tw/cgi-bin/gs32/gsweb.cgi/ccd=1QwFxX/webmge?webmgemode=graduate&mode=advance"],
+["學術搜尋","https://scholar.google.com.tw/"],
+["sci-hub","https://sci-hub.se/"],
+["研究兔","https://researchrabbitapp.com/"],
+["web science","https://mjl.clarivate.com/home"],
+["畫架構圖","https://semdiag.psychstat.org/"],
+["Menti","https://www.menti.com/"],
+["QUIZLET","https://quizlet.com/pppchin/sets"]
+]},
+{name:"金融銀行",color:"#6fc3e7",bg:"#14507a",links:[
+["陽信","https://www.esunnybank.com.tw/sunnyNBWeb/"],
+["聯邦","https://card.ubot.com.tw/eCard/dspIndex.aspx"],
+["元大","https://ebank.yuantabank.com.tw/loginmain1.htm"],
+["玉山","https://ebank.esunbank.com.tw/index.jsp"],
+["花旗","https://www.citibank.com.tw/TWGCB/JSO/signon/DisplayUsernameSignon.do?tabNo=2"],
+["農金","https://ebank.afisc.com.tw/ibank/F0104/F0104"],
+["中信託","https://consumer.chinatrust.com.tw/cgi-bin/prod/jsp/ch/home/index.jsp?content_item=DEFAULT-00"],
+["富邦卡","https://ebank.taipeifubon.com.tw/ibank/html/pages/jsp/home.jsp?menu=0"],
+["銀行代碼","http://twtc.inbegin.com/html/ezcatfiles/main/img/img/48397/bank.html"],
+["郵局查款","https://ipost.post.gov.tw/web/CSController"],
+["郵局轉帳","https://webatm.post.gov.tw/postatm/index.jsp?_portal=login?1="],
+["富邦人壽","https://me.fubonlife.com.tw/B01001040000_Login.view"],
+["國泰人壽","https://www.cathaylife.com.tw/ocauth/OCWeb/servlet/HttpDispatcher/OCTxBean/execute?ACTION_NAME=OCC1_0310&METHOD_NAME=initData"],
+["股東e服務","https://stockservices.tdcc.com.tw/evote/index.html"],
+["利息計算","https://ebank.taipeifubon.com.tw/B2C/cfhqu/cfhqu018/CFHQU018_Home.faces?menuId=CFH0603&showLogin=true&popupMode=false&popupMode=false&frameMode=false&frameMode=false"],
+["各類試算","https://www.skyman.url.tw/caculate.htm"],
+["薪資試算","https://www.skyman.url.tw/caculate.htm","同\u300c各類試算\u300d"]
+]},
+{name:"繳費政府",color:"#3ddc3d",bg:"#2e7d32",links:[
+["電費","https://service.taipower.com.tw/ebpps2/login"],
+["電費查詢","http://wapp10.taipower.com.tw/naweb/apfiles/nawp300.asp"],
+["水費","http://www.water.gov.tw/03online/counter0101_qry.asp"],
+["遠傳繳費","https://ecare.fetnet.net/DigService/payController/payPage"],
+["遠傳預付","https://ecare.fetnet.net/DigService/prepaidDepositController/prepaidRapidDepositPage?channelId=eservice&targetPage=deposit&type=deposit&code=100"],
+["監理站","https://www.mvdis.gov.tw/m3-emv/vil/index#gsc.tab=0"],
+["統一發票","https://invoices.com.tw/1112.html"],
+["電子發票","https://www.einvoice.nat.gov.tw/portal/btc/mobile/btc502w/detail"],
+["戶籍謄本","https://www.ris.gov.tw/app/portal/288"],
+["勞健保","http://www.bli.gov.tw/"],
+["勞保印單","http://www.bli.gov.tw/sub.aspx?a=LFZyGrSxiho="],
+["郵件查詢","http://postserv.post.gov.tw/pstmail/main_mail.html?targetTxn=EB500100"],
+["郵遞區號","http://www.easytravel.com.tw/postid_search.asp"]
+]},
+{name:"購物生活",color:"#ff8a5c",bg:"#b34a2e",links:[
+["蝦皮小米","https://shopee.tw/xiaomi.tw"],
+["小朱蝦皮","https://shopee.tw/pigchu2"],
+["pchome","https://mi.pchomeec.tw/sites/mi"],
+["酷澎","https://www.tw.coupang.com/?pageType=HOME&pageValue=HOME&wPcid=17549206087763479427557&wRef=www.google.com&wTime=20260323223329&redirect=landing&lptag=home&gclid=CjwKCAjwyYPOBhBxEiwAgpT8P9hHNKB8nmR-KLffSrEd0Mt9I_2oK5fVCl_JboCy8ERurOQ37m7xtRoCiqUQAvD_BwE&mcid=3bd50b3688f84fed97c5777c0ef5dbc2&src=1043016&campaignid=22696835018&adgroupid=184120984951&gbraid=0AAAAABS75HXthzAhk-lxPCpj2HE_gbqX3&ctag=home&spec=10304001&network=g&addtag=900"],
+["好市多","https://www.costco.com.tw/"],
+["賣貨便","https://myship.7-11.com.tw/Home"],
+["肉丸愛店","https://soso20261213.github.io/yilan-restaurants/"],
+["博愛看診","https://www.pohai.org.tw/register_vist_search.php#sidebar_3"],
+["醫貶","http://yibian.hopto.org/"],
+["超慢跑","https://www.youtube.com/watch?v=1tg1QeLEiow"],
+["宜蘭實價","https://house.e-land.gov.tw/map/#/"],
+["實價登錄","https://evertrust.yungching.com.tw/regionall/%E5%AE%9C%E8%98%AD%E7%B8%A3/%E4%BA%A4%E6%98%93%E7%99%BB%E9%8C%84?d=0&t=&a=&c=&l=1&s=1"],
+["查地籍圖","https://easymap.land.moi.gov.tw/P02/Index"],
+["訂單程","http://railway.hinet.net/"],
+["信用卡付","https://ticket.chinatrust.com.tw/railway/index.php"],
+["裡面網路","http://192.168.0.1/login.asp","家裡網路"],
+["第四台網","http://192.168.0.1/","家裡網路"]
+]},
+{name:"天氣曆法",color:"#5cc8ff",bg:"#3f51a0",links:[
+["雷達回撥","https://www.cwa.gov.tw/V8/C/W/OBS_Radar.html"],
+["降水雷達","https://zoom.earth/places/japan/naha/#map=radar"],
+["日曆","https://www.google.com/calendar/render"],
+["2026月曆","https://www.calendar411.com/tw/calendar/2026/1"],
+["萬年曆","http://www.economy.com.tw/online/index2.htm"],
+["農民曆","http://ecal.click108.com.tw/index.php"]
+]},
+{name:"五行命理",color:"#f2d13d",bg:"#7a5c1e",links:[
+["五行","http://pppchin.blogspot.com/p/blog-page.html"],
+["五行新","https://g.udn.com.tw/upfiles/B_YR/yrmmr2004/PSN_PHOTO/739/f_25090739_1.jpg?20250103173917"],
+["喜用神","http://fatew.com/"],
+["紫微","https://fate.windada.com/cgi-bin/fate"],
+["查星盤","http://astrodoor.cc/horoscope.jsp"],
+["靈匣","https://www.lnka.tw/"],
+["綜查","http://tool.httpcn.com/"],
+["解釋","http://geomancy-geomancer01.blogspot.tw/p/blog-page_475.html?m=0"],
+["年次","https://g.udn.com.tw/upfiles/B_YR/yrmmr2004/PSN_PHOTO/302/f_24406302_1.jpg?20260219000959"],
+["號碼","http://v.8s8s.com/haoma_1.php"],
+["號碼","http://www.st-55.com.tw/index8.asp?no=5"]
+]},
+{name:"姓名學",color:"#f04fd8",bg:"#a02c7d",links:[
+["建議名","http://www.name104.com/naming.php#.YQFjt44zZPY"],
+["三才五格","http://www.name104.com/"],
+["十神姓名","http://www.myfate.com.tw/setName/setName00.asp"],
+["倉頡姓名","http://tw.superfate.com/channel_fortune/index_name.php"],
+["小鐵姓名學","http://www.stargogo.com/search/label/%E5%A7%93%E5%90%8D%E5%AD%B8?max-results=80"],
+["公司名","https://www.ximizi.net/mingzi_gongsi.php"],
+["姓名E點靈","http://clickfate.com.tw/namefate/namefateplus.shtml"],
+["四字終生","http://mychat.to/s.php?word4=nccsoft&ID=ncc&p=ba_bm"],
+["251","http://www.clickfate.com.tw/namefate/namefate251total.shtml"],
+["查字","http://dict.variants.moe.edu.tw/variants/rbt/query_by_standard_tiles.rbt?command=clear"],
+["字音","https://www.cns11643.gov.tw/search.jsp?ID=1"],
+["字畫","http://name.longwin.com.tw/nos.php"],
+["字庫","http://www.dk101.com/Discuz/viewthread.php?tid=94794"],
+["難字","http://g.udn.com.tw/upfiles/B_YR/yrmmr2004/PSN_PHOTO/570/f_19765570_1.jpg"],
+["成語","http://chengyu.t086.com/"]
+]}
+];
+var XM_HEADER=["", "影音", "3C工具", "學校", "新話題", "金融", "繳費", "食衣住行", "", "五行", "姓名學"];
+var XM_ROWS=[["", ["愛奇藝"], ["ofc365"], ["台師資教"], ["Gemini"], ["陽信", "聯邦"], ["電費查詢"], ["2026月曆"], ["雷達回撥"], ["萬年曆"], ["公司名"]], ["部落格", ["電視"], ["QUIZLET"], ["武淵國小"], ["GPT"], ["元大"], ["監理站"], ["博愛看診"], ["FB", "IG"], ["綜查", "解釋"], ""], [["簡易部落"], ["netflix"], ["轉檔工具"], ["碩博論文"], ["chatPDF"], ["玉山"], ["統一發票"], ["宜蘭實價"], ["FB紀錄"], ["251"], ["建議名"]], [["愷嫻"], ["迪士尼+"], "", ["國北", "體"], ["sharly"], ["花旗", "農金"], ["水費"], ["實價登錄"], ["threads"], ["號碼", "號碼#2"], ["十神姓名"]], [["qq789"], ["94580"], ["特殊符號"], ["學校資料"], ["chatdoc"], ["中信託"], ["電費"], ["查地籍圖"], ["矮房子"], ["農民曆"], ["小鐵姓名學"]], [["玄的", "皮的"], ["紅果"], ["wiibly"], ["畫架構圖"], ["Everywhere"], ["富邦卡"], ["遠傳預付"], ["裡面網路"], ["朱官"], ["年次"], ["倉頡姓名"]], [["姷綺"], ["聽歌"], ["E快速鍵"], ["學術搜尋"], ["deepseek"], ["富邦人壽"], ["遠傳繳費"], ["第四台網"], ["小朱脆"], ["五行"], ["三才五格"]], ["", ["youtube"], "", ["Menti"], ["NotebookLM"], ["國泰人壽"], "", "", ["小朱首頁"], ["喜用神"], ""], ["", ["ofiii"], ["畫3D圖"], ["sci-hub"], ["圖英翻中"], ["戶籍謄本"], ["利息計算"], ["降水雷達"], ["賣貨便"], ["五行新"], ""], ["", ["gimy"], ["內碼表"], ["研究兔"], ["claude"], ["銀行代碼"], ["三竹"], ["超慢跑"], ["小朱蝦皮"], ["靈匣", "成語"], ["四字終生"]], ["", ["剪鈴聲"], "", ["web science"], ["diffit"], ["郵局查款"], ["訂單程"], ["chrome"], ["好市多"], ["查星盤"], ["查字"]], ["", "", ["工具邦"], ["各類試算"], ["gamma"], ["郵局轉帳"], ["信用卡付"], ["信箱"], ["pchome"], ["紫微"], ["字音"]], ["", ["PDF"], ["圖像放大"], ["教師知能"], ["canva"], ["郵件查詢"], ["電子發票"], ["筆記", "日曆"], ["蝦皮小米"], "", ["字畫"]], ["", ["老歌"], ["指令", "300指令"], "", ["MB3", "影片"], ["郵遞區號"], "", ["小幫手"], ["酷澎"], "", ["字庫"]], ["", ["獨播庫"], ["第一PPT"], ["教職工會"], ["流程圖"], "", ["QR碼"], "", ["肉丸愛店"], "", ""], ["", ["肉丸"], ["優品"], ["職訓"], ["轉換E表格"], ["勞保印單"], ["android"], ["GIF"], "", "", ["姓名E點靈"]], ["", ["LINE TV"], ["插圖"], "", ["圖庫", "圖"], ["勞健保"], ["小人舉牌"], ["難字"], "", "", ["醫貶"]], ["", ["Dcard"], ["去背"], "", ["bing畫圖"], ["薪資試算"], "", "", "", "", ""], ["", "", ["PDF工具"], "", ["繪圖"], ["股東e服務"], "", ["雲端硬碟"], "", "", ""]];
+var ALL=[];CATS.forEach(function(c,ci){c.links.forEach(function(l){ALL.push({id:ALL.length,cat:ci,name:l[0],url:l[1],note:l[2]||""});});});
+function load(k){try{var v=JSON.parse(localStorage.getItem(k)||"[]");return Array.isArray(v)?v:[];}catch(e){return[];}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+var pins=load("xm-pins"),recent=load("xm-recent"),openCats=load("xm-open");
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
+function host(u){try{return new URL(u).hostname;}catch(e){return "";}}
+var byName={};ALL.forEach(function(it){(byName[it.name]=byName[it.name]||[]).push(it);});
+function origLink(token){
+  var parts=token.split("#"),list=byName[parts[0]]||[],it=list[parts[1]?+parts[1]-1:0];
+  if(!it)return esc(parts[0]);
+  return '<a href="'+esc(it.url)+'" target="_blank" rel="noopener">'+esc(it.name)+'</a>';
+}
+function renderOrig(){
+  var h='<table class="xm-orig"><tr>'+XM_HEADER.map(function(t){return "<th>"+esc(t)+"</th>";}).join("")+"</tr>";
+  XM_ROWS.forEach(function(row){
+    h+="<tr>"+row.map(function(cell){
+      if(Array.isArray(cell))return "<td>"+cell.map(origLink).join(" / ")+"</td>";
+      return '<td class="xm-orighead">'+esc(cell)+"</td>";
+    }).join("")+"</tr>";
+  });
+  document.getElementById("xm-orig").innerHTML=h+"</table>";
+}
+function itemHTML(it,showCat){
+  var on=pins.indexOf(it.id)>=0;
+  var note=it.note?it.note+"\u30fb"+host(it.url):host(it.url);
+  if(showCat)note=CATS[it.cat].name+"\u30fb"+note;
+  return '<div class="xm-item" style="background:'+CATS[it.cat].bg+'"><a class="xm-link" href="'+esc(it.url)+'" target="_blank" rel="noopener" data-xm-id="'+it.id+'"><span class="xm-name">'+esc(it.name)+'</span><span class="xm-note">'+esc(note)+'</span></a>'+
+  '<button type="button" class="xm-pin'+(on?" xm-on":"")+'" data-xm-pin="'+it.id+'" aria-label="'+(on?"取消常用 ":"加入常用 ")+esc(it.name)+'">'+(on?"\u2605":"\u2606")+'</button></div>';
+}
+function sectionHTML(title,color,count,bodyHTML,open,bg){
+  return '<section class="xm-sec" style="border-color:'+(bg||color)+'"><button type="button" class="xm-sechead" style="background:'+(bg||"#141416")+';color:'+(bg?"#fff":color)+'" aria-expanded="'+(open?"true":"false")+'"><span class="xm-secname">'+esc(title)+'</span><span class="xm-seccount">'+count+'</span><span class="xm-chev">'+(open?"\u25be":"\u25b8")+'</span></button><div class="xm-body'+(open?"":" xm-hidden")+'">'+bodyHTML+'</div></section>';
+}
+function gridHTML(items,showCat,wide){return items.length?'<div class="xm-grid'+(wide?" xm-wide":"")+'">'+items.map(function(it){return itemHTML(it,showCat);}).join("")+'</div>':'<p class="xm-empty">目前沒有\u3002</p>';}
+var sectionsEl=document.getElementById("xm-sections");
+function renderSections(){
+  sectionsEl.innerHTML=CATS.map(function(c,ci){
+    var items=ALL.filter(function(it){return it.cat===ci;});
+    return '<div data-xm-cat="'+ci+'">'+sectionHTML(c.name,c.color,items.length+" 個",gridHTML(items,false),openCats.indexOf(ci)>=0,c.bg)+'</div>';
+  }).join("");
+}
+function renderFav(){
+  var items=pins.map(function(id){return ALL[id];}).filter(Boolean);
+  items=items.map(function(it,i){return {it:it,i:i};}).sort(function(a,b){return a.it.cat-b.it.cat||a.i-b.i;}).map(function(x){return x.it;});
+  var body=items.length?gridHTML(items,true,true):'<p class="xm-empty">按連結旁的 \u2606 加入我常用</p>';
+  document.getElementById("xm-fav").innerHTML='<section class="xm-sec" style="border-color:#ffd94d"><div class="xm-favhead"><span class="xm-secname">\u2605 我常用</span><span class="xm-seccount">'+items.length+' 個</span></div><div class="xm-body">'+body+'</div></section>';
+}
+function renderRecent(){
+  var items=recent.map(function(id){return ALL[id];}).filter(Boolean);
+  document.getElementById("xm-recent").innerHTML=items.length?sectionHTML("最近點過","#b8b2a2",items.length+" 個",gridHTML(items,true,true),true):"";
+}
+function renderChips(){
+  var h="";
+  CATS.forEach(function(c,ci){h+='<button type="button" class="xm-chip" data-xm-chip="'+ci+'" style="background:'+c.bg+';border-color:'+c.bg+'">'+esc(c.name)+'</button>';});
+  document.getElementById("xm-chips").innerHTML=h;
+}
+var uniq={};ALL.forEach(function(it){uniq[it.url]=1;});
+document.getElementById("xm-count").textContent="共 "+ALL.length+" 個連結\u30fb"+CATS.length+" 個分類\uff08"+Object.keys(uniq).length+" 個不同網址\uff09";
+renderOrig();renderChips();renderFav();renderRecent();renderSections();
+function setOpen(sec,open){
+  var body=sec.querySelector(".xm-body"),head=sec.querySelector(".xm-sechead");
+  if(!body||!head)return;
+  body.classList.toggle("xm-hidden",!open);
+  head.setAttribute("aria-expanded",open?"true":"false");
+  head.querySelector(".xm-chev").textContent=open?"\u25be":"\u25b8";
+  var wrap=sec.closest?sec.closest("[data-xm-cat]"):null;
+  if(wrap){
+    var ci=+wrap.getAttribute("data-xm-cat"),i=openCats.indexOf(ci);
+    if(open&&i<0)openCats.push(ci);
+    if(!open&&i>=0)openCats.splice(i,1);
+    save("xm-open",openCats);
+  }
+}
+root.addEventListener("click",function(e){
+  var pin=e.target.closest?e.target.closest("[data-xm-pin]"):null;
+  if(pin){
+    var id=+pin.getAttribute("data-xm-pin"),i=pins.indexOf(id);
+    if(i>=0)pins.splice(i,1);else pins.unshift(id);
+    save("xm-pins",pins);renderFav();
+    root.querySelectorAll('[data-xm-pin="'+id+'"]').forEach(function(b){var on=pins.indexOf(id)>=0;b.classList.toggle("xm-on",on);b.textContent=on?"\u2605":"\u2606";});
+    return;
+  }
+  var chip=e.target.closest?e.target.closest("[data-xm-chip]"):null;
+  if(chip){
+    clearSearch();
+    var target=sectionsEl.querySelector('[data-xm-cat="'+chip.getAttribute("data-xm-chip")+'"]');
+    if(target){var sec=target.querySelector(".xm-sec");if(sec)setOpen(sec,true);target.scrollIntoView({behavior:"smooth",block:"start"});}
+    return;
+  }
+  var head=e.target.closest?e.target.closest(".xm-sechead"):null;
+  if(head){var s=head.parentNode;setOpen(s,head.getAttribute("aria-expanded")!=="true");return;}
+  var a=e.target.closest?e.target.closest("a[data-xm-id]"):null;
+  if(a){
+    var rid=+a.getAttribute("data-xm-id");
+    recent=recent.filter(function(x){return x!==rid;});recent.unshift(rid);recent=recent.slice(0,8);
+    save("xm-recent",recent);renderRecent();
+  }
+});
+document.getElementById("xm-expand").addEventListener("click",function(){sectionsEl.querySelectorAll(".xm-sec").forEach(function(s){setOpen(s,true);});});
+document.getElementById("xm-collapse").addEventListener("click",function(){sectionsEl.querySelectorAll(".xm-sec").forEach(function(s){setOpen(s,false);});});
+var searchEl=document.getElementById("xm-search"),clearBtn=document.getElementById("xm-clear"),resultsEl=document.getElementById("xm-results");
+function clearSearch(){searchEl.value="";clearBtn.style.display="none";resultsEl.innerHTML="";document.getElementById("xm-recent").classList.remove("xm-hidden");sectionsEl.classList.remove("xm-hidden");sectionsEl.querySelectorAll("[data-xm-cat]").forEach(function(w){setOpen(w.querySelector(".xm-sec"),openCats.indexOf(+w.getAttribute("data-xm-cat"))>=0);});}
+clearBtn.addEventListener("click",function(){clearSearch();searchEl.focus();});
+searchEl.addEventListener("input",function(){
+  var q=searchEl.value.trim().toLowerCase();
+  clearBtn.style.display=q?"block":"none";
+  if(!q){clearSearch();return;}
+  var hits=ALL.filter(function(it){return it.name.toLowerCase().indexOf(q)>=0||CATS[it.cat].name.indexOf(q)>=0||host(it.url).toLowerCase().indexOf(q)>=0;});
+  resultsEl.innerHTML=sectionHTML("搜尋結果","#ffd94d",hits.length+" 個",hits.length?gridHTML(hits,true,true):'<p class="xm-empty">找不到\u300c'+esc(searchEl.value.trim())+'\u300d\uff0c換個字試試\u3002</p>',true);
+  document.getElementById("xm-recent").classList.add("xm-hidden");
+  sectionsEl.classList.add("xm-hidden");
+});
+var codeBox=document.getElementById("xm-code-text");
+var selectBtn=document.getElementById("xm-select-all");
+var codeMsg=document.getElementById("xm-code-msg");
+function selectAllCode(){
+  if(!codeBox)return;
+  codeBox.focus();
+  codeBox.select();
+  try{codeBox.setSelectionRange(0,codeBox.value.length);}catch(e){}
+  if(codeMsg)codeMsg.textContent="已全選\uff08共 "+codeBox.value.length+" 字\uff09\uff0c現在按 Ctrl+C 複製\u3002";
+}
+if(selectBtn)selectBtn.addEventListener("click",selectAllCode);
+if(codeBox)codeBox.addEventListener("click",selectAllCode);
+})();
+</script>
+<div class="xm-version">standalone1</div>
+<script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+</script>
+</body>
+</html>
