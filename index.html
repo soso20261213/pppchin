@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>嫻嫻沒事</title>
 <meta name="theme-color" content="#000000">
-<meta name="version" content="standalone24">
+<meta name="version" content="standalone25">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v2.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v2.svg">
 <style>html,body{margin:0;padding:0;background:#000;color:#e8e6df;}body{padding:6px;}.xm-version{text-align:center;color:#555;font-size:11px;padding:10px 0 4px;font-family:system-ui,sans-serif;}</style>
 </head>
 <body>
-<style id="xm-style">
+<style>
 #xm-root{--xm-bg:#000;--xm-card:#101012;--xm-ink:#e8e6df;--xm-sub:#9d9da2;--xm-line:#2e2e33;--xm-accent:#d4a017;--xm-chip:#17171a;color-scheme:dark;
   font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:var(--xm-ink);background:var(--xm-bg);
   border-radius:14px;padding:8px;max-width:1440px;margin:0 auto;box-sizing:border-box;line-height:1.4;-webkit-text-size-adjust:100%}
@@ -67,7 +67,7 @@
   <div class="xm-tablewrap" id="xm-sections"></div>
   <p class="xm-foot">一類一欄，手機可左右滑看其他欄；按格子旁的 <span class="xm-staro"></span> 加入「<span class="xm-stars"></span> 嫻嫻沒事」，常用只存在這台裝置。</p>
 </div>
-<script id="xm-script">
+<script>
 (function(){
 "use strict";
 var root=document.getElementById("xm-root");
@@ -422,7 +422,7 @@ if(selectBtn)selectBtn.addEventListener("click",selectAllCode);
 if(codeBox)codeBox.addEventListener("click",selectAllCode);
 })();
 </script>
-<div class="xm-version">standalone24</div>
+<div class="xm-version">standalone25</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
