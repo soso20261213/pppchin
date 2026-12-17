@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>嫻嫻沒事</title>
 <meta name="theme-color" content="#000000">
-<meta name="version" content="standalone22">
+<meta name="version" content="standalone23">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v2.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v2.svg">
@@ -67,7 +67,7 @@
   <div class="xm-tablewrap" id="xm-sections"></div>
   <p class="xm-foot">一類一欄，手機可左右滑看其他欄；按格子旁的 <span class="xm-staro"></span> 加入「<span class="xm-stars"></span> 嫻嫻沒事」，常用只存在這台裝置。</p>
 </div>
-<script>
+<script id="xm-script">
 (function(){
 "use strict";
 var root=document.getElementById("xm-root");
@@ -261,6 +261,7 @@ var CATS=[
 ]},
 {name:"姓名學",color:"#f28fd6",bg:"#eaa6d9",head:"#a81e8f",links:[
 ["姓名分析","https://www.dearmoney.com.tw/name"],
+["八字命盤","https://soso20261213.github.io/ba-zi-ming-pan/"],
 ["難字","http://g.udn.com.tw/upfiles/B_YR/yrmmr2004/PSN_PHOTO/570/f_19765570_1.jpg"],
 ["建議名","http://www.name104.com/naming.php#.YQFjt44zZPY"],
 ["三才五格","http://www.name104.com/"],
@@ -402,7 +403,7 @@ if(selectBtn)selectBtn.addEventListener("click",selectAllCode);
 if(codeBox)codeBox.addEventListener("click",selectAllCode);
 })();
 </script>
-<div class="xm-version">standalone22</div>
+<div class="xm-version">standalone23</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
