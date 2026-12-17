@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>嫻嫻沒事</title>
 <meta name="theme-color" content="#000000">
-<meta name="version" content="standalone23">
+<meta name="version" content="standalone24">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v2.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v2.svg">
 <style>html,body{margin:0;padding:0;background:#000;color:#e8e6df;}body{padding:6px;}.xm-version{text-align:center;color:#555;font-size:11px;padding:10px 0 4px;font-family:system-ui,sans-serif;}</style>
 </head>
 <body>
-<style>
+<style id="xm-style">
 #xm-root{--xm-bg:#000;--xm-card:#101012;--xm-ink:#e8e6df;--xm-sub:#9d9da2;--xm-line:#2e2e33;--xm-accent:#d4a017;--xm-chip:#17171a;color-scheme:dark;
   font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:var(--xm-ink);background:var(--xm-bg);
   border-radius:14px;padding:8px;max-width:1440px;margin:0 auto;box-sizing:border-box;line-height:1.4;-webkit-text-size-adjust:100%}
@@ -34,14 +34,14 @@
 #xm-root .xm-recentlabel{font-size:12.5px;color:var(--xm-sub);font-weight:700;margin-right:2px}
 #xm-root .xm-recentrow .xm-item{flex:0 0 88px}
 #xm-root .xm-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--xm-line);border-radius:10px;background:#000;margin-bottom:14px}
-#xm-root table.xm-cols{border-collapse:collapse;table-layout:fixed;width:100%;min-width:1144px;background:#000}
+#xm-root table.xm-cols{border-collapse:collapse;table-layout:fixed;width:100%;min-width:1232px;background:#000}
 #xm-root .xm-cols th,#xm-root .xm-cols td{border:1px solid #26262b;padding:2px;vertical-align:top}
 #xm-root .xm-cols th{color:#fff;font-size:14px;font-weight:800;letter-spacing:.5px;line-height:1.25;padding:6px 2px 5px;text-align:center;word-break:break-all}
 #xm-root .xm-colcount{display:block;font-size:10px;font-weight:700;opacity:.85;letter-spacing:0}
 #xm-root .xm-cols td.xm-blank{background:#050505}
-#xm-root .xm-item{display:flex;align-items:stretch;border:1px solid rgba(255,255,255,.38);border-radius:5px;background:#1b1b1e;overflow:hidden;min-width:0;min-height:30px}
+#xm-root .xm-item{display:flex;align-items:stretch;border:1px solid rgba(255,255,255,.38);border-radius:5px;background:#1b1b1e;overflow:hidden;min-width:0;height:30px}
 #xm-root .xm-link{flex:1;min-width:0;display:flex;align-items:center;padding:3px 1px 3px 5px;text-decoration:none}
-#xm-root .xm-name{font-size:13px;font-weight:800;line-height:1.25;word-break:break-all;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+#xm-root .xm-name{display:block;font-size:13px;font-weight:800;line-height:1.25;white-space:nowrap;overflow:hidden;text-shadow:0 1px 2px rgba(0,0,0,.45)}
 #xm-root .xm-pin{flex:0 0 19px;border:0;background:transparent;font-size:12.5px;color:rgba(255,255,255,.8);text-shadow:0 1px 2px rgba(0,0,0,.5);cursor:pointer;padding:0}
 #xm-root .xm-pin.xm-on{color:#ffd94d;text-shadow:0 1px 3px rgba(0,0,0,.65)}
 #xm-root .xm-item.xm-dim{opacity:.15}
@@ -72,6 +72,11 @@
 "use strict";
 var root=document.getElementById("xm-root");
 var CATS=[
+{name:"自製",color:"#ff6e6e",bg:"#f0a3a3",head:"#b71c1c",links:[
+["米克聚","https://soso20261213.github.io/yilan-restaurants/"],
+["肉丸天書","https://soso20261213.github.io/rou-wan-ze-ri/","肉丸擇日天書"],
+["嫻嫻算算","https://soso20261213.github.io/ba-zi-ming-pan/","八字命盤"]
+]},
 {name:"社群部落格",color:"#8fb0ff",bg:"#a3b8f0",head:"#2b4acb",links:[
 ["FB","https://www.facebook.com/"],
 ["IG","https://www.instagram.com/"],
@@ -220,7 +225,6 @@ var CATS=[
 ]},
 {name:"購物生活",color:"#ff8570",bg:"#f7a488",head:"#c73a17",links:[
 ["鬧鐘","https://naozhong.tw/#time=19:59&title=%E9%AC%A7%E9%90%98&enabled=0&sound=bells&loop=1"],
-["米克聚","https://soso20261213.github.io/yilan-restaurants/"],
 ["蝦皮小米","https://shopee.tw/xiaomi.tw"],
 ["小朱蝦皮","https://shopee.tw/pigchu2"],
 ["pchome","https://mi.pchomeec.tw/sites/mi"],
@@ -236,7 +240,6 @@ var CATS=[
 {name:"曆法醫療",color:"#7fd8ff",bg:"#93d2f2",head:"#007fa3",links:[
 ["雷達回撥","https://www.cwa.gov.tw/V8/C/W/OBS_Radar.html"],
 ["降水雷達","https://zoom.earth/places/japan/naha/#map=radar"],
-["肉丸擇日天書","https://soso20261213.github.io/rou-wan-ze-ri/"],
 ["日曆","https://www.google.com/calendar/render"],
 ["2026月曆","https://www.calendar411.com/tw/calendar/2026/1"],
 ["萬年曆","http://www.economy.com.tw/online/index2.htm"],
@@ -261,13 +264,12 @@ var CATS=[
 ]},
 {name:"姓名學",color:"#f28fd6",bg:"#eaa6d9",head:"#a81e8f",links:[
 ["姓名分析","https://www.dearmoney.com.tw/name"],
-["八字命盤","https://soso20261213.github.io/ba-zi-ming-pan/"],
 ["難字","http://g.udn.com.tw/upfiles/B_YR/yrmmr2004/PSN_PHOTO/570/f_19765570_1.jpg"],
 ["建議名","http://www.name104.com/naming.php#.YQFjt44zZPY"],
 ["三才五格","http://www.name104.com/"],
 ["十神姓名","http://www.myfate.com.tw/setName/setName00.asp"],
 ["倉頡姓名","http://tw.superfate.com/channel_fortune/index_name.php"],
-["小鐵姓名學","http://www.stargogo.com/search/label/%E5%A7%93%E5%90%8D%E5%AD%B8?max-results=80"],
+["小鐵姓名","http://www.stargogo.com/search/label/%E5%A7%93%E5%90%8D%E5%AD%B8?max-results=80","小鐵姓名學"],
 ["公司名","https://www.ximizi.net/mingzi_gongsi.php"],
 ["姓名E點靈","http://clickfate.com.tw/namefate/namefateplus.shtml"],
 ["四字終生","http://mychat.to/s.php?word4=nccsoft&ID=ncc&p=ba_bm"],
@@ -285,7 +287,7 @@ function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 var pins=load("xm-pins"),recent=load("xm-recent"),openCats=load("xm-open");
 function itemKey(it){return it.name+"|"+it.url;}
 var byKey={};ALL.forEach(function(it){byKey[itemKey(it)]=it;});
-var XM_RENAMED={"台指期|https://www.cmoney.tw/forum/futures/TXF1?s=p":"夜盤|https://www.cmoney.tw/forum/futures/TXF1?s=p","羅東衛生所|https://luo.ilshb.gov.tw/":"衛生所|https://luo.ilshb.gov.tw/","肉丸愛店|https://soso20261213.github.io/yilan-restaurants/":"米克聚|https://soso20261213.github.io/yilan-restaurants/","肉丸|https://www.youtube.com/watch?v=If6_6rcQpr0":"肉丸可樂|https://www.youtube.com/watch?v=If6_6rcQpr0","肉丸threads|https://www.threads.com/@rouwan_yellow_soso":"三狗脆|https://www.threads.com/@rouwan_yellow_soso"};
+var XM_RENAMED={"台指期|https://www.cmoney.tw/forum/futures/TXF1?s=p":"夜盤|https://www.cmoney.tw/forum/futures/TXF1?s=p","羅東衛生所|https://luo.ilshb.gov.tw/":"衛生所|https://luo.ilshb.gov.tw/","肉丸愛店|https://soso20261213.github.io/yilan-restaurants/":"米克聚|https://soso20261213.github.io/yilan-restaurants/","肉丸|https://www.youtube.com/watch?v=If6_6rcQpr0":"肉丸可樂|https://www.youtube.com/watch?v=If6_6rcQpr0","肉丸threads|https://www.threads.com/@rouwan_yellow_soso":"三狗脆|https://www.threads.com/@rouwan_yellow_soso","肉丸擇日天書|https://soso20261213.github.io/rou-wan-ze-ri/":"肉丸天書|https://soso20261213.github.io/rou-wan-ze-ri/","擇日天書|https://soso20261213.github.io/rou-wan-ze-ri/":"肉丸天書|https://soso20261213.github.io/rou-wan-ze-ri/","小鐵姓名學|http://www.stargogo.com/search/label/%E5%A7%93%E5%90%8D%E5%AD%B8?max-results=80":"小鐵姓名|http://www.stargogo.com/search/label/%E5%A7%93%E5%90%8D%E5%AD%B8?max-results=80","八字命盤|https://soso20261213.github.io/ba-zi-ming-pan/":"嫻嫻算算|https://soso20261213.github.io/ba-zi-ming-pan/"};
 function migrateIds(list){
   var out=[];
   list.forEach(function(v){
@@ -317,6 +319,20 @@ function itemHTML(it){
   return '<div class="xm-item" data-xm-cell="'+it.id+'" style="background:'+xmCellBg(CATS[it.cat].bg)+';border-color:'+xmCellLine(CATS[it.cat].bg)+'"><a class="xm-link" style="color:'+CATS[it.cat].color+'" href="'+esc(it.url)+'" target="_blank" rel="noopener" data-xm-id="'+it.id+'" title="'+esc(tip)+'"><span class="xm-name">'+esc(it.name)+'</span></a>'+
   '<button type="button" class="xm-pin'+(on?" xm-on":"")+'" data-xm-pin="'+it.id+'" aria-label="'+(on?"取消常用 ":"加入常用 ")+esc(it.name)+'">'+(on?"\u2605":"\u2606")+'</button></div>';
 }
+function xmFitNames(){
+  root.querySelectorAll(".xm-name").forEach(function(sp){
+    sp.style.fontSize="";
+    var link=sp.parentNode,avail=link.clientWidth-6,w=sp.scrollWidth;
+    if(avail>0&&w>avail){
+      var fs=Math.max(7.5,Math.floor(13*avail/w*10)/10);
+      sp.style.fontSize=fs+"px";
+      while(fs>7&&sp.scrollWidth>avail){fs-=0.5;sp.style.fontSize=fs+"px";}
+    }
+  });
+}
+var xmFitTimer=null;
+window.addEventListener("resize",function(){clearTimeout(xmFitTimer);xmFitTimer=setTimeout(xmFitNames,120);});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(xmFitNames);
 var sectionsEl=document.getElementById("xm-sections");
 function renderSections(){
   var cols=CATS.map(function(c,ci){return ALL.filter(function(it){return it.cat===ci;});});
@@ -330,16 +346,19 @@ function renderSections(){
     }).join("")+'</tr>';
   }
   sectionsEl.innerHTML=h+'</table>';
+  xmFitNames();
 }
 function renderFav(){
   var items=pins.map(function(id){return ALL[id];}).filter(Boolean);
   items=items.map(function(it,i){return {it:it,i:i};}).sort(function(a,b){return a.it.cat-b.it.cat||a.i-b.i;}).map(function(x){return x.it;});
   var body=items.length?'<div class="xm-favgrid">'+items.map(itemHTML).join("")+'</div>':'<p class="xm-empty">按格子旁的 \u2606 加入嫻嫻沒事</p>';
   document.getElementById("xm-fav").innerHTML='<section class="xm-sec"><div class="xm-favhead"><span class="xm-secname">\u2605 嫻嫻沒事</span><span class="xm-seccount">'+items.length+' 個</span></div>'+body+'</section>';
+  xmFitNames();
 }
 function renderRecent(){
   var items=recent.map(function(id){return ALL[id];}).filter(Boolean);
   document.getElementById("xm-recent").innerHTML=items.length?'<div class="xm-recentrow"><span class="xm-recentlabel">最近點過</span>'+items.map(itemHTML).join("")+'</div>':"";
+  xmFitNames();
 }
 renderFav();renderRecent();renderSections();
 root.addEventListener("click",function(e){
@@ -372,7 +391,7 @@ function applySearch(){
   if(!q){clearSearch();return;}
   var hitIds={},hitCats={},n=0;
   ALL.forEach(function(it){
-    if(it.name.toLowerCase().indexOf(q)>=0||CATS[it.cat].name.indexOf(q)>=0||host(it.url).toLowerCase().indexOf(q)>=0){
+    if(it.name.toLowerCase().indexOf(q)>=0||(it.note&&it.note.toLowerCase().indexOf(q)>=0)||CATS[it.cat].name.indexOf(q)>=0||host(it.url).toLowerCase().indexOf(q)>=0){
       hitIds[it.id]=1;hitCats[it.cat]=1;n++;
     }
   });
@@ -403,7 +422,7 @@ if(selectBtn)selectBtn.addEventListener("click",selectAllCode);
 if(codeBox)codeBox.addEventListener("click",selectAllCode);
 })();
 </script>
-<div class="xm-version">standalone23</div>
+<div class="xm-version">standalone24</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
