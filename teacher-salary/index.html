@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f6ecdc">
-<meta name="version" content="standalone5">
+<meta name="version" content="standalone6">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v1.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v1.svg">
@@ -157,8 +157,7 @@ body{background:#fff;font-size:13px;padding:0}
 .sheet .sheet-foot{color:#333}
 @page{margin:12mm}
 }
-/* 預設位置全都置中：內容欄、標題、區標題、摘要、按鈕列、覆蓋層、頁尾置中；
-   表單標籤維持靠左、明細金額維持靠右，好讀不亂 */
+/* 預設位置全都置中：內容欄、標題、區標題、摘要、按鈕列、覆蓋層、頁尾置中 */
 .wrap{width:min(1120px,100%);margin-inline:auto}
 .sticky{text-align:center}
 .sticky .row1{justify-content:center;gap:16px}
@@ -198,6 +197,35 @@ border-radius:99px;padding:2px 10px;white-space:nowrap}
 padding:1px 12px;font-weight:700;font-size:.85rem;min-height:32px;cursor:pointer;flex:none}
 .sec-clear:active{transform:scale(.97)}
 .sec-clear.armed{background:#c0392b;border-color:#fff;color:#fff;font-weight:900}
+/* 標籤靠左、內容置中、報表不置中（2026-12-18 使用者修正）：
+   欄位標籤與標籤下小字靠左；下拉／輸入／開關列文字置中；
+   明細、獎金、加薪對照等報表列項目靠左、金額靠右（預視／列印報表同）。
+   各區大標題、頁面標題、實領摘要、按鈕列維持上方置中規則。 */
+.sec-body{text-align:left}
+.field{text-align:left}
+.field label,.field .flabel{text-align:left}
+.field .hint{text-align:left}
+select,input[type=number],input[type=text]{text-align:center}
+select{text-align-last:center}
+::placeholder{text-align:center}
+.switch-row{justify-content:center;text-align:center}
+.switch-row>span:first-child{text-align:center}
+.add-btn{display:block;width:fit-content;margin-inline:auto}
+.custom-row input{text-align:center}
+table td,table th{text-align:left}
+td.amt,th.amt{text-align:right}
+td .formula{text-align:left}
+.big3 .box,.big3 .box .t,.big3 .box .v{text-align:center}
+.sheet{text-align:left}
+.sheet h2,.sheet .sheet-sub,.sheet .sheet-foot{text-align:center}
+.sheet h3{text-align:left}
+.sheet td,.sheet th{text-align:left}
+.sheet td.amt,.sheet th.amt{text-align:right}
+#sourceSec .note-body,#sourceSec .note-body p{text-align:center}
+details.note .note-body{text-align:left}
+#sourceSec details.note .note-body{text-align:center}
+.toast{text-align:center}
+.export-hint{text-align:center}
 </style>
 </head>
 <body>
@@ -1308,7 +1336,7 @@ loadState();
 render();
 
 </script>
-<div class="xm-version">standalone5</div>
+<div class="xm-version">standalone6</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
