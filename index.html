@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>嫻嫻沒事</title>
 <meta name="theme-color" content="#000000">
-<meta name="version" content="standalone26">
+<meta name="version" content="standalone27">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v2.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v2.svg">
@@ -26,8 +26,13 @@
 #xm-root .xm-searchmsg{display:none;font-size:13.5px;color:#ffd94d;font-weight:700;margin:2px 2px 6px}
 #xm-root .xm-searchmsg.xm-on{display:block}
 #xm-root .xm-appbar{display:flex;gap:6px;margin:2px 0 8px}
-#xm-root .xm-appbtn{flex:1 1 0;max-width:240px;min-height:48px;display:flex;align-items:center;justify-content:center;padding:6px 4px;background:#b71c1c;border:2px solid #ff6e6e;border-radius:12px;color:#fff;font-size:17px;font-weight:800;letter-spacing:2px;white-space:nowrap;text-decoration:none;text-shadow:0 1px 2px rgba(0,0,0,.45)}
-#xm-root .xm-appbtn:active{background:#8e1414}
+#xm-root .xm-appbtn{flex:1 1 0;max-width:240px;min-height:48px;display:flex;align-items:center;justify-content:center;padding:6px 4px;background:#f7d9e3;border:2px solid #f0b4cb;border-radius:12px;color:#5b2a3d;font-size:17px;font-weight:800;letter-spacing:2px;white-space:nowrap;text-decoration:none}
+#xm-root .xm-appbtn:nth-child(1){background:#b9e8cd;border-color:#7fcfa5;color:#14532d}
+#xm-root .xm-appbtn:nth-child(2){background:#fdeabb;border-color:#f0c96e;color:#7a4a12}
+#xm-root .xm-appbtn:nth-child(3){background:#e6d4f7;border-color:#c4a3e8;color:#4c2a6e}
+#xm-root .xm-appbtn:nth-child(1):active{background:#93d9b2}
+#xm-root .xm-appbtn:nth-child(2):active{background:#f9d98c}
+#xm-root .xm-appbtn:nth-child(3):active{background:#d3b5f2}
 #xm-root .xm-sec{margin:0 0 8px;border:1px solid #ffd94d;border-radius:10px;overflow:hidden;background:var(--xm-card)}
 #xm-root .xm-favhead{display:flex;align-items:center;gap:9px;min-height:34px;padding:5px 10px;background:#8a5a00;color:#fff3d6}
 #xm-root .xm-secname{font-size:15px;font-weight:800;letter-spacing:1.5px}
@@ -430,7 +435,7 @@ if(selectBtn)selectBtn.addEventListener("click",selectAllCode);
 if(codeBox)codeBox.addEventListener("click",selectAllCode);
 })();
 </script>
-<div class="xm-version">standalone26</div>
+<div class="xm-version">standalone27</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
