@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f6ecdc">
-<meta name="version" content="standalone9">
+<meta name="version" content="standalone10">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v1.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v1.svg">
@@ -230,11 +230,13 @@ td .formula{text-align:left}
 .sheet td,.sheet th{text-align:left}
 .sheet td.amt,.sheet th.amt{text-align:right}
 #sourceSec .note-body{font-size:.9rem;color:#5d4f42;background:#fbf3e2;border-radius:12px;padding:10px 12px}
-#sourceSec .note-body p{margin:4px 0}
-#sourceSec .note-body,#sourceSec .note-body p{text-align:center}
+#sourceSec .note-body,#sourceSec .note-body p{text-align:left}
+#sourceSec .note-body p{margin:6px 0;line-height:1.75;padding-left:1em;text-indent:-1em}
 details.note .note-body{text-align:left}
 .toast{text-align:center}
-.export-hint{text-align:center}
+/* 長段說明一律靠左（2026-12-18 使用者：置中太醜）：頁尾、匯出提示、
+   加薪小字、術語說明靠左；標題、按鈕、欄位內容置中維持不變 */
+.foot,.export-hint,.raise-row .rhint,.dlg-body p{text-align:left}
 
 /* 各區標題列排齊（2026-12-18 使用者：看起來不整齊）：
    左邊編號徽章＋標題靠左；右邊金額小字＋清除鍵＋展開/收合鍵固定靠右，
@@ -1590,7 +1592,7 @@ loadState();
 render();
 
 </script>
-<div class="xm-version">standalone9</div>
+<div class="xm-version">standalone10</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>

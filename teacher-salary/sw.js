@@ -1,4 +1,4 @@
-const CACHE = 'teacher-salary-standalone9';
+const CACHE = 'teacher-salary-standalone10';
 const ASSETS = ['./index.html', './manifest.webmanifest', './icons/icon-v1.svg'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
