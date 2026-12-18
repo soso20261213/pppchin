@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f6ecdc">
-<meta name="version" content="standalone16">
+<meta name="version" content="standalone17">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v1.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v1.svg">
@@ -29,8 +29,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","
 button,select,input{font:inherit}
 button,select,summary{min-height:40px}
 input:not([type=checkbox]){min-height:44px}
-/* sticky summary */
-.sticky{position:sticky;top:8px;z-index:50;background:#fffdf7;border:2px solid #e3cfa8;border-radius:18px;padding:12px 16px;box-shadow:0 6px 20px rgba(120,90,40,.16)}
+/* 實領摘要：一般區塊，跟著頁面捲動，不鎖定上方（手機桌面都不 sticky/fixed） */
+.sticky{position:static;background:#fffdf7;border:2px solid #e3cfa8;border-radius:18px;padding:12px 16px;box-shadow:0 6px 20px rgba(120,90,40,.16)}
 .sticky .row1{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .sticky .lbl{font-weight:900;font-size:1.05rem;color:var(--mint)}
 .sticky .net{font-size:2.15rem;font-weight:900;letter-spacing:.5px;line-height:1.1}
@@ -1820,7 +1820,7 @@ loadState();
 render();
 
 </script>
-<div class="xm-version">standalone16</div>
+<div class="xm-version">standalone17</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
