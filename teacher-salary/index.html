@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f6ecdc">
-<meta name="version" content="standalone17">
+<meta name="version" content="standalone18">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v1.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v1.svg">
@@ -490,25 +490,23 @@ td.va-val .formula{font-size:.8rem;color:var(--muted);font-weight:400}
 <div class="sec-head h-butter collapsible-head" data-toggle="clockSec" data-name="鐘點費"><span class="no">03</span><span class="sec-title">鐘點費</span><span class="sec-actions"><span class="sec-summary" id="sumClock"></span><button type="button" class="sec-clear" data-clear-section="clock" aria-label="清除鐘點費">清除</button><button type="button" class="toggle-btn" aria-expanded="false" aria-controls="clockBody" aria-label="展開鐘點費">展開 ▾</button></span></div>
 <div class="sec-body" id="clockBody">
 <details class="note"><summary>說明 ▾</summary><div class="note-body">
-<p>兼代課／超鐘點單價 114/9/1 起：國小 405、國中 455、高中 505 元／節。實際依出勤節數核發，段考、放假週會少算，請填本月實際節數。</p>
+<p>兼代課／超鐘點單價 114/9/1 起：國小 405、國中 455、高中 505 元／節。實際依出勤節數核發，段考、放假週會少算，請直接填本月實際節數（次），五週的月份就填五週的次數。</p>
 <p>輔導課各縣市規定不同，請依學校實際核發的單價填。</p>
 <p>社團課鐘點各縣市與學校規定不同，沒有全國統一價，請依學校實際核發的單價填。</p>
 <p>課後班是放學後的課後照顧、第八節輔導、學習扶助這一類，跟超鐘點不同，單價各縣市與學校規定不同，請依學校實際核發的單價填。</p>
 </div></details>
 <div class="grid">
-<div class="field"><span class="flabel"><button type="button" class="term" data-t="兼代課">兼代課／超鐘點</button>每週節數</span>
-<input type="number" id="subPerWeek" inputmode="numeric" min="0" value="0" placeholder="例：4">
-</div>
-<div class="field"><span class="flabel">本月週數</span>
-<select id="subWeeks"><option value="1">1 週</option><option value="2">2 週</option><option value="3">3 週</option><option value="4" selected>4 週</option></select>
-</div>
-<div class="field"><span class="flabel">全年上課月數（年度模式用）</span>
-<select id="subMonths"></select>
-<div class="hint">寒暑假通常不上課，預設 10 個月</div>
+<div class="field"><span class="flabel"><button type="button" class="term" data-t="兼代課">兼代課／超鐘點</button>本月節數（次）</span>
+<input type="number" id="subHours" inputmode="numeric" min="0" value="0" placeholder="例：16">
+<div class="hint">直接填本月實際次數，五週的月份就填五週的節數，不用再乘週數</div>
 </div>
 <div class="field"><span class="flabel">每節單價（依階段自動帶，可改）</span>
 <input type="number" id="subRate" inputmode="numeric" min="0" value="455">
 <div class="hint" id="subHint"></div>
+</div>
+<div class="field"><span class="flabel">全年上課月數（年度模式用）</span>
+<select id="subMonths"></select>
+<div class="hint">寒暑假通常不上課，預設 10 個月；全年＝本月節數×單價×全年月份</div>
 </div>
 <div class="field"><span class="flabel"><button type="button" class="term" data-t="輔導課">輔導課</button>本月節數</span>
 <input type="number" id="tutorHours" inputmode="numeric" min="0" value="0" placeholder="例：8">
@@ -930,8 +928,7 @@ var homeroom=isCare?0:($("homeroom").checked?4000:0);
 var special=isCare?0:(parseInt($("special").value,10)||0);
 var adminBonus=(isCare&&careEdu==="assistant")?0:(parseInt($("adminBonus").value,10)||0);
 var region=regionCalc(base,isScenario);
-var subPerWeek=Math.max(0,num("subPerWeek")),subWeeks=parseInt($("subWeeks").value,10)||4;
-var subHours=subPerWeek*subWeeks,subRate=Math.max(0,num("subRate"));
+var subHours=Math.max(0,num("subHours")),subRate=Math.max(0,num("subRate"));
 var tutorHours=Math.max(0,num("tutorHours")),tutorRate=Math.max(0,num("tutorRate"));
 var subPay=Math.round(subHours*subRate),tutorPay=Math.round(tutorHours*tutorRate);
 var clubHours=Math.max(0,num("clubHours")),clubRate=Math.max(0,num("clubRate"));
@@ -951,7 +948,7 @@ if(admin)addItems.push({name:"主管職務加給",sub:before?"加2000前":"",amo
 }
 if(adminBonus)addItems.push({name:"行政工作獎金",amount:adminBonus});
 if(region.total)addItems.push({name:"地域加給",sub:region.custom?"自訂金額":"",amount:region.total});
-if(subPay)addItems.push({name:"兼代課／超鐘點",sub:subHours+" 節 × "+fmt(subRate),amount:subPay});
+if(subPay)addItems.push({name:"兼代課／超鐘點",sub:subHours+" 節（次） × "+fmt(subRate),amount:subPay});
 if(tutorPay)addItems.push({name:"輔導課",sub:tutorHours+" 節 × "+fmt(tutorRate),amount:tutorPay});
 if(clubPay)addItems.push({name:"社團課",sub:clubHours+" 節 × "+fmt(clubRate),amount:clubPay});
 if(afterPay)addItems.push({name:"課後班",sub:afterHours+" 節 × "+fmt(afterRate),amount:afterPay});
@@ -1080,7 +1077,7 @@ $("academicShow").value=fmt(r.academic)+" 元";
 $("academicHint").textContent=(r.cert?("依 "+r.point+" 薪點級距"):("全額 "+fmt(r.acadFull)+" × 八折"))+(r.before?"（加2000前）":"");
 $("regionShow").value=fmt(r.region.total)+" 元";
 $("regionHint").textContent=r.region.note;
-$("subHint").textContent=r.isCare?("本月共 "+r.subHours+" 節，"+fmt(r.subPay)+" 元（單價依園所核發，可自行改）"):("本月共 "+r.subHours+" 節，"+fmt(r.subPay)+" 元（"+STAGE_NAME[$("stage").value]+"標準 "+STAGE_RATE[$("stage").value]+" 元／節）");
+$("subHint").textContent=r.isCare?("本月 "+r.subHours+" 節（次），"+fmt(r.subPay)+" 元（單價依園所核發，可自行改）"):("本月 "+r.subHours+" 節（次），"+fmt(r.subPay)+" 元（"+STAGE_NAME[$("stage").value]+"標準 "+STAGE_RATE[$("stage").value]+" 元／節）");
 $("tutorHint").textContent="本月 "+fmt(r.tutorPay)+" 元";
 $("clubHint").textContent="本月 "+fmt(r.clubPay)+" 元";
 $("afterHint").textContent="本月 "+fmt(r.afterPay)+" 元";
@@ -1197,7 +1194,7 @@ $("cert").checked=true;$("homeroom").checked=false;$("special").value="0";
 $("adminRole").value="none";$("adminBonus").value="0";
 $("remote").value="0";$("mountain").value="0";$("island").value="0";
 $("regionYears").value="0";$("regionCustom").value="";
-$("subPerWeek").value="0";$("subWeeks").value="4";$("subMonths").value="10";$("tutorMonths").value="10";$("clubMonths").value="10";$("afterMonths").value="10";$("subRate").value="455";$("tutorHours").value="0";$("tutorRate").value="0";$("clubHours").value="0";$("clubRate").value="0";$("afterHours").value="0";$("afterRate").value="0";
+$("subHours").value="0";$("subMonths").value="10";$("tutorMonths").value="10";$("clubMonths").value="10";$("afterMonths").value="10";$("subRate").value="455";$("tutorHours").value="0";$("tutorRate").value="0";$("clubHours").value="0";$("clubRate").value="0";$("afterHours").value="0";$("afterRate").value="0";
 $("customAddList").innerHTML="";$("customDedList").innerHTML="";
 $("voluntary").value="0";$("laborVoluntary").value="0";
 $("dependents").value="0";$("healthOverride").value="";
@@ -1247,7 +1244,7 @@ $("remote").value="0";$("mountain").value="0";$("island").value="0";
 $("regionYears").value="0";$("regionCustom").value="";
 }},
 clock:{name:"鐘點費",fn:function(){
-$("subPerWeek").value="0";$("subWeeks").value="4";
+$("subHours").value="0";
 $("subMonths").value="10";$("tutorMonths").value="10";$("clubMonths").value="10";$("afterMonths").value="10";
 $("subRate").value=STAGE_RATE[$("stage").value]||455;
 $("tutorHours").value="0";$("tutorRate").value="0";
@@ -1582,7 +1579,7 @@ h+=vaSec("02",termBtn("地域加給"),"h-sky",t+"</tbody></table>");
 /* 03 鐘點費 */
 function clockRow(name,sub,amount){return vaAmt(name,sub,amount,false)}
 t="<table><tbody>";
-t+=clockRow(termBtn("兼代課")+"／超鐘點","每週 "+esc($("subPerWeek").value||"0")+" 節 × "+esc(selText("subWeeks"))+"＝"+r.subHours+" 節 × "+fmt(num("subRate"))+" 元，全年 "+esc(selText("subMonths")),r.subPay);
+t+=clockRow(termBtn("兼代課")+"／超鐘點","本月 "+esc($("subHours").value||"0")+" 節（次） × "+fmt(num("subRate"))+" 元，全年 "+esc(selText("subMonths")),r.subPay);
 t+=clockRow(termBtn("輔導課"),"本月 "+esc($("tutorHours").value||"0")+" 節 × "+fmt(num("tutorRate"))+" 元，全年 "+esc(selText("tutorMonths")),r.tutorPay);
 t+=clockRow(termBtn("社團課"),"本月 "+esc($("clubHours").value||"0")+" 節 × "+fmt(num("clubRate"))+" 元，全年 "+esc(selText("clubMonths")),r.clubPay);
 t+=clockRow(termBtn("課後班"),"本月 "+esc($("afterHours").value||"0")+" 節 × "+fmt(num("afterRate"))+" 元，全年 "+esc(selText("afterMonths")),r.afterPay);
@@ -1733,7 +1730,7 @@ var STORAGE_KEY="teacher-salary-calc-v1";
 var suppressSave=false;
 var SAVE_FIELDS=["identity","stage","salaryPoint","special","adminRole","adminBonus","careEdu","careLevel","careAdminRole",
 "remote","mountain","island","regionYears","regionCustom",
-"subPerWeek","subWeeks","subMonths","subRate","tutorHours","tutorRate","tutorMonths","clubHours","clubRate","clubMonths","afterHours","afterRate","afterMonths",
+"subHours","subMonths","subRate","tutorHours","tutorRate","tutorMonths","clubHours","clubRate","clubMonths","afterHours","afterRate","afterMonths",
 "voluntary","laborVoluntary","dependents","healthOverride","yearEndMonths","appraisal","raisePct"];
 var SAVE_CHECKS=["cert","homeroom"];
 function collectCustomRows(listId){
@@ -1769,6 +1766,15 @@ if(el.tagName==="SELECT"){
 for(var i=0;i<el.options.length;i++){if(el.options[i].value===String(v)){el.value=String(v);break}}
 }else{el.value=v}
 });
+/* 舊版存檔換算：兼代課原「每週節數×本月週數」，新版直接填本月節數（次）；
+   沒有新欄位 subHours 時，把舊的每週×週數帶入本月節數，金額不遺失。
+   之後 render() 存檔只寫新欄位，舊欄位自然淘汰。 */
+if(data.fields&&(data.fields.subHours===undefined||data.fields.subHours===null||data.fields.subHours==="")&&data.fields.subPerWeek!==undefined&&data.fields.subPerWeek!==null){
+var oldPerWeek=parseFloat(data.fields.subPerWeek),oldWeeks=parseFloat(data.fields.subWeeks);
+if(isNaN(oldPerWeek)||oldPerWeek<0)oldPerWeek=0;
+if(isNaN(oldWeeks)||oldWeeks<=0)oldWeeks=4;
+$("subHours").value=String(oldPerWeek*oldWeeks);
+}
 if(data.checks)SAVE_CHECKS.forEach(function(id){
 if(typeof data.checks[id]==="boolean")$(id).checked=data.checks[id];
 });
@@ -1820,7 +1826,7 @@ loadState();
 render();
 
 </script>
-<div class="xm-version">standalone17</div>
+<div class="xm-version">standalone18</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
