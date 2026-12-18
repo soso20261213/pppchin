@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f6ecdc">
-<meta name="version" content="standalone10">
+<meta name="version" content="standalone11">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v1.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v1.svg">
@@ -139,6 +139,13 @@ dialog#previewDialog::backdrop,dialog#imageDialog::backdrop{background:rgba(59,4
 #imagePreviewImg{width:100%;height:auto;display:block;border-radius:12px;border:1.5px solid var(--line)}
 .image-hint{color:var(--muted);font-size:.88rem;text-align:center;margin:10px 0 0}
 .share-hint{color:var(--peach);font-size:.88rem;font-weight:700;text-align:center;margin:0;padding:8px 16px 0;flex:none}
+/* 電腦不支援圖檔分享時的替代選項：下載圖檔自己傳 LINE，或用 LINE 傳連結 */
+.share-fallback{margin:10px 16px 0;padding:12px 14px;background:#e7f6ec;border:1.5px solid #b7e2c6;border-radius:14px;flex:none}
+.share-fallback p{margin:0 0 10px;font-size:.88rem;text-align:left}
+.share-fallback-btns{display:flex;gap:8px}
+.share-fallback-btns .btn{flex:1 1 0;padding:10px 4px;white-space:nowrap;text-align:center}
+a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.line{background:#047a35}
 .preview-head{background:#5c7a3a;color:#fff;font-weight:900;font-size:1.12rem;padding:10px 16px;flex:none}
 .preview-body{overflow-y:auto;padding:16px}
 .preview-foot{display:flex;gap:8px;padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-top:1.5px solid var(--line);flex:none}
@@ -624,7 +631,7 @@ column-gap:8px;row-gap:0;padding:10px 12px}
 <button type="button" class="btn lav" id="previewBtn">薪資預覽</button>
 <button type="button" class="btn peach" id="imageBtn">存成圖檔</button>
 </div>
-<p class="export-hint no-print">PDF列印：在列印視窗選「另存為 PDF」；薪資預覽裡可直接下載圖檔或分享；存成圖檔先看圖片再下載／分享（手機也可長按圖片存到相簿）。</p>
+<p class="export-hint no-print">PDF列印：在列印視窗選「另存為 PDF」；薪資預覽裡可直接下載圖檔或分享（電腦不能直接傳圖片到 LINE，按分享會出現下載圖檔／用 LINE 傳連結）；存成圖檔先看圖片再下載／分享（手機也可長按圖片存到相簿）。</p>
 </div>
 </section>
 
@@ -694,6 +701,13 @@ column-gap:8px;row-gap:0;padding:10px 12px}
 <div class="preview-head" id="previewTitle">薪資預覽</div>
 <div class="preview-body" id="previewBody"></div>
 <p class="share-hint hidden" id="previewShareHint"></p>
+<div class="share-fallback hidden" id="previewShareFallback">
+<p>電腦瀏覽器不能直接把圖片分享到 LINE。先下載圖檔，再拖進 LINE 對話傳送；或改用 LINE 傳試算頁連結。</p>
+<div class="share-fallback-btns">
+<button type="button" class="btn peach" id="previewFallbackDownloadBtn">下載圖檔</button>
+<a class="btn line" id="previewFallbackLineBtn" target="_blank" rel="noopener" href="https://line.me/R/msg/text/?%E6%95%99%E5%B8%AB%E8%96%AA%E8%B3%87%E8%A9%A6%E7%AE%97%EF%BC%8C%E9%BB%9E%E9%96%8B%E5%B0%B1%E8%83%BD%E7%AE%97%EF%BC%9Ahttps%3A%2F%2Fsoso20261213.github.io%2Fpppchin%2Fteacher-salary%2F">用 LINE 傳連結</a>
+</div>
+</div>
 <div class="preview-foot">
 <button type="button" class="btn secondary" id="previewPrintBtn">PDF列印</button>
 <button type="button" class="btn peach" id="previewImageBtn">下載圖檔</button>
@@ -709,6 +723,13 @@ column-gap:8px;row-gap:0;padding:10px 12px}
 <p class="image-hint">手機可長按圖片存到相簿，或按下方下載／分享。</p>
 </div>
 <p class="share-hint hidden" id="imageShareHint"></p>
+<div class="share-fallback hidden" id="imageShareFallback">
+<p>電腦瀏覽器不能直接把圖片分享到 LINE。先下載圖檔，再拖進 LINE 對話傳送；或改用 LINE 傳試算頁連結。</p>
+<div class="share-fallback-btns">
+<button type="button" class="btn peach" id="imageFallbackDownloadBtn">下載圖檔</button>
+<a class="btn line" id="imageFallbackLineBtn" target="_blank" rel="noopener" href="https://line.me/R/msg/text/?%E6%95%99%E5%B8%AB%E8%96%AA%E8%B3%87%E8%A9%A6%E7%AE%97%EF%BC%8C%E9%BB%9E%E9%96%8B%E5%B0%B1%E8%83%BD%E7%AE%97%EF%BC%9Ahttps%3A%2F%2Fsoso20261213.github.io%2Fpppchin%2Fteacher-salary%2F">用 LINE 傳連結</a>
+</div>
+</div>
 <div class="preview-foot">
 <button type="button" class="btn peach" id="imageDownloadBtn">下載圖檔</button>
 <button type="button" class="btn lav" id="imageShareBtn">分享</button>
@@ -1264,12 +1285,31 @@ setTimeout(function(){t.classList.remove("show")},2200);
 
 /* 存成圖檔：與薪資預覽／PDF 同一份精簡明細，用 canvas 手繪成 PNG（2 倍解析度）。
    明細區「存成圖檔」先跳圖片預覽覆蓋層（下載／分享／關閉，手機可長按存相簿）；
-   薪資預覽裡「下載圖檔」直接下載、「分享」帶圖檔分享，不支援分享圖檔就退回下載 */
-var imageHref=null,imageObjectUrl=null,imageBlob=null,lastImageBtn=null;
+   薪資預覽裡「下載圖檔」直接下載、「分享」帶圖檔分享。
+   分享先用 navigator.canShare({files}) 判斷：支援才跳系統分享（手機可選 LINE）；
+   電腦瀏覽器不支援圖檔分享，按分享改在覆蓋層顯示「下載圖檔」（下載後自己拖進 LINE）
+   與「用 LINE 傳連結」兩個選項，不再沒反應、也不自動下載。 */
+var imageHref=null,imageObjectUrl=null,imageBlob=null,lastImageBtn=null,shareImageReady=false;
 function setShareHint(msg){
 ["previewShareHint","imageShareHint"].forEach(function(id){
 var el=$(id);if(el){el.textContent=msg;el.classList.toggle("hidden",!msg)}
 });
+}
+function canShareImageFile(file){
+try{return !!(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){return false}
+}
+function browserCanShareFiles(){
+try{return canShareImageFile(new File([""],"教師薪資明細.png",{type:"image/png"}))}catch(e){return false}
+}
+function hideShareFallbacks(){
+["previewShareFallback","imageShareFallback"].forEach(function(id){
+var el=$(id);if(el)el.classList.add("hidden");
+});
+}
+function showShareFallback(source){
+hideShareFallbacks();setShareHint("");
+var el=$(source==="image"?"imageShareFallback":"previewShareFallback");
+if(el)el.classList.remove("hidden");
 }
 function downloadHref(href,silent){
 var a=document.createElement("a");
@@ -1277,25 +1317,23 @@ a.href=href;a.download="教師薪資明細.png";
 document.body.appendChild(a);a.click();a.remove();
 if(!silent){toast("已下載圖檔：教師薪資明細.png");setShareHint("已下載圖檔：教師薪資明細.png")}
 }
-function shareBlob(blob,href,revoke){
-function fallback(){
-downloadHref(href,true);
-toast("這個瀏覽器不支援分享圖檔，已改為下載");
-setShareHint("這個瀏覽器不支援分享圖檔，已改為下載");
-if(revoke)setTimeout(function(){URL.revokeObjectURL(href)},4000);
-}
+function shareBlob(blob,href,revoke,source){
+/* 先存好圖檔，替代選項的「下載圖檔」才有東西可下，也不回收網址 */
+if(imageObjectUrl&&imageObjectUrl!==href)URL.revokeObjectURL(imageObjectUrl);
+imageObjectUrl=revoke?href:null;
+imageHref=href;imageBlob=blob;shareImageReady=true;
 var file=null;
 try{if(blob)file=new File([blob],"教師薪資明細.png",{type:"image/png"})}catch(e){}
-if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+if(file&&canShareImageFile(file)){
 navigator.share({files:[file],title:"教師薪資明細"}).then(function(){
-if(revoke)URL.revokeObjectURL(href);
+hideShareFallbacks();
 }).catch(function(err){
-if(err&&err.name==="AbortError"){if(revoke)URL.revokeObjectURL(href);return}
-fallback();
+if(err&&err.name==="AbortError")return;
+showShareFallback(source);
 });
-}else fallback();
+}else showShareFallback(source);
 }
-function saveImage(btn,mode){
+function saveImage(btn,mode,source){
 if(!window.__last)render();
 var s=window.__last,r=s.r,bonus=s.bonus,annual=s.annual;
 var subtitle=(r.isCare?careSubtitle(r):(IDENTITY_NAME[r.identity]+"・"+STAGE_NAME[$("stage").value]+"・"+r.point+" 薪點"))+(r.before?"・加2000前":"");
@@ -1403,12 +1441,13 @@ downloadHref(href);
 if(revoke)setTimeout(function(){URL.revokeObjectURL(href)},4000);
 return;
 }
-if(mode==="share"){shareBlob(blob,href,revoke);return}
-if(imageObjectUrl)URL.revokeObjectURL(imageObjectUrl);
+if(mode==="share"){shareBlob(blob,href,revoke,source||"preview");return}
+if(imageObjectUrl&&imageObjectUrl!==href)URL.revokeObjectURL(imageObjectUrl);
 imageObjectUrl=revoke?href:null;
-imageHref=href;imageBlob=blob;
+imageHref=href;imageBlob=blob;shareImageReady=true;
+if(mode==="store")return;
 lastImageBtn=btn||null;
-setShareHint("");
+setShareHint("");hideShareFallbacks();
 $("imagePreviewImg").src=href;
 var d=$("imageDialog");
 d.querySelector(".preview-body").scrollTop=0;
@@ -1433,12 +1472,25 @@ document.fonts.load('400 27px "Noto Sans TC"')
 }
 $("imageBtn").addEventListener("click",function(){saveImage(this,"preview")});
 $("previewImageBtn").addEventListener("click",function(){saveImage(this,"download")});
-$("previewShareBtn").addEventListener("click",function(){saveImage(this,"share")});
+$("previewShareBtn").addEventListener("click",function(){
+if(browserCanShareFiles()){saveImage(this,"share","preview");return}
+/* 電腦不支援：立刻顯示替代選項，圖檔在背景產生好供「下載圖檔」用 */
+shareImageReady=false;
+showShareFallback("preview");
+saveImage(this,"store","preview");
+});
+$("previewFallbackDownloadBtn").addEventListener("click",function(){
+if(shareImageReady&&imageHref)downloadHref(imageHref);
+else saveImage(this,"download");
+});
 $("imageDownloadBtn").addEventListener("click",function(){
 if(imageHref)downloadHref(imageHref);
 });
+$("imageFallbackDownloadBtn").addEventListener("click",function(){
+if(imageHref)downloadHref(imageHref);
+});
 $("imageShareBtn").addEventListener("click",function(){
-if(imageHref)shareBlob(imageBlob,imageHref,false);
+if(imageHref)shareBlob(imageBlob,imageHref,false,"image");
 });
 function closeImagePreview(){
 var d=$("imageDialog");
@@ -1455,7 +1507,7 @@ function doPrint(){window.print()}
 $("printBtn").addEventListener("click",doPrint);
 $("previewPrintBtn").addEventListener("click",doPrint);
 $("previewBtn").addEventListener("click",function(){
-render();setShareHint("");
+render();setShareHint("");hideShareFallbacks();
 var d=$("previewDialog");
 $("previewBody").scrollTop=0;
 if(typeof d.showModal==="function")d.showModal();else d.setAttribute("open","");
@@ -1592,7 +1644,7 @@ loadState();
 render();
 
 </script>
-<div class="xm-version">standalone10</div>
+<div class="xm-version">standalone11</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
