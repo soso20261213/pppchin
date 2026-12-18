@@ -307,6 +307,7 @@ section.form-sec{display:none!important}
 <p>兼代課／超鐘點單價 114/9/1 起：國小 405、國中 455、高中 505 元／節。實際依出勤節數核發，段考、放假週會少算，請填本月實際節數。</p>
 <p>輔導課各縣市規定不同，請依學校實際核發的單價填。</p>
 <p>社團課鐘點各縣市與學校規定不同，沒有全國統一價，請依學校實際核發的單價填。</p>
+<p>課後班是放學後的課後照顧、第八節輔導、學習扶助這一類，跟超鐘點不同，單價各縣市與學校規定不同，請依學校實際核發的單價填。</p>
 </div></details>
 <div class="grid">
 <div class="field"><span class="flabel"><button type="button" class="term" data-t="兼代課">兼代課／超鐘點</button>每週節數</span>
@@ -342,6 +343,16 @@ section.form-sec{display:none!important}
 </div>
 <div class="field"><span class="flabel">社團課全年上課月數（年度模式用）</span>
 <select id="clubMonths"></select>
+</div>
+<div class="field"><span class="flabel"><button type="button" class="term" data-t="課後班">課後班</button>本月節數</span>
+<input type="number" id="afterHours" inputmode="numeric" min="0" value="0" placeholder="例：8">
+</div>
+<div class="field"><span class="flabel">課後班每節單價（自訂）</span>
+<input type="number" id="afterRate" inputmode="numeric" min="0" value="0" placeholder="例：400">
+<div class="hint" id="afterHint"></div>
+</div>
+<div class="field"><span class="flabel">課後班全年上課月數（年度模式用）</span>
+<select id="afterMonths"></select>
 </div>
 </div>
 </div>
@@ -459,7 +470,7 @@ section.form-sec{display:none!important}
 <div class="sec-body">
 <details class="note"><summary>說明 ▾</summary><div class="note-body">
 <p>預設 4% 是 116 年<button type="button" class="term" data-t="通案調薪">通案調薪</button>預估，預計 116/1/1 生效，待 116 年度中央政府總預算通過後實施，尚未確定。可以自己改百分比試算（可填小數，如 3、3.5、5、10）。</p>
-<p>調升：本薪、學術研究加給、主管職務加給。導師、特教、行政工作獎金、鐘點費（含輔導課、社團課）、地域加給基本數額不調；地域年資加成隨本薪重算。扣款（退撫、公保、健保級距、自提）同步重算，健保以調薪後固定薪重新對照級距（手動覆寫不套用）。</p>
+<p>調升：本薪、學術研究加給、主管職務加給。導師、特教、行政工作獎金、鐘點費（含輔導課、社團課、課後班）、地域加給基本數額不調；地域年資加成隨本薪重算。扣款（退撫、公保、健保級距、自提）同步重算，健保以調薪後固定薪重新對照級距（手動覆寫不套用）。</p>
 <p>預估金額以現行金額乘上加薪百分比後四捨五入到元；實際實施時薪額表會重編，金額可能差幾十元，以新待遇表為準。</p>
 </div></details>
 <div class="raise-row no-print">
@@ -549,6 +560,7 @@ var TERMS={
 "兼代課":"兼任或代理別人課程、或超過基本授課節數的鐘點費，按節計算。",
 "輔導課":"課後輔導的鐘點費，單價各縣市規定不同，依學校核發填。",
 "社團課":"學生社團活動的指導鐘點費，單價各縣市與學校規定不同，依學校實際核發填。",
+"課後班":"放學後的課後照顧、第八節輔導、學習扶助等鐘點費，跟超鐘點不同，單價各縣市與學校規定不同，依學校實際核發填。",
 "公保":"公教人員保險，正式教師參加，保費只看本薪，自己負擔 35%。",
 "自願增提":"個人專戶制教師可自願多提繳退撫儲金，上限本薪兩倍的 5.25%，免課稅。",
 "退撫":"退休撫卹的提撥，正式教師每月從薪水扣自己負擔的 35% 部分。",
@@ -578,7 +590,7 @@ html+='<option value="'+p[0]+'"'+(p[0]===245?" selected":"")+'>'+p[0]+" 薪點�
 });
 sel.innerHTML=html;
 })();
-["subMonths","tutorMonths","clubMonths"].forEach(function(id){
+["subMonths","tutorMonths","clubMonths","afterMonths"].forEach(function(id){
  var h="";for(var m=1;m<=12;m++)h+='<option value="'+m+'"'+(m===10?" selected":"")+">"+m+" 個月</option>";
  $(id).innerHTML=h;
 });
@@ -651,6 +663,8 @@ var tutorHours=Math.max(0,num("tutorHours")),tutorRate=Math.max(0,num("tutorRate
 var subPay=Math.round(subHours*subRate),tutorPay=Math.round(tutorHours*tutorRate);
 var clubHours=Math.max(0,num("clubHours")),clubRate=Math.max(0,num("clubRate"));
 var clubPay=Math.round(clubHours*clubRate);
+var afterHours=Math.max(0,num("afterHours")),afterRate=Math.max(0,num("afterRate"));
+var afterPay=Math.round(afterHours*afterRate);
 var addItems=[],dedItems=[];
 addItems.push({name:"本薪",sub:point+" 薪點",amount:base});
 addItems.push({name:"學術研究加給",sub:cert?"":"未具證八折",amount:academic});
@@ -662,6 +676,7 @@ if(region.total)addItems.push({name:"地域加給",sub:region.custom?"自訂金�
 if(subPay)addItems.push({name:"兼代課／超鐘點",sub:subHours+" 節 × "+fmt(subRate),amount:subPay});
 if(tutorPay)addItems.push({name:"輔導課",sub:tutorHours+" 節 × "+fmt(tutorRate),amount:tutorPay});
 if(clubPay)addItems.push({name:"社團課",sub:clubHours+" 節 × "+fmt(clubRate),amount:clubPay});
+if(afterPay)addItems.push({name:"課後班",sub:afterHours+" 節 × "+fmt(afterRate),amount:afterPay});
 customItems("customAddList").forEach(function(c){addItems.push({name:c.name,sub:"自訂",amount:c.amount})});
 
 var fixed=base+academic+homeroom+special+admin+region.total;
@@ -698,7 +713,7 @@ var ded=dedItems.reduce(function(s,i){return s+i.amount},0);
 return{point:point,base:base,academic:academic,acadFull:acadFull,cert:cert,admin:admin,
 homeroom:homeroom,special:special,adminBonus:adminBonus,region:region,fixed:fixed,
 addItems:addItems,dedItems:dedItems,gross:gross,ded:ded,net:gross-ded,
-healthGrade:healthGrade,healthPer:healthPer,subPay:subPay,tutorPay:tutorPay,clubPay:clubPay,identity:identity,admin0:admin0,subHours:subHours};
+healthGrade:healthGrade,healthPer:healthPer,subPay:subPay,tutorPay:tutorPay,clubPay:clubPay,afterPay:afterPay,identity:identity,admin0:admin0,subHours:subHours};
 }
 
 function termBtn(name){
@@ -719,8 +734,8 @@ function bonusCalc(r){
  return{months:months,yearEndBase:yearEndBase,yearEnd:yearEnd,appraisalBase:appraisalBase,appraisal:appraisal,total:yearEnd+appraisal};
 }
 function annualCalc(r,bonus){
- var fixedMonthly=r.gross-r.subPay-r.tutorPay-r.clubPay;
- var grossYear=fixedMonthly*12+r.subPay*(parseInt($("subMonths").value,10)||10)+r.tutorPay*(parseInt($("tutorMonths").value,10)||10)+r.clubPay*(parseInt($("clubMonths").value,10)||10)+bonus.total;
+ var fixedMonthly=r.gross-r.subPay-r.tutorPay-r.clubPay-r.afterPay;
+ var grossYear=fixedMonthly*12+r.subPay*(parseInt($("subMonths").value,10)||10)+r.tutorPay*(parseInt($("tutorMonths").value,10)||10)+r.clubPay*(parseInt($("clubMonths").value,10)||10)+r.afterPay*(parseInt($("afterMonths").value,10)||10)+bonus.total;
  var dedYear=r.ded*12;
  return{gross:grossYear,ded:dedYear,net:grossYear-dedYear};
 }
@@ -748,6 +763,7 @@ $("regionHint").textContent=r.region.note;
 $("subHint").textContent="本月共 "+r.subHours+" 節，"+fmt(r.subPay)+" 元（"+STAGE_NAME[$("stage").value]+"標準 "+STAGE_RATE[$("stage").value]+" 元／節）";
 $("tutorHint").textContent="本月 "+fmt(r.tutorPay)+" 元";
 $("clubHint").textContent="本月 "+fmt(r.clubPay)+" 元";
+$("afterHint").textContent="本月 "+fmt(r.afterPay)+" 元";
 $("healthHint").textContent="每口 "+fmt(r.healthPer)+" 元，投保金額 "+fmt(r.healthGrade);
 
 /* sticky */
@@ -835,7 +851,7 @@ $("cert").checked=true;$("homeroom").checked=false;$("special").value="0";
 $("adminRole").value="none";$("adminBonus").value="0";
 $("remote").value="0";$("mountain").value="0";$("island").value="0";
 $("regionYears").value="0";$("regionCustom").value="";
-$("subPerWeek").value="0";$("subWeeks").value="4";$("subMonths").value="10";$("tutorMonths").value="10";$("clubMonths").value="10";$("subRate").value="455";$("tutorHours").value="0";$("tutorRate").value="0";$("clubHours").value="0";$("clubRate").value="0";
+$("subPerWeek").value="0";$("subWeeks").value="4";$("subMonths").value="10";$("tutorMonths").value="10";$("clubMonths").value="10";$("afterMonths").value="10";$("subRate").value="455";$("tutorHours").value="0";$("tutorRate").value="0";$("clubHours").value="0";$("clubRate").value="0";$("afterHours").value="0";$("afterRate").value="0";
 $("customAddList").innerHTML="";$("customDedList").innerHTML="";
 $("voluntary").value="0";$("laborVoluntary").value="0";
 $("dependents").value="0";$("healthOverride").value="";
@@ -933,7 +949,7 @@ var STORAGE_KEY="teacher-salary-calc-v1";
 var suppressSave=false;
 var SAVE_FIELDS=["identity","stage","salaryPoint","special","adminRole","adminBonus",
 "remote","mountain","island","regionYears","regionCustom",
-"subPerWeek","subWeeks","subMonths","subRate","tutorHours","tutorRate","tutorMonths","clubHours","clubRate","clubMonths",
+"subPerWeek","subWeeks","subMonths","subRate","tutorHours","tutorRate","tutorMonths","clubHours","clubRate","clubMonths","afterHours","afterRate","afterMonths",
 "voluntary","laborVoluntary","dependents","healthOverride","yearEndMonths","appraisal","raisePct"];
 var SAVE_CHECKS=["cert","homeroom"];
 function collectCustomRows(listId){
@@ -991,7 +1007,7 @@ loadState();
 render();
 
 </script>
-<div style="text-align:center;color:#a08b74;font-size:12px;padding:10px 0 4px">教師薪資試算 standalone1</div>
+<div style="text-align:center;color:#a08b74;font-size:12px;padding:10px 0 4px">教師薪資試算 standalone2</div>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
