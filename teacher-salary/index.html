@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f6ecdc">
-<meta name="version" content="standalone13">
+<meta name="version" content="standalone14">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v1.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v1.svg">
@@ -263,6 +263,21 @@ column-gap:8px;row-gap:0;padding:10px 12px}
 .sec-clear,.toggle-btn,.sec-clear-spacer{width:68px}
 .sec-clear.armed{font-size:.72rem}
 }
+/* 檢視全部＝網頁全盤檢視（不是列印明細）：覆蓋層加寬，裡面是跟主畫面
+   同款的彩色區卡片，標籤靠左、值靠右可換行，術語一樣可點 */
+dialog#previewDialog.wide{width:min(94vw,880px)}
+.va-summary{background:#fffdf7;border:2px solid #e3cfa8;border-radius:18px;padding:12px 16px;text-align:center;margin:0 0 16px}
+.va-summary .lbl{font-weight:900;color:var(--mint)}
+.va-summary .net{font-size:2.15rem;font-weight:900;line-height:1.15}
+.va-summary .net small{font-size:1rem;color:var(--peach);font-weight:900;margin-right:4px}
+.va-summary .sub{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:.92rem;color:var(--muted)}
+.va-summary .sub b{color:var(--ink)}
+#previewBody section{margin:0 0 16px}
+#previewBody section:last-child{margin-bottom:0}
+td.va-val{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;width:38%}
+td.va-val .formula{font-size:.8rem;color:var(--muted);font-weight:400}
+#previewBody table:not(.va-cmp){table-layout:fixed}
+#previewBody table:not(.va-cmp) td:first-child{width:62%}
 </style>
 </head>
 <body>
@@ -624,7 +639,7 @@ column-gap:8px;row-gap:0;padding:10px 12px}
 <button type="button" class="btn peach" id="exportImageBtn">匯出圖檔</button>
 <button type="button" class="btn lav" id="viewAllBtn">檢視全部</button>
 </div>
-<p class="export-hint no-print">匯出前先預覽，檢視全部看全盤明細。</p>
+<p class="export-hint no-print">匯出PDF、匯出圖檔都先預覽明細再下載；檢視全部看網頁全盤，每一區目前填的值與金額全部展開。</p>
 </div>
 </section>
 
@@ -963,7 +978,8 @@ return "<tr><td>"+termBtn(it.name)+(it.sub?' <span class="formula">'+it.sub+"</s
 '</td><td class="amt'+(neg?" neg":"")+'">'+(neg?"−":"")+fmt(it.amount)+"</td></tr>";
 }
 
-/* 精簡一頁明細：匯出與檢視全部共用同一份，與主畫面同一套計算 */
+/* 精簡一頁明細：匯出PDF預覽、匯出圖檔、列印共用同一份，與主畫面同一套計算。
+   檢視全部不看這份，改看網頁全盤（viewAllHTML）。 */
 function sheetHTML(r,bonus,annual){
 var h='<div class="sheet"><h2>教師薪資試算明細</h2>'+
 '<p class="sheet-sub">'+(r.isCare?careSubtitle(r):(IDENTITY_NAME[r.identity]+"・"+STAGE_NAME[$("stage").value]+"・"+r.point+" 薪點"))+(r.before?"・加2000前":"")+"</p><table><tbody>";
@@ -1081,7 +1097,6 @@ html+='<tr class="net"><td>'+termBtn("實領")+'</td><td class="amt">'+fmt(r.net
 $("detailBody").innerHTML=html;
 $("printTitle").textContent="教師薪資試算明細（"+(r.isCare?careSubtitle(r):(IDENTITY_NAME[r.identity]+"・"+STAGE_NAME[$("stage").value]+"・"+r.point+" 薪點"))+(r.before?"・加2000前":"")+"）僅供試算，實際以人事室核定為準。";
 var sheet=sheetHTML(r,bonus0,annual0);
-$("previewBody").innerHTML=sheet;
 $("printSheet").innerHTML=sheet;
 
 /* 加薪試算對照 */
@@ -1259,8 +1274,8 @@ var t=$("toast");t.textContent=msg;t.classList.add("show");
 setTimeout(function(){t.classList.remove("show")},2200);
 }
 
-/* 匯出圖檔／下載PDF：與檢視全部同一份精簡明細，用 canvas 手繪（3 倍解析度，文字清晰）。
-   明細區「匯出PDF」「匯出圖檔」都先跳預覽覆蓋層再下載；「檢視全部」只看全盤明細、
+/* 匯出圖檔／下載PDF：同一份精簡列印明細，用 canvas 手繪（3 倍解析度，文字清晰）。
+   明細區「匯出PDF」「匯出圖檔」都先跳預覽覆蓋層再下載；「檢視全部」是網頁全盤檢視、
    不放下載鈕。沒有分享按鈕：下載後自己傳 LINE 分享。 */
 var imageHref=null,imageObjectUrl=null,imageBlob=null,lastImageBtn=null;
 var DOWNLOAD_HINT="下載後，自己傳 LINE 分享。";
@@ -1481,8 +1496,150 @@ $("imageDialog").addEventListener("click",function(e){
 if(e.target===this)closeImagePreview();
 });
 
-/* 明細預覽覆蓋層：「匯出PDF」先預覽同一份明細，下方只留下載PDF／關閉；
-   「檢視全部」看全盤明細 HTML，下方只有關閉、不放下載鈕 */
+/* 檢視全部＝網頁全盤檢視：不是列印明細表，是把 01–08 每一區目前填的值
+   與算出的金額，用主畫面同款彩色卡片全部展開列出來看，下方只有關閉。
+   金額與主畫面同一套計算（compute／bonusCalc／annualCalc），術語一樣可點。 */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function selText(id){var s=$(id);return s.options[s.selectedIndex]?s.options[s.selectedIndex].textContent.trim():""}
+function vaRow(label,value){return "<tr><td>"+label+'</td><td class="va-val">'+value+"</td></tr>"}
+function vaAmt(label,sub,amount,neg){
+return "<tr><td>"+label+(sub?' <span class="formula">'+esc(sub)+"</span>":"")+
+'</td><td class="amt'+(neg?" neg":"")+'">'+(neg?"−":"")+fmt(amount)+"</td></tr>";
+}
+function vaSec(no,title,headClass,inner){
+return '<section><div class="sec-head '+headClass+'"><span class="no">'+no+'</span><span class="sec-title">'+title+
+'</span></div><div class="sec-body">'+inner+"</div></section>";
+}
+function viewAllHTML(){
+var pctRaw=parseFloat($("raisePct").value);
+var raisePct=isNaN(pctRaw)?0:pctRaw;
+var r=compute(0,false),r116=compute(raisePct,true);
+var bonus=bonusCalc(r),annual=annualCalc(r,bonus),annual116=annualCalc(r116,bonusCalc(r116));
+var formal=r.identity==="formalOld"||r.identity==="formalNew";
+var pctText=String(Math.round(raisePct*100)/100);
+function signed(n){return (n>0?"+":n<0?"−":"")+fmt(Math.abs(n))}
+var h='<div class="va-summary"><div class="lbl">'+termBtn("實領")+"（本月）</div>"+
+'<div class="net"><small>NT$</small>'+fmt(r.net)+"</div>"+
+'<div class="sub"><span>'+termBtn("應發")+"合計 <b>"+fmt(r.gross)+"</b></span>"+
+"<span>"+termBtn("扣款")+"合計 <b>"+fmt(r.ded)+"</b></span>"+
+"<span>"+esc(r.isCare?careSubtitle(r):(IDENTITY_NAME[r.identity]+"・"+STAGE_NAME[$("stage").value]+"・"+r.point+" 薪點"))+(r.before?"・加2000前":"")+"</span></div></div>";
+
+/* 01 基本設定 */
+var t="<table><tbody>";
+t+=vaRow("對照版本",r.before?"加2000前（對舊薪資單）":"115/7加2000後（現在）");
+t+=vaRow("身分",esc(selText("identity")));
+if(r.isCare){
+t+=vaRow(termBtn("教保員")+"學歷／"+termBtn("助理教保員"),esc(selText("careEdu")));
+t+=vaAmt(termBtn("級別")+"・"+termBtn("月薪"),"第 "+r.careLevel+" 級",r.base,false);
+if(r.careEdu!=="assistant")t+=vaAmt("兼任行政（"+termBtn("職務加給")+"）",esc(selText("careAdminRole")),r.admin,false);
+}else{
+t+=vaRow("學校階段",esc(selText("stage")));
+t+=vaAmt(termBtn("薪點")+"・"+termBtn("本薪"),r.point+" 薪點",r.base,false);
+if(r.identity==="agent")t+=vaRow(termBtn("合格教師證"),$("cert").checked?"有":"無（學術研究加給八折）");
+t+=vaAmt(termBtn("導師職務加給"),$("homeroom").checked?"兼任導師":"無",r.homeroom,false);
+t+=vaAmt(termBtn("特教職務加給"),esc(selText("special")),r.special,false);
+t+=vaAmt("行政職務（"+termBtn("主管職務加給")+"）",esc(selText("adminRole")),r.admin,false);
+t+=vaAmt(termBtn("學術研究加給"),(r.cert?"依 "+r.point+" 薪點級距":"全額 "+fmt(r.acadFull)+" × 八折")+(r.before?"（加2000前）":""),r.academic,false);
+}
+if(!(r.isCare&&r.careEdu==="assistant"))t+=vaAmt(termBtn("行政工作獎金"),esc(selText("adminBonus")),r.adminBonus,false);
+h+=vaSec("01","基本設定","h-mint",t+"</tbody></table>");
+
+/* 02 地域加給 */
+t="<table><tbody>";
+t+=vaRow("偏遠地區",esc(selText("remote")));
+t+=vaRow("高山地區",esc(selText("mountain")));
+t+=vaRow("離島地區（擇一）",esc(selText("island")));
+t+=vaRow("在當地服務年數（滿年）",esc($("regionYears").value||"0")+" 年");
+t+=vaRow("自訂金額（合理化方案）",$("regionCustom").value?fmt(num("regionCustom"))+" 元":"未填，用級別算");
+t+=vaAmt(termBtn("地域加給")+"合計",r.region.note,r.region.total,false);
+h+=vaSec("02",termBtn("地域加給"),"h-sky",t+"</tbody></table>");
+
+/* 03 鐘點費 */
+function clockRow(name,sub,amount){return vaAmt(name,sub,amount,false)}
+t="<table><tbody>";
+t+=clockRow(termBtn("兼代課")+"／超鐘點","每週 "+esc($("subPerWeek").value||"0")+" 節 × "+esc(selText("subWeeks"))+"＝"+r.subHours+" 節 × "+fmt(num("subRate"))+" 元，全年 "+esc(selText("subMonths")),r.subPay);
+t+=clockRow(termBtn("輔導課"),"本月 "+esc($("tutorHours").value||"0")+" 節 × "+fmt(num("tutorRate"))+" 元，全年 "+esc(selText("tutorMonths")),r.tutorPay);
+t+=clockRow(termBtn("社團課"),"本月 "+esc($("clubHours").value||"0")+" 節 × "+fmt(num("clubRate"))+" 元，全年 "+esc(selText("clubMonths")),r.clubPay);
+t+=clockRow(termBtn("課後班"),"本月 "+esc($("afterHours").value||"0")+" 節 × "+fmt(num("afterRate"))+" 元，全年 "+esc(selText("afterMonths")),r.afterPay);
+t+='<tr class="total"><td>鐘點費本月合計</td><td class="amt">'+fmt(r.subPay+r.tutorPay+r.clubPay+r.afterPay)+"</td></tr>";
+h+=vaSec("03","鐘點費","h-butter",t+"</tbody></table>");
+
+/* 04 自訂項目 */
+t="<table><tbody>";
+var custAdd=customItems("customAddList"),custDed=customItems("customDedList");
+t+='<tr class="subhead"><td>自訂應發</td><td class="amt"></td></tr>';
+if(custAdd.length)custAdd.forEach(function(c){t+=vaAmt(esc(c.name),"",c.amount,false)});
+else t+=vaRow("無","");
+t+='<tr class="subhead"><td>自訂扣款</td><td class="amt"></td></tr>';
+if(custDed.length)custDed.forEach(function(c){t+=vaAmt(esc(c.name),"",c.amount,true)});
+else t+=vaRow("無","");
+h+=vaSec("04","自訂項目","h-lav",t+"</tbody></table>");
+
+/* 05 扣款設定 */
+t="<table><tbody>";
+if(r.identity==="formalNew")t+=vaRow(termBtn("自願增提")+"（退撫個人專戶制）",esc(selText("voluntary")));
+if(!formal)t+=vaRow(termBtn("勞退")+"自提",esc($("laborVoluntary").value||"0")+"%");
+t+=vaRow(termBtn("眷屬")+"（健保依附）",esc(selText("dependents")));
+t+=vaRow(termBtn("投保金額")+"（健保）",fmt(r.healthGrade)+" 元"+(num("healthOverride")>0?"（手動覆寫）":"（自動對照級距）")+' <span class="formula">每口 '+fmt(r.healthPer)+" 元</span>");
+t+='<tr class="total"><td>本月'+termBtn("扣款")+'合計</td><td class="amt neg">−'+fmt(r.ded)+"</td></tr>";
+h+=vaSec("05","扣款設定","h-pink",t+"</tbody></table>");
+
+/* 06 獎金與全年估算 */
+t="<table><tbody>";
+t+=vaRow(termBtn("年終工作獎金")+"在職月數",esc($("yearEndMonths").value||"0")+" 個月");
+if(r.isCare)t+=vaRow("考核","教保員無考核獎金，甲等晉一級");
+else if(formal)t+=vaRow(termBtn("考核獎金"),esc(selText("appraisal")));
+else t+=vaRow(termBtn("考核獎金"),"代理教師不適用");
+t+=vaAmt(termBtn("年終工作獎金"),"基準 "+fmt(bonus.yearEndBase)+" × 1.5 個月 × "+bonus.months+"/12",bonus.yearEnd,false);
+t+=vaAmt(termBtn("考核獎金"),r.isCare?"教保員無考核獎金，甲等晉一級":formal?("基準 "+fmt(bonus.appraisalBase)):"代理教師不適用",bonus.appraisal,false);
+t+="</tbody></table>"+
+'<div class="big3">'+
+'<div class="box b-peach"><div class="t">'+(r.isCare?"年終合計":"年終＋考核合計")+'</div><div class="v">'+fmt(bonus.total)+"</div></div>"+
+'<div class="box b-butter"><div class="t">全年估算（固定薪×12＋全年鐘點＋獎金－扣款×12）</div><div class="v">'+fmt(annual.net)+"</div></div>"+
+'<div class="box b-mint"><div class="t">平均每月</div><div class="v">'+fmt(annual.net/12)+"</div></div></div>";
+h+=vaSec("06","獎金與全年估算","h-peach",t);
+
+/* 07 本月明細 */
+t="<table><tbody>";
+t+='<tr class="subhead"><td>應發項目</td><td class="amt"></td></tr>';
+r.addItems.forEach(function(it){t+=itemRow(it,false)});
+t+='<tr class="total"><td>'+termBtn("應發")+'合計</td><td class="amt">'+fmt(r.gross)+"</td></tr>";
+t+='<tr class="subhead"><td>扣款項目</td><td class="amt"></td></tr>';
+r.dedItems.forEach(function(it){t+=itemRow(it,true)});
+t+='<tr class="total"><td>'+termBtn("扣款")+'合計</td><td class="amt neg">−'+fmt(r.ded)+"</td></tr>";
+t+='<tr class="net"><td>'+termBtn("實領")+'</td><td class="amt">'+fmt(r.net)+"</td></tr>";
+h+=vaSec("07","本月明細","h-deep",t+"</tbody></table>");
+
+/* 08 加薪試算對照 */
+function crow(label,a,b,bold){
+var d=b-a;
+return "<tr"+(bold?' class="total"':"")+"><td>"+label+'</td><td class="amt">'+fmt(a)+'</td><td class="amt">'+fmt(b)+'</td><td class="amt '+(d>0?"pos":d<0?"neg":"")+'">'+signed(d)+"</td></tr>";
+}
+t='<div class="big3" style="margin:0 0 12px">'+
+'<div class="box b-butter"><div class="t">加薪 '+pctText+'% 後每月實領</div><div class="v">'+fmt(r116.net)+"</div></div>"+
+'<div class="box b-mint"><div class="t">每月差額</div><div class="v">'+signed(r116.net-r.net)+"</div></div>"+
+'<div class="box b-peach"><div class="t">全年差額（含年終、考核）</div><div class="v">'+signed(annual116.net-annual.net)+"</div></div></div>"+
+'<table class="va-cmp"><thead><tr><th>項目</th><th class="amt">目前</th><th class="amt">加薪 '+pctText+'% 後</th><th class="amt">差額</th></tr></thead><tbody>'+
+(r.isCare?
+crow(termBtn("月薪"),r.base,r116.base)+
+(r.admin?crow(termBtn("職務加給"),r.admin,r116.admin):"")
+:
+crow(termBtn("本薪"),r.base,r116.base)+
+crow(termBtn("學術研究加給"),r.academic,r116.academic)+
+(r.admin?crow(termBtn("主管職務加給"),r.admin,r116.admin):""))+
+crow(termBtn("應發")+"合計（每月）",r.gross,r116.gross,true)+
+crow(termBtn("扣款")+"合計（每月）",r.ded,r116.ded)+
+crow(termBtn("實領")+"（每月）",r.net,r116.net,true)+
+crow(termBtn("應發")+"合計（全年）",annual.gross,annual116.gross)+
+crow(termBtn("扣款")+"合計（全年）",annual.ded,annual116.ded)+
+crow(termBtn("實領")+"（全年）",annual.net,annual116.net,true)+
+"</tbody></table>";
+h+=vaSec("08","加薪試算對照（加薪 "+pctText+"%）","h-butter",t);
+return h;
+}
+
+/* 明細預覽覆蓋層：「匯出PDF」先預覽列印明細，下方只留下載PDF／關閉；
+   「檢視全部」是網頁全盤檢視（01–08 全部展開），下方只有關閉、不放下載鈕 */
 var lastPreviewBtn=null;
 function openPreview(mode,btn){
 render();
@@ -1492,6 +1649,13 @@ $("previewPdfBtn").classList.toggle("hidden",mode!=="pdf");
 $("previewDownloadHint").classList.toggle("hidden",mode!=="pdf");
 $("previewDownloadHint").textContent="確認明細後按下載PDF，下載後自己傳 LINE 分享。";
 var d=$("previewDialog");
+d.classList.toggle("wide",mode!=="pdf");
+if(mode==="pdf"){
+var s=window.__last;
+$("previewBody").innerHTML=sheetHTML(s.r,s.bonus,s.annual);
+}else{
+$("previewBody").innerHTML=viewAllHTML();
+}
 $("previewBody").scrollTop=0;
 if(typeof d.showModal==="function")d.showModal();else d.setAttribute("open","");
 }
@@ -1630,7 +1794,7 @@ loadState();
 render();
 
 </script>
-<div class="xm-version">standalone13</div>
+<div class="xm-version">standalone14</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
