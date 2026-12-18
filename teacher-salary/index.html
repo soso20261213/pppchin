@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f6ecdc">
-<meta name="version" content="standalone15">
+<meta name="version" content="standalone16">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v1.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v1.svg">
@@ -229,9 +229,21 @@ td .formula{text-align:left}
 .sheet h3{text-align:left}
 .sheet td,.sheet th{text-align:left}
 .sheet td.amt,.sheet th.amt{text-align:right}
-#sourceSec .note-body{font-size:.9rem;color:#5d4f42;background:#fbf3e2;border-radius:12px;padding:10px 12px}
-#sourceSec .note-body,#sourceSec .note-body p{text-align:left}
-#sourceSec .note-body p{margin:6px 0;line-height:1.75;padding-left:1em;text-indent:-1em}
+/* 頁尾計算基準：預設只顯示簡短摘要，完整四分類收合在按鈕後，內文靠左 */
+#sourceSec .basis-body{padding:14px 16px 16px;text-align:left}
+#sourceSec .basis-summary{margin:0;font-size:.92rem;line-height:1.75;color:#5d4f42;text-align:left}
+details.basis-details{margin-top:12px}
+details.basis-details>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:center;gap:6px;
+background:var(--lav-bg);color:#52448a;border:2px solid var(--lav);border-radius:12px;
+padding:9px 14px;font-weight:900;font-size:.98rem;text-align:center}
+details.basis-details>summary::-webkit-details-marker{display:none}
+details.basis-details>summary .chev{transition:transform .2s}
+details.basis-details[open]>summary .chev{transform:rotate(180deg)}
+.basis-full{margin-top:12px;background:#fbf3e2;border-radius:12px;padding:6px 14px 12px;text-align:left}
+.basis-full h3{margin:14px 0 6px;font-size:1.02rem;font-weight:900;color:#52448a;text-align:left}
+.basis-full h3:first-child{margin-top:8px}
+.basis-full ul{margin:0;padding:0;list-style:none}
+.basis-full li{margin:5px 0;font-size:.9rem;line-height:1.75;color:#5d4f42;text-align:left;padding-left:1em;text-indent:-1em}
 details.note .note-body{text-align:left}
 .toast{text-align:center}
 /* 長段說明一律靠左（2026-12-18 使用者：置中太醜）：頁尾、匯出提示、
@@ -671,34 +683,46 @@ td.va-val .formula{font-size:.8rem;color:var(--muted);font-weight:400}
 </div>
 </section>
 
-<!-- 依機關各表生效日（預設收合，展開標題列直接看內容，不再多一顆按鈕） -->
-<section class="no-print closed" id="sourceSec">
-<div class="sec-head h-lav collapsible-head" data-toggle="sourceSec" data-name="依機關各表生效日"><span class="no">§</span><span class="sec-title">依機關各表生效日</span><span class="sec-actions"><span class="sec-clear-spacer" aria-hidden="true"></span><button type="button" class="toggle-btn" aria-expanded="false" aria-controls="sourceBody" aria-label="展開依機關各表生效日">展開 ▾</button></span></div>
-<div class="sec-body" id="sourceBody">
-<div class="note-body">
-<p>・本薪薪額表：114/1/1 起（全國軍公教員工待遇支給要點，行政院人事行政總處）。</p>
-<p>・學術研究加給、主管職務加給：115/7/1 起各定額調增 2,000 元，已併入現行數字（行政院 115/11/20 函，溯自 115/7/1 生效）。未具證代理教師學術研究加給八折，定額部分實增 1,600 元。</p>
-<p>・導師職務加給 4,000 元、兼代課鐘點費（國小 405／國中 455／高中 505）：114/9/1 起（教育部）。特教職務加給 2,800／900 元：115/2/1 起。</p>
-<p>・行政工作獎金三級 2,000／1,500／1,000 元：114/9/1 起（教育部「公立高級中等以下學校教師兼任行政工作獎勵要點」），由主管機關審定。</p>
-<p>・地域加給基本數額與年資加成上限：各機關學校公教員工地域加給表（待遇支給要點附表七）。</p>
-<p>・退撫：本薪 × 2 × 15% × 自付 35%（先算總額四捨五入再乘 35%）；自願增提上限本薪 × 2 × 5.25%（公教人員個人專戶制）。</p>
-<p>・公保費率：114/1/1 起不適用年金 7.22%、基本年金 35 年 8.89%（銓敘部第 9 次精算）；基本年金 40 年 10.32%、全額年金 35 年 15.64%、40 年 16.33%（112/7/1 起）。自付 35%，只看本薪。</p>
-<p>・健保：115/1/1 投保金額分級表 58 級（29,500～313,000 元），費率 5.17%、自付 30%，眷屬超過 3 口以 3 口計（衛生福利部中央健康保險署）。投保金額含本薪與各項加給（導師、特教、主管、地域）及學術研究加給，不含鐘點與獎金（健保署 105/1/15 函）。</p>
-<p>・勞保（代理教師）：115/1/1 投保薪資分級表 11 級，上限 45,800 元；普通事故 11.5%＋就業保險 1%，自付 20%（勞動部勞工保險局）。勞退自提以月提繳工資（上限 150,000 元）乘自提率估算。</p>
-<p>・116 年通案調薪 +4%：行政院 115/7/2 通過之待遇提升方案，待 116 年度總預算通過，預估值非確定金額。</p>
-<p>・學術研究加給只按本薪薪點分四級，官方附表附則查無學歷區別，不另設學歷欄。</p>
-<p>・導師與行政同時支領：須學校員額受限並經主管機關核准（公立中小學教師職務加給及工作費支給要點）。</p>
-<p>・教保員、助理教保員月薪：公立幼兒園契約進用人員之進用考核及待遇辦法附表「公立幼兒園契約進用人員薪資支給基準表」表一、表二，113/12/31 修正發布、114/1/1 起適用（配合 114 年軍公教待遇調整 3%），第 1–20 級，依學歷分專科／學士／碩士以上，助理教保員另表。教保員為高級中等學校學歷者依助理教保員表。</p>
-<p>・教保員職務加給：同辦法第 14 條（115/6/30 修正發布，主管職務加給與行政工作獎金規定自 114/9/1 施行）——組長第 5 級以下相當委任第五職等、6–8 級薦任第六職等、9 級以上薦任第七職等；主任相當薦任第七職等；園長相當薦任第八職等。金額依公務人員主管職務加給表 115/7/1 含定額調增 2,000 元版：委五 6,320、薦六 6,870、薦七 7,930、薦八 9,750 元。行政工作獎金準用公立學校教師獎金發給辦法相關規定，依學校核定選。</p>
-<p>・教保員年終工作獎金比照軍公教年終工作獎金注意事項（近年 1.5 個月），基準以月薪加職務加給估算；無考核獎金，年終考核甲等次學年晉一級、丙等不發年終。地域加給依各縣市偏遠及離島補充規定，與教師表不同時請填自訂金額。</p>
-<p>・116 年教保員調薪草案（教育部 115/10/14 預告修正，規劃 116/1/1 起新表第 1–25 級、學士第 1 級 48,800 元，115/8–12 月另有每月調增 2,000 元之過渡安排）尚未正式發布，不併入主數字；正式發布後以新辦法為準。加薪試算對照可先用百分比估算。</p>
-<p>・未計入：綜合所得稅自動計算、二代健保補充保費、不休假加班費（可自訂加入）、健保減免補助。</p>
+<!-- 頁尾計算基準：預設簡短摘要＋折疊「查看完整計算基準與規則」（四分類），
+     匯出PDF／圖檔不含折疊內容，只留「僅供試算，實際以人事室核定為準。」 -->
+<section class="no-print" id="sourceSec">
+<div class="sec-head h-lav"><span class="no">§</span><span class="sec-title">計算基準</span></div>
+<div class="basis-body">
+<p class="basis-summary">本試算依 114–115 年現行公教與教保員待遇標準計算（已含 115/7/1 學術研究與主管加給定額調增 2,000 元、115/2/1 特教加給 2,800 元及 115/1/1 勞健保分級表）。116 年調薪方案與草案均非確定金額，不併入主數字；未計入所得稅、二代健保補充保費、不休假加班費（可自訂加入）及健保減免補助，實際金額以人事室核定為準。</p>
+<details class="basis-details" id="basisDetails">
+<summary>查看完整計算基準與規則 <span class="chev" aria-hidden="true">▾</span></summary>
+<div class="basis-full">
+<h3>【一、教師薪資與加給】</h3>
+<ul>
+<li>・<button type="button" class="term" data-t="本薪">本薪</button>與<button type="button" class="term" data-t="學術研究加給">學術研究加給</button>：本薪依 114/1/1 標準；學術研究加給僅按本薪分四級（不分學歷）。</li>
+<li>・115/7/1 定額調增：學術研究及<button type="button" class="term" data-t="主管職務加給">主管職務加給</button>各增 2,000 元（已併入；未具證代理八折，實增 1,600 元）。</li>
+<li>・各項加給與鐘點：114/9/1 起導師 4,000 元、行政獎金 2,000／1,500／1,000 元、<button type="button" class="term" data-t="兼代課">兼代課</button>鐘點（國小 405／國中 455／高中 505）；115/2/1 起特教 2,800／900 元。導師與行政兼領須經主管機關核准。</li>
+<li>・<button type="button" class="term" data-t="地域加給">地域加給</button>：依公教地域加給表計算（教保員若縣市規定不同請改填自訂金額）。</li>
+</ul>
+<h3>【二、法定扣款】</h3>
+<ul>
+<li>・<button type="button" class="term" data-t="退撫">退撫</button>：本薪×2×15%（四捨五入）×自付 35%；個人專戶自願增提上限為本薪×2×5.25%。</li>
+<li>・<button type="button" class="term" data-t="公保">公保</button>（僅計本薪、自付 35%）：114/1/1 起不適用年金 7.22%、基本 35 年 8.89%；112/7/1 起基本 40 年 10.32%、全額 35／40 年 15.64%／16.33%。</li>
+<li>・<button type="button" class="term" data-t="健保">健保</button>：115/1/1 分級表（29,500–313,000 元），費率 5.17%、自付 30%，眷屬上限 3 口。投保額含本薪與各項加給，不含鐘點與獎金。</li>
+<li>・<button type="button" class="term" data-t="勞保">勞保</button>／<button type="button" class="term" data-t="勞退">勞退</button>（代理）：115/1/1 上限 45,800 元（普通 11.5%＋就保 1%，自付 20%）；勞退自提上限 150,000 元。</li>
+</ul>
+<h3>【三、教保員與助理教保員】</h3>
+<ul>
+<li>・<button type="button" class="term" data-t="月薪">月薪</button>：114/1/1 起適用（第 1–20 級，依學歷分表，高中學歷依助理教保員表）。</li>
+<li>・<button type="button" class="term" data-t="職務加給">職務加給</button>與獎金：115/7/1 含調增版為委五 6,320／薦六 6,870／薦七 7,930／薦八 9,750 元（組長依級別對應委五至薦七、主任薦七、園長薦八）；行政獎金準用教師規定。</li>
+<li>・年終與考核：年終以 1.5 個月（月薪＋職務加給）估算；無<button type="button" class="term" data-t="考核獎金">考核獎金</button>（甲等晉級、丙等不發年終）。</li>
+</ul>
+<h3>【四、調薪預估與未計入】</h3>
+<ul>
+<li>・116 年軍公教 +4%（待總預算通過）及教保員新表草案（尚未正式發布）均不併入主數字。</li>
+<li>・未計入綜合所得稅、二代健保補充保費、不休假加班費（可自訂）及健保減免補助。</li>
+</ul>
 </div>
+</details>
 </div>
 </section>
 
 <div class="foot">
-<p>僅供個人試算參考，實際金額以人事室核定為準。</p>
 <p>免登入、不送出資料；所有計算都在這台裝置的瀏覽器裡完成。設定只存本機、不上傳，下次打開自動帶回；按「清除全部」會一併清掉保存。</p>
 </div>
 </div>
@@ -1773,7 +1797,7 @@ syncVersionButtons();
 }catch(e){}
 }
 /* 各區收合：非常態區與扣款設定每次打開預設先收合（金額在按鈕旁小字顯示），
-   基本設定、本月明細預設展開、只補收合鍵讓需要的人能合；依機關各表生效日預設收合，展開直接看內容；
+   基本設定、本月明細預設展開、只補收合鍵讓需要的人能合；頁尾計算基準摘要常駐、完整規則用 details 收合，不走這套；
    點區標題或「展開／收合」鈕切換，術語鈕與清除鍵不觸發；在該區填了資料就展開、不自動合回去 */
 document.querySelectorAll(".collapsible-head").forEach(function(head){
 var sec=$(head.dataset.toggle),btn=head.querySelector(".toggle-btn");
@@ -1796,7 +1820,7 @@ loadState();
 render();
 
 </script>
-<div class="xm-version">standalone15</div>
+<div class="xm-version">standalone16</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
