@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f6ecdc">
-<meta name="version" content="standalone8">
+<meta name="version" content="standalone9">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v1.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v1.svg">
@@ -229,16 +229,17 @@ td .formula{text-align:left}
 .sheet h3{text-align:left}
 .sheet td,.sheet th{text-align:left}
 .sheet td.amt,.sheet th.amt{text-align:right}
+#sourceSec .note-body{font-size:.9rem;color:#5d4f42;background:#fbf3e2;border-radius:12px;padding:10px 12px}
+#sourceSec .note-body p{margin:4px 0}
 #sourceSec .note-body,#sourceSec .note-body p{text-align:center}
 details.note .note-body{text-align:left}
-#sourceSec details.note .note-body{text-align:center}
 .toast{text-align:center}
 .export-hint{text-align:center}
 
 /* 各區標題列排齊（2026-12-18 使用者：看起來不整齊）：
    左邊編號徽章＋標題靠左；右邊金額小字＋清除鍵＋展開/收合鍵固定靠右，
    按鈕同寬、間距一致，每列右緣切齊；沒金額小字的區按鈕位置不變，
-   沒清除鍵的區（本月明細、資料依據）留同寬空格，金額小字欄位也對齊。
+   沒清除鍵的區（本月明細、依機關各表生效日）留同寬空格，金額小字欄位也對齊。
    手機窄螢幕金額小字縮小並移到第二列靠右，標題與按鈕不擠壓換行。 */
 .sec-head{flex-wrap:nowrap;gap:10px}
 .sec-title{white-space:nowrap}
@@ -653,11 +654,11 @@ column-gap:8px;row-gap:0;padding:10px 12px}
 </div>
 </section>
 
-<!-- 資料依據 -->
-<section class="no-print" id="sourceSec">
-<div class="sec-head h-lav collapsible-head" data-toggle="sourceSec" data-name="資料依據"><span class="no">§</span><span class="sec-title">資料依據</span><span class="sec-actions"><span class="sec-clear-spacer" aria-hidden="true"></span><button type="button" class="toggle-btn" aria-expanded="true" aria-controls="sourceBody" aria-label="收合資料依據">收合 ▴</button></span></div>
+<!-- 依機關各表生效日（預設收合，展開標題列直接看內容，不再多一顆按鈕） -->
+<section class="no-print closed" id="sourceSec">
+<div class="sec-head h-lav collapsible-head" data-toggle="sourceSec" data-name="依機關各表生效日"><span class="no">§</span><span class="sec-title">依機關各表生效日</span><span class="sec-actions"><span class="sec-clear-spacer" aria-hidden="true"></span><button type="button" class="toggle-btn" aria-expanded="false" aria-controls="sourceBody" aria-label="展開依機關各表生效日">展開 ▾</button></span></div>
 <div class="sec-body" id="sourceBody">
-<details class="note" style="margin:0"><summary>各表生效日與來源 ▾</summary><div class="note-body">
+<div class="note-body">
 <p>・本薪薪額表：114/1/1 起（全國軍公教員工待遇支給要點，行政院人事行政總處）。</p>
 <p>・學術研究加給、主管職務加給：115/7/1 起各定額調增 2,000 元，已併入現行數字（行政院 115/11/20 函，溯自 115/7/1 生效）。未具證代理教師學術研究加給八折，定額部分實增 1,600 元。</p>
 <p>・導師職務加給 4,000 元、兼代課鐘點費（國小 405／國中 455／高中 505）：114/9/1 起（教育部）。特教職務加給 2,800／900 元：115/2/1 起。</p>
@@ -675,7 +676,7 @@ column-gap:8px;row-gap:0;padding:10px 12px}
 <p>・教保員年終工作獎金比照軍公教年終工作獎金注意事項（近年 1.5 個月），基準以月薪加職務加給估算；無考核獎金，年終考核甲等次學年晉一級、丙等不發年終。地域加給依各縣市偏遠及離島補充規定，與教師表不同時請填自訂金額。</p>
 <p>・116 年教保員調薪草案（教育部 115/10/14 預告修正，規劃 116/1/1 起新表第 1–25 級、學士第 1 級 48,800 元，115/8–12 月另有每月調增 2,000 元之過渡安排）尚未正式發布，不併入主數字；正式發布後以新辦法為準。加薪試算對照可先用百分比估算。</p>
 <p>・未計入：綜合所得稅自動計算、二代健保補充保費、不休假加班費（可自訂加入）、健保減免補助。</p>
-</div></details>
+</div>
 </div>
 </section>
 
@@ -1566,7 +1567,7 @@ syncVersionButtons();
 }catch(e){}
 }
 /* 各區收合：非常態區與扣款設定每次打開預設先收合（金額在按鈕旁小字顯示），
-   基本設定、本月明細、資料依據預設展開、只補收合鍵讓需要的人能合；
+   基本設定、本月明細預設展開、只補收合鍵讓需要的人能合；依機關各表生效日預設收合，展開直接看內容；
    點區標題或「展開／收合」鈕切換，術語鈕與清除鍵不觸發；在該區填了資料就展開、不自動合回去 */
 document.querySelectorAll(".collapsible-head").forEach(function(head){
 var sec=$(head.dataset.toggle),btn=head.querySelector(".toggle-btn");
@@ -1589,7 +1590,7 @@ loadState();
 render();
 
 </script>
-<div class="xm-version">standalone8</div>
+<div class="xm-version">standalone9</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
