@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#000000">
-<meta name="version" content="standalone28">
+<meta name="version" content="standalone29">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v2.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v2.svg">
@@ -29,8 +29,8 @@
     <li>按鍵盤 <b>Ctrl+C</b> 複製</li>
     <li>到 Blogger 開一篇<b>新文章</b>，切「HTML 檢視」，按 <b>Ctrl+V</b> 貼上，先按預覽測試，確認沒問題再換到原來那篇，不要直接蓋掉原來的</li>
   </ol>
-  <button id="xm-select-all" type="button">全選程式碼（共 262,266 字）</button>
-  <span class="xm-msg" id="xm-code-msg" role="status">這是備用程式碼，平時收起來不佔版面；有需要時再拿出來。下面框裡就是全部程式碼，共 262,266 字。按上面按鈕全選，再按 Ctrl+C。</span>
+  <button id="xm-select-all" type="button">全選程式碼（共 262,533 字）</button>
+  <span class="xm-msg" id="xm-code-msg" role="status">這是備用程式碼，平時收起來不佔版面；有需要時再拿出來。下面框裡就是全部程式碼，共 262,533 字。按上面按鈕全選，再按 Ctrl+C。</span>
   <textarea id="xm-code-text" readonly rows="10" spellcheck="false" aria-label="可貼進 Blogger 的程式碼">&lt;style&gt;
 #xm-root{--xm-bg:#000;--xm-card:#101012;--xm-ink:#e8e6df;--xm-sub:#9d9da2;--xm-line:#2e2e33;--xm-accent:#d4a017;--xm-chip:#17171a;color-scheme:dark;
   font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:var(--xm-ink);background:var(--xm-bg);
@@ -44,14 +44,16 @@
 #xm-root .xm-clear{flex:0 0 auto;height:42px;padding:0 14px;font-size:15px;border:1px solid var(--xm-line);border-radius:12px;background:var(--xm-chip);color:var(--xm-ink);cursor:pointer;display:none}
 #xm-root .xm-searchmsg{display:none;font-size:13.5px;color:#ffd94d;font-weight:700;margin:2px 2px 6px}
 #xm-root .xm-searchmsg.xm-on{display:block}
-#xm-root .xm-appbar{display:flex;gap:6px;margin:2px 0 8px}
-#xm-root .xm-appbtn{flex:1 1 0;max-width:240px;min-height:48px;display:flex;align-items:center;justify-content:center;padding:6px 4px;background:#f7d9e3;border:2px solid #f0b4cb;border-radius:12px;color:#5b2a3d;font-size:17px;font-weight:800;letter-spacing:2px;white-space:nowrap;text-decoration:none}
+#xm-root .xm-appbar{display:flex;flex-wrap:nowrap;gap:6px;margin:2px 0 8px}
+#xm-root .xm-appbtn{flex:1 1 0;min-width:0;max-width:240px;min-height:48px;display:flex;align-items:center;justify-content:center;padding:6px 2px;background:#f7d9e3;border:2px solid #f0b4cb;border-radius:12px;color:#5b2a3d;font-size:clamp(14px,4.4vw,17px);font-weight:800;letter-spacing:clamp(0px,.4vw,2px);white-space:nowrap;text-decoration:none}
 #xm-root .xm-appbtn:nth-child(1){background:#b9e8cd;border-color:#7fcfa5;color:#14532d}
 #xm-root .xm-appbtn:nth-child(2){background:#fdeabb;border-color:#f0c96e;color:#7a4a12}
 #xm-root .xm-appbtn:nth-child(3){background:#e6d4f7;border-color:#c4a3e8;color:#4c2a6e}
+#xm-root .xm-appbtn:nth-child(4){background:#c7e7f7;border-color:#8ec9e8;color:#144a66}
 #xm-root .xm-appbtn:nth-child(1):active{background:#93d9b2}
 #xm-root .xm-appbtn:nth-child(2):active{background:#f9d98c}
 #xm-root .xm-appbtn:nth-child(3):active{background:#d3b5f2}
+#xm-root .xm-appbtn:nth-child(4):active{background:#a5d6f2}
 #xm-root .xm-sec{margin:0 0 8px;border:1px solid #ffd94d;border-radius:10px;overflow:hidden;background:var(--xm-card)}
 #xm-root .xm-favhead{display:flex;align-items:center;gap:9px;min-height:34px;padding:5px 10px;background:#8a5a00;color:#fff3d6}
 #xm-root .xm-secname{font-size:15px;font-weight:800;letter-spacing:1.5px}
@@ -93,6 +95,7 @@
     &lt;a class="xm-appbtn" href="https://soso20261213.github.io/yilan-restaurants/" target="_blank" rel="noopener"&gt;米克聚&lt;/a&gt;
     &lt;a class="xm-appbtn" href="https://soso20261213.github.io/rou-wan-ze-ri/" target="_blank" rel="noopener"&gt;肉丸天書&lt;/a&gt;
     &lt;a class="xm-appbtn" href="https://soso20261213.github.io/ba-zi-ming-pan/" target="_blank" rel="noopener"&gt;嫻嫻算算&lt;/a&gt;
+    &lt;a class="xm-appbtn" href="https://soso20261213.github.io/pppchin/teacher-salary/" target="_blank" rel="noopener"&gt;教師薪資&lt;/a&gt;
   &lt;/nav&gt;
   &lt;div id="xm-fav"&gt;&lt;/div&gt;
   &lt;div id="xm-recent"&gt;&lt;/div&gt;
@@ -152,7 +155,6 @@ var CATS=[
 ["股東e服務","https://stockservices.tdcc.com.tw/evote/index.html"],
 ["利息計算","https://ebank.taipeifubon.com.tw/B2C/cfhqu/cfhqu018/CFHQU018_Home.faces?menuId=CFH0603&amp;showLogin=true&amp;popupMode=false&amp;popupMode=false&amp;frameMode=false&amp;frameMode=false"],
 ["各類試算","https://www.skyman.url.tw/caculate.htm"],
-["薪資試算","https://www.skyman.url.tw/caculate.htm","同\u300c各類試算\u300d"],
 ["商標查詢","https://cloud.tipo.gov.tw/S282/S282WV1/?ref=richardmarketings.com#/?searchBy=applicant"],
 ["統一發票","https://invoices.com.tw/1112.html"],
 ["電子發票","https://www.einvoice.nat.gov.tw/portal/btc/mobile/btc502w/detail"],
@@ -470,14 +472,16 @@ if(codeBox)codeBox.addEventListener("click",selectAllCode);
 #xm-root .xm-clear{flex:0 0 auto;height:42px;padding:0 14px;font-size:15px;border:1px solid var(--xm-line);border-radius:12px;background:var(--xm-chip);color:var(--xm-ink);cursor:pointer;display:none}
 #xm-root .xm-searchmsg{display:none;font-size:13.5px;color:#ffd94d;font-weight:700;margin:2px 2px 6px}
 #xm-root .xm-searchmsg.xm-on{display:block}
-#xm-root .xm-appbar{display:flex;gap:6px;margin:2px 0 8px}
-#xm-root .xm-appbtn{flex:1 1 0;max-width:240px;min-height:48px;display:flex;align-items:center;justify-content:center;padding:6px 4px;background:#f7d9e3;border:2px solid #f0b4cb;border-radius:12px;color:#5b2a3d;font-size:17px;font-weight:800;letter-spacing:2px;white-space:nowrap;text-decoration:none}
+#xm-root .xm-appbar{display:flex;flex-wrap:nowrap;gap:6px;margin:2px 0 8px}
+#xm-root .xm-appbtn{flex:1 1 0;min-width:0;max-width:240px;min-height:48px;display:flex;align-items:center;justify-content:center;padding:6px 2px;background:#f7d9e3;border:2px solid #f0b4cb;border-radius:12px;color:#5b2a3d;font-size:clamp(14px,4.4vw,17px);font-weight:800;letter-spacing:clamp(0px,.4vw,2px);white-space:nowrap;text-decoration:none}
 #xm-root .xm-appbtn:nth-child(1){background:#b9e8cd;border-color:#7fcfa5;color:#14532d}
 #xm-root .xm-appbtn:nth-child(2){background:#fdeabb;border-color:#f0c96e;color:#7a4a12}
 #xm-root .xm-appbtn:nth-child(3){background:#e6d4f7;border-color:#c4a3e8;color:#4c2a6e}
+#xm-root .xm-appbtn:nth-child(4){background:#c7e7f7;border-color:#8ec9e8;color:#144a66}
 #xm-root .xm-appbtn:nth-child(1):active{background:#93d9b2}
 #xm-root .xm-appbtn:nth-child(2):active{background:#f9d98c}
 #xm-root .xm-appbtn:nth-child(3):active{background:#d3b5f2}
+#xm-root .xm-appbtn:nth-child(4):active{background:#a5d6f2}
 #xm-root .xm-sec{margin:0 0 8px;border:1px solid #ffd94d;border-radius:10px;overflow:hidden;background:var(--xm-card)}
 #xm-root .xm-favhead{display:flex;align-items:center;gap:9px;min-height:34px;padding:5px 10px;background:#8a5a00;color:#fff3d6}
 #xm-root .xm-secname{font-size:15px;font-weight:800;letter-spacing:1.5px}
@@ -519,6 +523,7 @@ if(codeBox)codeBox.addEventListener("click",selectAllCode);
     <a class="xm-appbtn" href="https://soso20261213.github.io/yilan-restaurants/" target="_blank" rel="noopener">米克聚</a>
     <a class="xm-appbtn" href="https://soso20261213.github.io/rou-wan-ze-ri/" target="_blank" rel="noopener">肉丸天書</a>
     <a class="xm-appbtn" href="https://soso20261213.github.io/ba-zi-ming-pan/" target="_blank" rel="noopener">嫻嫻算算</a>
+    <a class="xm-appbtn" href="https://soso20261213.github.io/pppchin/teacher-salary/" target="_blank" rel="noopener">教師薪資</a>
   </nav>
   <div id="xm-fav"></div>
   <div id="xm-recent"></div>
@@ -578,7 +583,6 @@ var CATS=[
 ["股東e服務","https://stockservices.tdcc.com.tw/evote/index.html"],
 ["利息計算","https://ebank.taipeifubon.com.tw/B2C/cfhqu/cfhqu018/CFHQU018_Home.faces?menuId=CFH0603&showLogin=true&popupMode=false&popupMode=false&frameMode=false&frameMode=false"],
 ["各類試算","https://www.skyman.url.tw/caculate.htm"],
-["薪資試算","https://www.skyman.url.tw/caculate.htm","同\u300c各類試算\u300d"],
 ["商標查詢","https://cloud.tipo.gov.tw/S282/S282WV1/?ref=richardmarketings.com#/?searchBy=applicant"],
 ["統一發票","https://invoices.com.tw/1112.html"],
 ["電子發票","https://www.einvoice.nat.gov.tw/portal/btc/mobile/btc502w/detail"],
@@ -881,7 +885,7 @@ if(selectBtn)selectBtn.addEventListener("click",selectAllCode);
 if(codeBox)codeBox.addEventListener("click",selectAllCode);
 })();
 </script>
-<div class="xm-version">standalone28</div>
+<div class="xm-version">standalone29</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
