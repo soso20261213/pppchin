@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f6ecdc">
-<meta name="version" content="standalone6">
+<meta name="version" content="standalone7">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v1.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v1.svg">
@@ -95,6 +95,8 @@ tr.subhead td{font-weight:900;color:var(--muted);font-size:.85rem;padding-top:14
 .btn{border:none;border-radius:12px;padding:10px 18px;font-weight:900;cursor:pointer;color:#fff;background:var(--mint)}
 .btn.secondary{background:var(--sky)}
 .btn.lav{background:var(--lav)}
+.btn.peach{background:var(--peach)}
+@media(max-width:480px){.btn-row .btn,.preview-foot .btn{font-size:.92rem;padding:10px 2px}}
 .btn:active{transform:scale(.98)}
 .btn-row{display:flex;gap:8px;margin-top:14px;align-items:stretch}
 .btn-row .btn{flex:1 1 0;padding:10px 4px;white-space:nowrap}
@@ -575,11 +577,11 @@ details.note .note-body{text-align:left}
 <tbody id="detailBody"></tbody>
 </table>
 <div class="btn-row no-print">
-<button type="button" class="btn" id="copyBtn">複製明細</button>
 <button type="button" class="btn secondary" id="printBtn">PDF列印</button>
 <button type="button" class="btn lav" id="previewBtn">網頁預視</button>
+<button type="button" class="btn peach" id="imageBtn">存成圖檔</button>
 </div>
-<p class="export-hint no-print">PDF列印：在列印視窗選「另存為 PDF」，自動精簡成一頁明細。</p>
+<p class="export-hint no-print">PDF列印：在列印視窗選「另存為 PDF」；存成圖檔：把明細存成 PNG 圖片。</p>
 </div>
 </section>
 
@@ -650,6 +652,7 @@ details.note .note-body{text-align:left}
 <div class="preview-body" id="previewBody"></div>
 <div class="preview-foot">
 <button type="button" class="btn secondary" id="previewPrintBtn">PDF列印</button>
+<button type="button" class="btn peach" id="previewImageBtn">存成圖檔</button>
 <button type="button" class="btn" id="previewCloseBtn">關閉</button>
 </div>
 </dialog>
@@ -1050,7 +1053,7 @@ $("sumBasic").textContent=r.isCare?careSubtitle(r):((r.identity==="agent"?"代�
 $("sumDeduct").textContent="本月扣款 "+fmt(r.ded);
 $("sumDetail").textContent="本月實領 "+fmt(r.net);
 
-window.__last={r:r,yearEnd:yearEnd,appraisal:appraisal,bonusTotal:bonusTotal,yearTotal:yearTotal};
+window.__last={r:r,yearEnd:yearEnd,appraisal:appraisal,bonusTotal:bonusTotal,yearTotal:yearTotal,bonus:bonus0,annual:annual0};
 saveState();
 }
 
@@ -1173,32 +1176,142 @@ toast("已清除「"+cfg.name+"」，回到預設值");
 /* stage rate */
 $("stage").addEventListener("change",function(){$("subRate").value=STAGE_RATE[this.value];render()});
 
-/* copy */
 function toast(msg){
 var t=$("toast");t.textContent=msg;t.classList.add("show");
 setTimeout(function(){t.classList.remove("show")},2200);
 }
-$("copyBtn").addEventListener("click",function(){
-var s=window.__last,r=s.r;
-var lines=["教師薪資試算明細（"+(r.isCare?careSubtitle(r):(IDENTITY_NAME[r.identity]+"・"+STAGE_NAME[$("stage").value]+"・"+r.point+" 薪點"))+"）","[應發]"];
-r.addItems.forEach(function(it){lines.push(it.name+(it.sub?"（"+it.sub+"）":"")+"　"+fmt(it.amount))});
-lines.push("應發合計　"+fmt(r.gross),"[扣款]");
-r.dedItems.forEach(function(it){lines.push(it.name+(it.sub?"（"+it.sub+"）":"")+"　−"+fmt(it.amount))});
-lines.push("扣款合計　−"+fmt(r.ded),"實領　"+fmt(r.net),"",
-"年終工作獎金　"+fmt(s.yearEnd),r.isCare?"考核獎金　無（甲等晉一級）":("考核獎金　"+fmt(s.appraisal)),
-"全年估算　"+fmt(s.yearTotal)+"（平均每月 "+fmt(s.yearTotal/12)+"）",
-"僅供試算，實際以人事室核定為準。");
-var text=lines.join("\n");
-function done(){toast("明細已複製")}
-if(navigator.clipboard&&navigator.clipboard.writeText){
-navigator.clipboard.writeText(text).then(done,function(){fallback()});
-}else fallback();
-function fallback(){
-var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
-ta.select();try{document.execCommand("copy");done()}catch(e){toast("複製失敗，請手動選取明細")}
-ta.remove();
+
+/* 存成圖檔：與網頁預視／PDF 同一份精簡明細，用 canvas 手繪成 PNG（2 倍解析度） */
+function saveImage(btn){
+if(!window.__last)render();
+var s=window.__last,r=s.r,bonus=s.bonus,annual=s.annual;
+var subtitle=r.isCare?careSubtitle(r):(IDENTITY_NAME[r.identity]+"・"+STAGE_NAME[$("stage").value]+"・"+r.point+" 薪點");
+function draw(){
+var W=720,SCALE=2,X=72,RIGHT=648,CW=RIGHT-X;
+var canvas=document.createElement("canvas");
+var ctx=canvas.getContext("2d");
+function font(w,size){return w+" "+size+'px "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif'}
+function measure(text,w,size){ctx.font=font(w,size);return ctx.measureText(text).width}
+function ellipsize(text,maxW,w,size){
+if(measure(text,w,size)<=maxW)return text;
+var t=text;
+while(t.length>1&&measure(t+"…",w,size)>maxW)t=t.slice(0,-1);
+return t+"…";
 }
+var rows=[];
+rows.push({kind:"title",name:"教師薪資試算明細",h:58});
+rows.push({kind:"subtitle",name:subtitle,h:40});
+function head(name){rows.push({kind:"head",name:name,h:52})}
+function item(name,sub,amount,neg){
+var amtText=(neg?"−":"")+fmt(amount);
+var avail=CW-measure(amtText,700,27)-28;
+var inline=!!sub&&measure(name,400,27)+12+measure(sub,400,20)<=avail;
+rows.push({kind:"item",name:ellipsize(name,inline?avail-measure(sub,400,20)-12:avail,400,27),
+sub:sub?ellipsize(sub,avail,400,20):"",amtText:amtText,neg:neg,inline:inline,h:(sub&&!inline)?68:46});
+}
+function total(name,amount,neg){
+rows.push({kind:"total",name:name,amtText:(neg?"−":"")+fmt(amount),neg:neg,h:54});
+}
+head("應發項目");
+r.addItems.forEach(function(it){item(it.name,it.sub||"",it.amount,false)});
+total("應發合計",r.gross,false);
+head("扣款項目");
+r.dedItems.forEach(function(it){item(it.name,it.sub||"",it.amount,true)});
+total("扣款合計",r.ded,true);
+rows.push({kind:"net",name:"實領",amtText:fmt(r.net),h:84});
+head("獎金與全年估算");
+item("年終工作獎金","基準 "+fmt(bonus.yearEndBase)+" × 1.5 個月 × "+bonus.months+"/12",bonus.yearEnd,false);
+item("考核獎金",r.isCare?"教保員無考核獎金，甲等晉一級":r.identity==="agent"?"代理教師不適用":("基準 "+fmt(bonus.appraisalBase)),bonus.appraisal,false);
+total(r.isCare?"年終合計":"年終＋考核合計",bonus.total,false);
+item("全年估算","固定薪×12＋全年鐘點＋獎金－扣款×12",annual.net,false);
+item("平均每月","",annual.net/12,false);
+rows.push({kind:"foot",name:"僅供試算，實際以人事室核定為準。",h:52});
+var H=28+40+34;
+rows.forEach(function(row){H+=row.h});
+canvas.width=W*SCALE;canvas.height=H*SCALE;
+ctx.scale(SCALE,SCALE);
+ctx.fillStyle="#f6ecdc";ctx.fillRect(0,0,W,H);
+function roundRect(x,y,w,h,rad){
+ctx.beginPath();
+ctx.moveTo(x+rad,y);ctx.arcTo(x+w,y,x+w,y+h,rad);ctx.arcTo(x+w,y+h,x,y+h,rad);
+ctx.arcTo(x,y+h,x,y,rad);ctx.arcTo(x,y,x+w,y,rad);ctx.closePath();
+}
+roundRect(28,28,W-56,H-56,26);
+ctx.fillStyle="#fffdf7";ctx.fill();
+ctx.strokeStyle="#e8d9c3";ctx.lineWidth=2;ctx.stroke();
+var y=28+40;
+rows.forEach(function(row){
+if(row.kind==="title"){
+ctx.font=font(900,40);ctx.fillStyle="#3b2d23";ctx.textAlign="center";
+ctx.fillText(row.name,W/2,y+42);
+}else if(row.kind==="subtitle"){
+ctx.font=font(400,24);ctx.fillStyle="#7a6a5c";ctx.textAlign="center";
+ctx.fillText(ellipsize(row.name,CW,400,24),W/2,y+28);
+}else if(row.kind==="head"){
+ctx.font=font(900,26);ctx.fillStyle="#5c7a3a";ctx.textAlign="left";
+ctx.fillText(row.name,X,y+38);
+}else if(row.kind==="item"){
+var baseY=(row.sub&&!row.inline)?y+30:y+32;
+ctx.textAlign="left";ctx.font=font(400,27);ctx.fillStyle="#3b2d23";
+ctx.fillText(row.name,X,baseY);
+if(row.sub){
+ctx.font=font(400,20);ctx.fillStyle="#7a6a5c";
+if(row.inline)ctx.fillText(row.sub,X+measure(row.name,400,27)+12,baseY);
+else ctx.fillText(row.sub,X,y+56);
+}
+ctx.textAlign="right";ctx.font=font(700,27);
+ctx.fillStyle=row.neg?"#c0392b":"#3b2d23";
+ctx.fillText(row.amtText,RIGHT,baseY);
+ctx.strokeStyle="#f0e3cb";ctx.lineWidth=1;
+ctx.beginPath();ctx.moveTo(X,y+row.h-1);ctx.lineTo(RIGHT,y+row.h-1);ctx.stroke();
+}else if(row.kind==="total"){
+ctx.strokeStyle="#3b2d23";ctx.lineWidth=3;
+ctx.beginPath();ctx.moveTo(X,y+6);ctx.lineTo(RIGHT,y+6);ctx.stroke();
+ctx.font=font(900,29);ctx.fillStyle="#3b2d23";ctx.textAlign="left";
+ctx.fillText(row.name,X,y+42);
+ctx.textAlign="right";ctx.fillStyle=row.neg?"#c0392b":"#3b2d23";
+ctx.fillText(row.amtText,RIGHT,y+42);
+}else if(row.kind==="net"){
+roundRect(X-16,y+8,CW+32,68,16);
+ctx.fillStyle="#dff2ea";ctx.fill();
+ctx.font=font(900,34);ctx.fillStyle="#1f5c4e";ctx.textAlign="left";
+ctx.fillText(row.name,X,y+54);
+ctx.textAlign="right";
+ctx.fillText(row.amtText,RIGHT,y+54);
+}else if(row.kind==="foot"){
+ctx.font=font(400,21);ctx.fillStyle="#7a6a5c";ctx.textAlign="center";
+ctx.fillText(row.name,W/2,y+36);
+}
+y+=row.h;
 });
+function download(href,revoke){
+var a=document.createElement("a");
+a.href=href;a.download="教師薪資明細.png";
+document.body.appendChild(a);a.click();a.remove();
+if(revoke)setTimeout(function(){URL.revokeObjectURL(href)},4000);
+toast("已存成圖檔：教師薪資明細.png");
+if(btn){var old=btn.textContent;btn.textContent="已存圖檔 ✓";
+setTimeout(function(){btn.textContent=old},2200)}
+}
+try{
+if(canvas.toBlob){
+canvas.toBlob(function(blob){
+if(blob)download(URL.createObjectURL(blob),true);
+else download(canvas.toDataURL("image/png"),false);
+},"image/png");
+}else download(canvas.toDataURL("image/png"),false);
+}catch(e){toast("存圖失敗，請改用網頁預視截圖")}
+}
+if(document.fonts&&document.fonts.load){
+Promise.all([
+document.fonts.load('900 40px "Noto Sans TC"'),
+document.fonts.load('700 27px "Noto Sans TC"'),
+document.fonts.load('400 27px "Noto Sans TC"')
+]).then(draw,draw);
+}else draw();
+}
+$("imageBtn").addEventListener("click",function(){saveImage(this)});
+$("previewImageBtn").addEventListener("click",function(){saveImage(this)});
 
 /* PDF 列印 / 網頁預視 */
 function doPrint(){window.print()}
@@ -1336,7 +1449,7 @@ loadState();
 render();
 
 </script>
-<div class="xm-version">standalone6</div>
+<div class="xm-version">standalone7</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
