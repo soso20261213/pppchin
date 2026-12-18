@@ -1,0 +1,25 @@
+{
+  "name": "教師薪資試算",
+  "short_name": "薪資試算",
+  "description": "教師每月實領薪資試算：本薪、加給、鐘點、扣款、獎金與加薪試算",
+  "lang": "zh-Hant",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6ecdc",
+  "theme_color": "#f6ecdc",
+  "icons": [
+    {
+      "src": "icons/icon-v1.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-v1.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
