@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#000000">
-<meta name="version" content="standalone36">
+<meta name="version" content="standalone37">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v2.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v2.svg">
@@ -29,8 +29,8 @@
     <li>按鍵盤 <b>Ctrl+C</b> 複製</li>
     <li>到 Blogger 開一篇<b>新文章</b>，切「HTML 檢視」，按 <b>Ctrl+V</b> 貼上，先按預覽測試，確認沒問題再換到原來那篇，不要直接蓋掉原來的</li>
   </ol>
-  <button id="xm-select-all" type="button">全選程式碼（共 262,747 字）</button>
-  <span class="xm-msg" id="xm-code-msg" role="status">這是備用程式碼，平時收起來不佔版面；有需要時再拿出來。下面框裡就是全部程式碼，共 262,747 字。按上面按鈕全選，再按 Ctrl+C。</span>
+  <button id="xm-select-all" type="button">全選程式碼（共 262,820 字）</button>
+  <span class="xm-msg" id="xm-code-msg" role="status">這是備用程式碼，平時收起來不佔版面；有需要時再拿出來。下面框裡就是全部程式碼，共 262,820 字。按上面按鈕全選，再按 Ctrl+C。</span>
   <textarea id="xm-code-text" readonly rows="10" spellcheck="false" aria-label="可貼進 Blogger 的程式碼">&lt;style&gt;
 #xm-root{--xm-bg:#000;--xm-card:#101012;--xm-ink:#e8e6df;--xm-sub:#9d9da2;--xm-line:#2e2e33;--xm-accent:#d4a017;--xm-chip:#17171a;color-scheme:dark;
   font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:var(--xm-ink);background:var(--xm-bg);
@@ -258,7 +258,8 @@ var CATS=[
 ["勞健保","http://www.bli.gov.tw/"],
 ["勞保印單","http://www.bli.gov.tw/sub.aspx?a=LFZyGrSxiho="],
 ["郵件查詢","http://postserv.post.gov.tw/pstmail/main_mail.html?targetTxn=EB500100"],
-["郵遞區號","http://www.easytravel.com.tw/postid_search.asp"]
+["郵遞區號","http://www.easytravel.com.tw/postid_search.asp"],
+["商標檢索","https://cloud.tipo.gov.tw/S282/S282WV1/#/?searchBy=applicant"]
 ]},
 {name:"購物生活",color:"#c2f2c9",bg:"#74c96a",head:"#a8e3a1",links:[
 ["宜蘭火災","https://nfa119.e-land.gov.tw/DTS/caselist/html"],
@@ -688,7 +689,8 @@ var CATS=[
 ["勞健保","http://www.bli.gov.tw/"],
 ["勞保印單","http://www.bli.gov.tw/sub.aspx?a=LFZyGrSxiho="],
 ["郵件查詢","http://postserv.post.gov.tw/pstmail/main_mail.html?targetTxn=EB500100"],
-["郵遞區號","http://www.easytravel.com.tw/postid_search.asp"]
+["郵遞區號","http://www.easytravel.com.tw/postid_search.asp"],
+["商標檢索","https://cloud.tipo.gov.tw/S282/S282WV1/#/?searchBy=applicant"]
 ]},
 {name:"購物生活",color:"#c2f2c9",bg:"#74c96a",head:"#a8e3a1",links:[
 ["宜蘭火災","https://nfa119.e-land.gov.tw/DTS/caselist/html"],
@@ -889,7 +891,7 @@ if(selectBtn)selectBtn.addEventListener("click",selectAllCode);
 if(codeBox)codeBox.addEventListener("click",selectAllCode);
 })();
 </script>
-<div class="xm-version">standalone36</div>
+<div class="xm-version">standalone37</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
