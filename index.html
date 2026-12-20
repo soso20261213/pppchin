@@ -162,13 +162,15 @@ function xianSha256(input){
 #xm-root .xm-appbtn:nth-child(4){background:#c7e7f7;border-color:#8ec9e8;color:#144a66}
 #xm-root .xm-appbtn:nth-child(5){background:#f9c5d5;border-color:#efa3bc;color:#6e2440}
 #xm-root .xm-appbtn:nth-child(6){background:#f7dfc4;border-color:#e0b889;color:#6b3a12}
+#xm-root .xm-appbtn:nth-child(7){background:#f3e5c2;border-color:#d4b777;color:#5a4112}
 #xm-root .xm-appbtn:nth-child(1):active{background:#93d9b2}
 #xm-root .xm-appbtn:nth-child(2):active{background:#f9d98c}
 #xm-root .xm-appbtn:nth-child(3):active{background:#d3b5f2}
 #xm-root .xm-appbtn:nth-child(4):active{background:#a5d6f2}
 #xm-root .xm-appbtn:nth-child(5):active{background:#f3a9c2}
 #xm-root .xm-appbtn:nth-child(6):active{background:#ecc69c}
-@media (max-width:640px){#xm-root .xm-appbar{gap:6px;padding:1px 0 3px}#xm-root .xm-appbtn{flex:0 0 auto;min-width:78px;max-width:none;min-height:38px;padding:5px 12px;font-size:14px;letter-spacing:.5px}}
+#xm-root .xm-appbtn:nth-child(7):active{background:#e7d29d}
+@media (max-width:640px){#xm-root .xm-appbar{flex-wrap:wrap;gap:6px;padding:1px 0 3px}#xm-root .xm-appbtn{flex:0 0 auto;min-width:78px;max-width:none;min-height:38px;padding:5px 12px;font-size:14px;letter-spacing:.5px}}
 #xm-root .xm-sec{margin:0 0 8px;border:1px solid #ff8f52;border-radius:10px;overflow:hidden;background:#21130c}
 #xm-root .xm-favhead{display:flex;align-items:center;gap:9px;min-height:34px;padding:5px 10px;background:#ffab73;color:#542200}
 #xm-root .xm-secname{font-size:15px;font-weight:800;letter-spacing:1.5px}
@@ -344,6 +346,23 @@ var CATS=[
 ["小人舉牌","http://www.haniboi.com/"],
 ["bing畫圖","https://www.bing.com/images/create?FORM=GENILP"]
 ]},
+{name:"社群部落格",color:"#ffd6b0",bg:"#f09c5e",head:"#f9be8f",links:[
+["FB","https://www.facebook.com/"],
+["IG","https://www.instagram.com/"],
+["threads","https://www.threads.net/web/"],
+["三狗脆","https://www.threads.com/@rouwan_yellow_soso"],
+["Dcard","https://www.dcard.tw/f/teacher?tab=latest"],
+["FB紀錄","https://www.facebook.com/wii687657/allactivity?privacy_source=activity_log_top_menu&entry_point=www_top_menu_button"],
+["朱官","https://chu2019.com/"],
+["小朱脆","https://www.threads.net/@cooking_pig2019?xmt=AQGzICxmBCXINgDm_4NYYpoVYugSYDrDyu4Dd3Fnfdaj6g"],
+["小朱首頁","https://taplink.cc/cooking_pig2019"],
+["簡易部落","http://blog.udn.com/z0919902617"],
+["愷嫻","http://blog.udn.com/yrmmr2004"],
+["qq789","http://blog.udn.com/qq789"],
+["玄的","http://blog.udn.com/pppchin888"],
+["皮的","http://blog.udn.com/pppchin7"],
+["姷綺","http://blog.udn.com/donna302"]
+]},
 {name:"學校教育",color:"#ffe2a6",bg:"#f0b250",head:"#f9cf81",links:[
 ["武淵國小","https://www.waes.ilc.edu.tw/"],
 ["台師資教","https://www.ice.ntnu.edu.tw/index.php/category/latestnews/"],
@@ -513,7 +532,15 @@ function renderRecent(){
   document.getElementById("xm-recent").innerHTML=items.length?'&lt;section class="xm-recentsec"&gt;&lt;div class="xm-recenthead"&gt;&lt;span class="xm-secname"&gt;最近點過&lt;/span&gt;&lt;/div&gt;&lt;div class="xm-recentgrid"&gt;'+items.map(itemHTML).join("")+'&lt;/div&gt;&lt;/section&gt;':"";
   xmFitNames();
 }
-renderFav();renderRecent();renderSections();
+function renderAppBar(){
+  var bar=document.getElementById("xm-appbar");
+  if(!bar||!CATS[0]||!CATS[0].links)return;
+  bar.innerHTML=CATS[0].links.map(function(l){
+    var btnLabel=l[3]||l[0];
+    return '<a class="xm-appbtn" href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(btnLabel)+'</a>';
+  }).join("");
+}
+renderAppBar();renderFav();renderRecent();renderSections();
 root.addEventListener("click",function(e){
   var pin=e.target.closest?e.target.closest("[data-xm-pin]"):null;
   if(pin){
@@ -599,13 +626,15 @@ if(codeBox)codeBox.addEventListener("click",selectAllCode);
 #xm-root .xm-appbtn:nth-child(4){background:#c7e7f7;border-color:#8ec9e8;color:#144a66}
 #xm-root .xm-appbtn:nth-child(5){background:#f9c5d5;border-color:#efa3bc;color:#6e2440}
 #xm-root .xm-appbtn:nth-child(6){background:#f7dfc4;border-color:#e0b889;color:#6b3a12}
+#xm-root .xm-appbtn:nth-child(7){background:#f3e5c2;border-color:#d4b777;color:#5a4112}
 #xm-root .xm-appbtn:nth-child(1):active{background:#93d9b2}
 #xm-root .xm-appbtn:nth-child(2):active{background:#f9d98c}
 #xm-root .xm-appbtn:nth-child(3):active{background:#d3b5f2}
 #xm-root .xm-appbtn:nth-child(4):active{background:#a5d6f2}
 #xm-root .xm-appbtn:nth-child(5):active{background:#f3a9c2}
 #xm-root .xm-appbtn:nth-child(6):active{background:#ecc69c}
-@media (max-width:640px){#xm-root .xm-appbar{gap:6px;padding:1px 0 3px}#xm-root .xm-appbtn{flex:0 0 auto;min-width:78px;max-width:none;min-height:38px;padding:5px 12px;font-size:14px;letter-spacing:.5px}}
+#xm-root .xm-appbtn:nth-child(7):active{background:#e7d29d}
+@media (max-width:640px){#xm-root .xm-appbar{flex-wrap:wrap;gap:6px;padding:1px 0 3px}#xm-root .xm-appbtn{flex:0 0 auto;min-width:78px;max-width:none;min-height:38px;padding:5px 12px;font-size:14px;letter-spacing:.5px}}
 #xm-root .xm-sec{margin:0 0 8px;border:1px solid #ff8f52;border-radius:10px;overflow:hidden;background:#21130c}
 #xm-root .xm-favhead{display:flex;align-items:center;gap:9px;min-height:34px;padding:5px 10px;background:#ffab73;color:#542200}
 #xm-root .xm-secname{font-size:15px;font-weight:800;letter-spacing:1.5px}
@@ -641,13 +670,14 @@ if(codeBox)codeBox.addEventListener("click",selectAllCode);
     <button class="xm-clear" id="xm-clear" type="button">清除</button>
   </div>
   <p class="xm-searchmsg" id="xm-searchmsg" role="status"></p>
-  <nav class="xm-appbar" aria-label="自製APP">
+  <nav class="xm-appbar" id="xm-appbar" aria-label="自製APP">
     <a class="xm-appbtn" href="https://soso20261213.github.io/pppchin5/" target="_blank" rel="noopener">米克聚</a>
     <a class="xm-appbtn" href="https://soso20261213.github.io/pppchin2/" target="_blank" rel="noopener">肉丸天書</a>
     <a class="xm-appbtn" href="https://soso20261213.github.io/pppchin1/" target="_blank" rel="noopener">嫻嫻算算</a>
     <a class="xm-appbtn" href="https://soso20261213.github.io/pppchin3/" target="_blank" rel="noopener">教師薪資</a>
     <a class="xm-appbtn" href="https://soso20261213.github.io/pppchin4/" target="_blank" rel="noopener">手術查詢</a>
     <a class="xm-appbtn" href="https://soso20261213.github.io/pppchin22/" target="_blank" rel="noopener">丸丸記事</a>
+    <a class="xm-appbtn" href="https://soso20261213.github.io/pppchin6/" target="_blank" rel="noopener">數字易經</a>
   </nav>
   <div id="xm-fav"></div>
   <div class="xm-tablewrap" id="xm-sections"></div>
@@ -663,26 +693,10 @@ var CATS=[
 ["米克聚","https://soso20261213.github.io/pppchin5/"],
 ["肉丸天書","https://soso20261213.github.io/pppchin2/","肉丸擇日天書"],
 ["嫻嫻算算","https://soso20261213.github.io/pppchin1/","八字命盤"],
-["薪資試算","https://soso20261213.github.io/pppchin3/","教師薪資"],
+["薪資試算","https://soso20261213.github.io/pppchin3/","教師薪資","教師薪資"],
 ["手術查詢","https://soso20261213.github.io/pppchin4/","手術試算 外科手術理賠試算 手術理賠 PSI"],
-["丸丸記事","https://soso20261213.github.io/pppchin22/","小朱甜點 排班 記事 月曆"]
-]},
-{name:"社群部落格",color:"#ffd6b0",bg:"#f09c5e",head:"#f9be8f",links:[
-["FB","https://www.facebook.com/"],
-["IG","https://www.instagram.com/"],
-["threads","https://www.threads.net/web/"],
-["三狗脆","https://www.threads.com/@rouwan_yellow_soso"],
-["Dcard","https://www.dcard.tw/f/teacher?tab=latest"],
-["FB紀錄","https://www.facebook.com/wii687657/allactivity?privacy_source=activity_log_top_menu&entry_point=www_top_menu_button"],
-["朱官","https://chu2019.com/"],
-["小朱脆","https://www.threads.net/@cooking_pig2019?xmt=AQGzICxmBCXINgDm_4NYYpoVYugSYDrDyu4Dd3Fnfdaj6g"],
-["小朱首頁","https://taplink.cc/cooking_pig2019"],
-["簡易部落","http://blog.udn.com/z0919902617"],
-["愷嫻","http://blog.udn.com/yrmmr2004"],
-["qq789","http://blog.udn.com/qq789"],
-["玄的","http://blog.udn.com/pppchin888"],
-["皮的","http://blog.udn.com/pppchin7"],
-["姷綺","http://blog.udn.com/donna302"]
+["丸丸記事","https://soso20261213.github.io/pppchin22/","小朱甜點 排班 記事 月曆"],
+["數字易經","https://soso20261213.github.io/pppchin6/","易經 易經問卦 生命密碼 心易問卦 八星磁場"]
 ]},
 {name:"影音娛樂",color:"#ffedae",bg:"#ecc95e",head:"#f7de90",links:[
 ["youtube","https://www.youtube.com/"],
@@ -780,6 +794,23 @@ var CATS=[
 ["剪鈴聲","https://audiotrimmer.com/"],
 ["小人舉牌","http://www.haniboi.com/"],
 ["bing畫圖","https://www.bing.com/images/create?FORM=GENILP"]
+]},
+{name:"社群部落格",color:"#ffd6b0",bg:"#f09c5e",head:"#f9be8f",links:[
+["FB","https://www.facebook.com/"],
+["IG","https://www.instagram.com/"],
+["threads","https://www.threads.net/web/"],
+["三狗脆","https://www.threads.com/@rouwan_yellow_soso"],
+["Dcard","https://www.dcard.tw/f/teacher?tab=latest"],
+["FB紀錄","https://www.facebook.com/wii687657/allactivity?privacy_source=activity_log_top_menu&entry_point=www_top_menu_button"],
+["朱官","https://chu2019.com/"],
+["小朱脆","https://www.threads.net/@cooking_pig2019?xmt=AQGzICxmBCXINgDm_4NYYpoVYugSYDrDyu4Dd3Fnfdaj6g"],
+["小朱首頁","https://taplink.cc/cooking_pig2019"],
+["簡易部落","http://blog.udn.com/z0919902617"],
+["愷嫻","http://blog.udn.com/yrmmr2004"],
+["qq789","http://blog.udn.com/qq789"],
+["玄的","http://blog.udn.com/pppchin888"],
+["皮的","http://blog.udn.com/pppchin7"],
+["姷綺","http://blog.udn.com/donna302"]
 ]},
 {name:"學校教育",color:"#ffe2a6",bg:"#f0b250",head:"#f9cf81",links:[
 ["武淵國小","https://www.waes.ilc.edu.tw/"],
@@ -950,7 +981,15 @@ function renderRecent(){
   document.getElementById("xm-recent").innerHTML=items.length?'<section class="xm-recentsec"><div class="xm-recenthead"><span class="xm-secname">最近點過</span></div><div class="xm-recentgrid">'+items.map(itemHTML).join("")+'</div></section>':"";
   xmFitNames();
 }
-renderFav();renderRecent();renderSections();
+function renderAppBar(){
+  var bar=document.getElementById("xm-appbar");
+  if(!bar||!CATS[0]||!CATS[0].links)return;
+  bar.innerHTML=CATS[0].links.map(function(l){
+    var btnLabel=l[3]||l[0];
+    return '<a class="xm-appbtn" href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(btnLabel)+'</a>';
+  }).join("");
+}
+renderAppBar();renderFav();renderRecent();renderSections();
 root.addEventListener("click",function(e){
   var pin=e.target.closest?e.target.closest("[data-xm-pin]"):null;
   if(pin){
