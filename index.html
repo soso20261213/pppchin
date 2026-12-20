@@ -153,8 +153,9 @@ function xianSha256(input){
 #xm-root .xm-clear{flex:0 0 auto;height:42px;padding:0 14px;font-size:15px;border:1px solid var(--xm-line);border-radius:12px;background:var(--xm-chip);color:var(--xm-ink);cursor:pointer;display:none}
 #xm-root .xm-searchmsg{display:none;font-size:13.5px;color:#ffd94d;font-weight:700;margin:2px 2px 6px}
 #xm-root .xm-searchmsg.xm-on{display:block}
-#xm-root .xm-appbar{display:flex;flex-wrap:nowrap;gap:4px;margin:2px 0 8px}
-#xm-root .xm-appbtn{flex:1 1 0;min-width:0;max-width:200px;min-height:40px;display:flex;align-items:center;justify-content:center;padding:4px 1px;background:#f7d9e3;border:2px solid #f0b4cb;border-radius:10px;color:#5b2a3d;font-size:clamp(10.5px,2.7vw,15px);font-weight:800;letter-spacing:clamp(0px,.12vw,1px);white-space:nowrap;text-decoration:none}
+#xm-root .xm-appbar{display:flex;flex-wrap:nowrap;gap:5px;margin:2px 0 8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#xm-root .xm-appbar::-webkit-scrollbar{display:none}
+#xm-root .xm-appbtn{flex:1 1 0;min-width:0;max-width:150px;min-height:36px;display:flex;align-items:center;justify-content:center;padding:4px 6px;background:#f7d9e3;border:2px solid #f0b4cb;border-radius:10px;color:#5b2a3d;font-size:clamp(12px,1.3vw,14px);font-weight:800;letter-spacing:clamp(0px,.1vw,.8px);white-space:nowrap;text-decoration:none}
 #xm-root .xm-appbtn:nth-child(1){background:#b9e8cd;border-color:#7fcfa5;color:#14532d}
 #xm-root .xm-appbtn:nth-child(2){background:#fdeabb;border-color:#f0c96e;color:#7a4a12}
 #xm-root .xm-appbtn:nth-child(3){background:#e6d4f7;border-color:#c4a3e8;color:#4c2a6e}
@@ -167,6 +168,7 @@ function xianSha256(input){
 #xm-root .xm-appbtn:nth-child(4):active{background:#a5d6f2}
 #xm-root .xm-appbtn:nth-child(5):active{background:#f3a9c2}
 #xm-root .xm-appbtn:nth-child(6):active{background:#ecc69c}
+@media (max-width:640px){#xm-root .xm-appbar{gap:6px;padding:1px 0 3px}#xm-root .xm-appbtn{flex:0 0 auto;min-width:78px;max-width:none;min-height:38px;padding:5px 12px;font-size:14px;letter-spacing:.5px}}
 #xm-root .xm-sec{margin:0 0 8px;border:1px solid #ff8f52;border-radius:10px;overflow:hidden;background:#21130c}
 #xm-root .xm-favhead{display:flex;align-items:center;gap:9px;min-height:34px;padding:5px 10px;background:#ffab73;color:#542200}
 #xm-root .xm-secname{font-size:15px;font-weight:800;letter-spacing:1.5px}
@@ -588,8 +590,9 @@ if(codeBox)codeBox.addEventListener("click",selectAllCode);
 #xm-root .xm-clear{flex:0 0 auto;height:42px;padding:0 14px;font-size:15px;border:1px solid var(--xm-line);border-radius:12px;background:var(--xm-chip);color:var(--xm-ink);cursor:pointer;display:none}
 #xm-root .xm-searchmsg{display:none;font-size:13.5px;color:#ffd94d;font-weight:700;margin:2px 2px 6px}
 #xm-root .xm-searchmsg.xm-on{display:block}
-#xm-root .xm-appbar{display:flex;flex-wrap:nowrap;gap:4px;margin:2px 0 8px}
-#xm-root .xm-appbtn{flex:1 1 0;min-width:0;max-width:200px;min-height:40px;display:flex;align-items:center;justify-content:center;padding:4px 1px;background:#f7d9e3;border:2px solid #f0b4cb;border-radius:10px;color:#5b2a3d;font-size:clamp(10.5px,2.7vw,15px);font-weight:800;letter-spacing:clamp(0px,.12vw,1px);white-space:nowrap;text-decoration:none}
+#xm-root .xm-appbar{display:flex;flex-wrap:nowrap;gap:5px;margin:2px 0 8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#xm-root .xm-appbar::-webkit-scrollbar{display:none}
+#xm-root .xm-appbtn{flex:1 1 0;min-width:0;max-width:150px;min-height:36px;display:flex;align-items:center;justify-content:center;padding:4px 6px;background:#f7d9e3;border:2px solid #f0b4cb;border-radius:10px;color:#5b2a3d;font-size:clamp(12px,1.3vw,14px);font-weight:800;letter-spacing:clamp(0px,.1vw,.8px);white-space:nowrap;text-decoration:none}
 #xm-root .xm-appbtn:nth-child(1){background:#b9e8cd;border-color:#7fcfa5;color:#14532d}
 #xm-root .xm-appbtn:nth-child(2){background:#fdeabb;border-color:#f0c96e;color:#7a4a12}
 #xm-root .xm-appbtn:nth-child(3){background:#e6d4f7;border-color:#c4a3e8;color:#4c2a6e}
@@ -602,6 +605,7 @@ if(codeBox)codeBox.addEventListener("click",selectAllCode);
 #xm-root .xm-appbtn:nth-child(4):active{background:#a5d6f2}
 #xm-root .xm-appbtn:nth-child(5):active{background:#f3a9c2}
 #xm-root .xm-appbtn:nth-child(6):active{background:#ecc69c}
+@media (max-width:640px){#xm-root .xm-appbar{gap:6px;padding:1px 0 3px}#xm-root .xm-appbtn{flex:0 0 auto;min-width:78px;max-width:none;min-height:38px;padding:5px 12px;font-size:14px;letter-spacing:.5px}}
 #xm-root .xm-sec{margin:0 0 8px;border:1px solid #ff8f52;border-radius:10px;overflow:hidden;background:#21130c}
 #xm-root .xm-favhead{display:flex;align-items:center;gap:9px;min-height:34px;padding:5px 10px;background:#ffab73;color:#542200}
 #xm-root .xm-secname{font-size:15px;font-weight:800;letter-spacing:1.5px}
