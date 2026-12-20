@@ -153,18 +153,20 @@ function xianSha256(input){
 #xm-root .xm-clear{flex:0 0 auto;height:42px;padding:0 14px;font-size:15px;border:1px solid var(--xm-line);border-radius:12px;background:var(--xm-chip);color:var(--xm-ink);cursor:pointer;display:none}
 #xm-root .xm-searchmsg{display:none;font-size:13.5px;color:#ffd94d;font-weight:700;margin:2px 2px 6px}
 #xm-root .xm-searchmsg.xm-on{display:block}
-#xm-root .xm-appbar{display:flex;flex-wrap:nowrap;gap:5px;margin:2px 0 8px}
-#xm-root .xm-appbtn{flex:1 1 0;min-width:0;max-width:240px;min-height:48px;display:flex;align-items:center;justify-content:center;padding:6px 1px;background:#f7d9e3;border:2px solid #f0b4cb;border-radius:12px;color:#5b2a3d;font-size:clamp(12px,3.5vw,17px);font-weight:800;letter-spacing:clamp(0px,.2vw,2px);white-space:nowrap;text-decoration:none}
+#xm-root .xm-appbar{display:flex;flex-wrap:nowrap;gap:4px;margin:2px 0 8px}
+#xm-root .xm-appbtn{flex:1 1 0;min-width:0;max-width:200px;min-height:40px;display:flex;align-items:center;justify-content:center;padding:4px 1px;background:#f7d9e3;border:2px solid #f0b4cb;border-radius:10px;color:#5b2a3d;font-size:clamp(10.5px,2.7vw,15px);font-weight:800;letter-spacing:clamp(0px,.12vw,1px);white-space:nowrap;text-decoration:none}
 #xm-root .xm-appbtn:nth-child(1){background:#b9e8cd;border-color:#7fcfa5;color:#14532d}
 #xm-root .xm-appbtn:nth-child(2){background:#fdeabb;border-color:#f0c96e;color:#7a4a12}
 #xm-root .xm-appbtn:nth-child(3){background:#e6d4f7;border-color:#c4a3e8;color:#4c2a6e}
 #xm-root .xm-appbtn:nth-child(4){background:#c7e7f7;border-color:#8ec9e8;color:#144a66}
 #xm-root .xm-appbtn:nth-child(5){background:#f9c5d5;border-color:#efa3bc;color:#6e2440}
+#xm-root .xm-appbtn:nth-child(6){background:#f7dfc4;border-color:#e0b889;color:#6b3a12}
 #xm-root .xm-appbtn:nth-child(1):active{background:#93d9b2}
 #xm-root .xm-appbtn:nth-child(2):active{background:#f9d98c}
 #xm-root .xm-appbtn:nth-child(3):active{background:#d3b5f2}
 #xm-root .xm-appbtn:nth-child(4):active{background:#a5d6f2}
 #xm-root .xm-appbtn:nth-child(5):active{background:#f3a9c2}
+#xm-root .xm-appbtn:nth-child(6):active{background:#ecc69c}
 #xm-root .xm-sec{margin:0 0 8px;border:1px solid #ff8f52;border-radius:10px;overflow:hidden;background:#21130c}
 #xm-root .xm-favhead{display:flex;align-items:center;gap:9px;min-height:34px;padding:5px 10px;background:#ffab73;color:#542200}
 #xm-root .xm-secname{font-size:15px;font-weight:800;letter-spacing:1.5px}
@@ -206,6 +208,7 @@ function xianSha256(input){
     &lt;a class="xm-appbtn" href="https://soso20261213.github.io/pppchin1/" target="_blank" rel="noopener"&gt;嫻嫻算算&lt;/a&gt;
     &lt;a class="xm-appbtn" href="https://soso20261213.github.io/pppchin3/" target="_blank" rel="noopener"&gt;教師薪資&lt;/a&gt;
     &lt;a class="xm-appbtn" href="https://soso20261213.github.io/pppchin4/" target="_blank" rel="noopener"&gt;手術查詢&lt;/a&gt;
+    &lt;a class="xm-appbtn" href="https://soso20261213.github.io/pppchin22/" target="_blank" rel="noopener"&gt;小朱甜點&lt;/a&gt;
   &lt;/nav&gt;
   &lt;div id="xm-fav"&gt;&lt;/div&gt;
   &lt;div class="xm-tablewrap" id="xm-sections"&gt;&lt;/div&gt;
@@ -222,7 +225,8 @@ var CATS=[
 ["肉丸天書","https://soso20261213.github.io/pppchin2/","肉丸擇日天書"],
 ["嫻嫻算算","https://soso20261213.github.io/pppchin1/","八字命盤"],
 ["薪資試算","https://soso20261213.github.io/pppchin3/","教師薪資"],
-["手術查詢","https://soso20261213.github.io/pppchin4/","手術試算 外科手術理賠試算 手術理賠 PSI"]
+["手術查詢","https://soso20261213.github.io/pppchin4/","手術試算 外科手術理賠試算 手術理賠 PSI"],
+["小朱甜點","https://soso20261213.github.io/pppchin22/","排班 記事 月曆"]
 ]},
 {name:"社群部落格",color:"#ffd6b0",bg:"#f09c5e",head:"#f9be8f",links:[
 ["FB","https://www.facebook.com/"],
@@ -584,18 +588,20 @@ if(codeBox)codeBox.addEventListener("click",selectAllCode);
 #xm-root .xm-clear{flex:0 0 auto;height:42px;padding:0 14px;font-size:15px;border:1px solid var(--xm-line);border-radius:12px;background:var(--xm-chip);color:var(--xm-ink);cursor:pointer;display:none}
 #xm-root .xm-searchmsg{display:none;font-size:13.5px;color:#ffd94d;font-weight:700;margin:2px 2px 6px}
 #xm-root .xm-searchmsg.xm-on{display:block}
-#xm-root .xm-appbar{display:flex;flex-wrap:nowrap;gap:5px;margin:2px 0 8px}
-#xm-root .xm-appbtn{flex:1 1 0;min-width:0;max-width:240px;min-height:48px;display:flex;align-items:center;justify-content:center;padding:6px 1px;background:#f7d9e3;border:2px solid #f0b4cb;border-radius:12px;color:#5b2a3d;font-size:clamp(12px,3.5vw,17px);font-weight:800;letter-spacing:clamp(0px,.2vw,2px);white-space:nowrap;text-decoration:none}
+#xm-root .xm-appbar{display:flex;flex-wrap:nowrap;gap:4px;margin:2px 0 8px}
+#xm-root .xm-appbtn{flex:1 1 0;min-width:0;max-width:200px;min-height:40px;display:flex;align-items:center;justify-content:center;padding:4px 1px;background:#f7d9e3;border:2px solid #f0b4cb;border-radius:10px;color:#5b2a3d;font-size:clamp(10.5px,2.7vw,15px);font-weight:800;letter-spacing:clamp(0px,.12vw,1px);white-space:nowrap;text-decoration:none}
 #xm-root .xm-appbtn:nth-child(1){background:#b9e8cd;border-color:#7fcfa5;color:#14532d}
 #xm-root .xm-appbtn:nth-child(2){background:#fdeabb;border-color:#f0c96e;color:#7a4a12}
 #xm-root .xm-appbtn:nth-child(3){background:#e6d4f7;border-color:#c4a3e8;color:#4c2a6e}
 #xm-root .xm-appbtn:nth-child(4){background:#c7e7f7;border-color:#8ec9e8;color:#144a66}
 #xm-root .xm-appbtn:nth-child(5){background:#f9c5d5;border-color:#efa3bc;color:#6e2440}
+#xm-root .xm-appbtn:nth-child(6){background:#f7dfc4;border-color:#e0b889;color:#6b3a12}
 #xm-root .xm-appbtn:nth-child(1):active{background:#93d9b2}
 #xm-root .xm-appbtn:nth-child(2):active{background:#f9d98c}
 #xm-root .xm-appbtn:nth-child(3):active{background:#d3b5f2}
 #xm-root .xm-appbtn:nth-child(4):active{background:#a5d6f2}
 #xm-root .xm-appbtn:nth-child(5):active{background:#f3a9c2}
+#xm-root .xm-appbtn:nth-child(6):active{background:#ecc69c}
 #xm-root .xm-sec{margin:0 0 8px;border:1px solid #ff8f52;border-radius:10px;overflow:hidden;background:#21130c}
 #xm-root .xm-favhead{display:flex;align-items:center;gap:9px;min-height:34px;padding:5px 10px;background:#ffab73;color:#542200}
 #xm-root .xm-secname{font-size:15px;font-weight:800;letter-spacing:1.5px}
@@ -637,6 +643,7 @@ if(codeBox)codeBox.addEventListener("click",selectAllCode);
     <a class="xm-appbtn" href="https://soso20261213.github.io/pppchin1/" target="_blank" rel="noopener">嫻嫻算算</a>
     <a class="xm-appbtn" href="https://soso20261213.github.io/pppchin3/" target="_blank" rel="noopener">教師薪資</a>
     <a class="xm-appbtn" href="https://soso20261213.github.io/pppchin4/" target="_blank" rel="noopener">手術查詢</a>
+    <a class="xm-appbtn" href="https://soso20261213.github.io/pppchin22/" target="_blank" rel="noopener">小朱甜點</a>
   </nav>
   <div id="xm-fav"></div>
   <div class="xm-tablewrap" id="xm-sections"></div>
@@ -653,7 +660,8 @@ var CATS=[
 ["肉丸天書","https://soso20261213.github.io/pppchin2/","肉丸擇日天書"],
 ["嫻嫻算算","https://soso20261213.github.io/pppchin1/","八字命盤"],
 ["薪資試算","https://soso20261213.github.io/pppchin3/","教師薪資"],
-["手術查詢","https://soso20261213.github.io/pppchin4/","手術試算 外科手術理賠試算 手術理賠 PSI"]
+["手術查詢","https://soso20261213.github.io/pppchin4/","手術試算 外科手術理賠試算 手術理賠 PSI"],
+["小朱甜點","https://soso20261213.github.io/pppchin22/","排班 記事 月曆"]
 ]},
 {name:"社群部落格",color:"#ffd6b0",bg:"#f09c5e",head:"#f9be8f",links:[
 ["FB","https://www.facebook.com/"],
