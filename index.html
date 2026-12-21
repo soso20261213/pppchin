@@ -22,7 +22,7 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#f6f2e8">
-<meta name="version" content="standalone51">
+<meta name="version" content="standalone52">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v2.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v2.svg">
@@ -183,6 +183,70 @@ function xianSha256(input){
 #xm-root .xm-empty{padding:10px 12px;font-size:13.5px;color:var(--xm-sub);margin:0}
 #xm-root .xm-hidden{display:none!important}
 #xm-root .xm-foot{font-size:12px;color:var(--xm-sub);text-align:center;padding:8px 0 2px;margin:0}
+#cj-modal{position:fixed;inset:0;z-index:2147483000;background:rgba(52,42,30,.46);display:none;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:#3d352d}
+#cj-modal.open{display:flex}
+#cj-modal *{box-sizing:border-box}
+#cj-modal .cj-panel{width:100%;max-width:960px;max-height:90vh;background:#f6f2e8;border:1px solid #dfd6c6;border-radius:16px;box-shadow:0 18px 50px rgba(42,32,20,.26);display:flex;flex-direction:column;overflow:hidden}
+#cj-modal .cj-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;background:#efe6d5;border-bottom:1px solid #dfd6c6;flex-wrap:wrap}
+#cj-modal .cj-title{margin:0;font-size:17px;font-weight:800;color:#3f3528;letter-spacing:.4px}
+#cj-modal .cj-headbtns{display:flex;align-items:center;gap:8px}
+#cj-modal .cj-btn{height:34px;padding:0 13px;border-radius:999px;border:1px solid #cfc0a8;background:#fffdf8;color:#3d352d;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
+#cj-modal .cj-btn:hover{background:#ede4d4}
+#cj-modal .cj-btn-close{border-color:#d8b8ad;background:#faf0ec;color:#7a3322}
+#cj-modal .cj-btn-close:hover{background:#f3e0d9}
+#cj-modal .cj-controls{padding:12px 18px 8px;display:flex;flex-direction:column;gap:8px;background:#f6f2e8;border-bottom:1px solid #e7decf}
+#cj-modal .cj-search{width:100%;height:38px;padding:0 14px;border:1.5px solid #d7cbb7;border-radius:999px;background:#fffdf8;color:#3d352d;font-size:14px;outline:none;font-family:inherit}
+#cj-modal .cj-search:focus{border-color:#c9968b;box-shadow:0 0 0 3px rgba(201,150,139,.18)}
+#cj-modal .cj-cats{display:flex;flex-wrap:wrap;gap:6px}
+#cj-modal .cj-pill{padding:5px 12px;border-radius:999px;border:1px solid #d7cbb7;background:#fffdf8;color:#524739;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
+#cj-modal .cj-pill:hover{background:#eee5d6}
+#cj-modal .cj-pill.on{background:#c9968b;border-color:#b57f74;color:#fffdf8}
+#cj-modal .cj-radicals{background:#fffdf8;border:1px solid #dfd6c6;border-radius:10px;padding:6px 12px;font-size:12.5px;color:#524739}
+#cj-modal .cj-radicals summary{cursor:pointer;font-weight:700;color:#6e5e4b;user-select:none}
+#cj-modal .cj-radlist{margin-top:6px;line-height:1.8;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:#3d352d;word-spacing:6px}
+#cj-modal .cj-body{padding:12px 18px 18px;overflow-y:auto;flex:1}
+#cj-modal .cj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px}
+#cj-modal .cj-card{display:flex;align-items:center;gap:10px;padding:9px 11px;background:#fffdf8;border:1px solid #dfd6c6;border-radius:12px;cursor:pointer;text-align:left;transition:border-color .14s ease,background-color .14s ease,transform .1s ease;font-family:inherit;color:#3d352d}
+#cj-modal .cj-card:hover{border-color:#c9968b;background:#fdf8f0;transform:translateY(-1px)}
+#cj-modal .cj-card:active{transform:translateY(0);background:#f7ede0}
+#cj-modal .cj-char{flex:0 0 42px;height:42px;border-radius:10px;background:#f4ede0;border:1px solid #e2d7c5;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#2f261d;line-height:1}
+#cj-modal .cj-info{flex:1;min-width:0}
+#cj-modal .cj-code-row{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+#cj-modal .cj-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14.5px;font-weight:800;color:#b4432a;letter-spacing:.5px}
+#cj-modal .cj-z{font-size:12px;font-weight:700;color:#6e5e4b}
+#cj-modal .cj-note{font-size:11.5px;color:#7a6f5f;margin-top:2px;line-height:1.35;word-break:break-word}
+#cj-modal .cj-tag{display:inline-block;margin-left:auto;font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:#efe6d5;color:#7a6852;white-space:nowrap}
+#cj-modal .cj-empty{text-align:center;color:#7a6f5f;padding:24px 0;font-size:14px}
+#cj-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);z-index:2147483100;background:#3f3528;color:#fffdf8;padding:8px 18px;border-radius:999px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;font-family:"PingFang TC","Microsoft JhengHei",sans-serif}
+#cj-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:600px){
+  #cj-modal{padding:8px}
+  #cj-modal .cj-panel{max-height:94vh}
+  #cj-modal .cj-head,#cj-modal .cj-controls,#cj-modal .cj-body{padding-left:12px;padding-right:12px}
+  #cj-modal .cj-grid{grid-template-columns:repeat(2,1fr);gap:6px}
+  #cj-modal .cj-card{padding:7px 8px;gap:7px}
+  #cj-modal .cj-char{flex:0 0 36px;height:36px;font-size:21px}
+}
+@media print{
+  body.cj-printing{background:#fff!important;padding:0!important}
+  body.cj-printing #xm-root,body.cj-printing #xian-gate-lock,body.cj-printing .xm-version,body.cj-printing #cj-toast{display:none!important}
+  body.cj-printing #cj-modal{position:static!important;display:block!important;background:#fff!important;padding:0!important}
+  body.cj-printing #cj-modal .cj-panel{max-width:none!important;max-height:none!important;border:0!important;box-shadow:none!important;background:#fff!important}
+  body.cj-printing #cj-modal .cj-head{background:#fff!important;border-bottom:2px solid #333!important;padding:0 0 6px!important;margin-bottom:6px!important}
+  body.cj-printing #cj-modal .cj-title{font-size:15pt!important;color:#000!important}
+  body.cj-printing #cj-modal .cj-headbtns,body.cj-printing #cj-modal .cj-search,body.cj-printing #cj-modal .cj-cats{display:none!important}
+  body.cj-printing #cj-modal .cj-controls{padding:0 0 6px!important;background:#fff!important;border:0!important}
+  body.cj-printing #cj-modal .cj-radicals{display:block!important;border:1px solid #999!important;padding:4px 8px!important;font-size:8.5pt!important}
+  body.cj-printing #cj-modal .cj-radicals .cj-radlist{display:block!important;font-size:8pt!important;line-height:1.45!important}
+  body.cj-printing #cj-modal .cj-body{padding:0!important;overflow:visible!important}
+  body.cj-printing #cj-modal .cj-grid{grid-template-columns:repeat(4,1fr)!important;gap:4px!important}
+  body.cj-printing #cj-modal .cj-card{border:1px solid #bbb!important;border-radius:6px!important;padding:4px 6px!important;gap:5px!important;break-inside:avoid!important;background:#fff!important}
+  body.cj-printing #cj-modal .cj-char{flex:0 0 26px!important;height:26px!important;font-size:15pt!important;background:#f4f4f4!important;border-color:#ccc!important}
+  body.cj-printing #cj-modal .cj-code{font-size:9pt!important;color:#000!important}
+  body.cj-printing #cj-modal .cj-z{font-size:7.5pt!important;color:#333!important}
+  body.cj-printing #cj-modal .cj-note{font-size:6.8pt!important;color:#444!important;margin-top:1px!important}
+  body.cj-printing #cj-modal .cj-tag{display:none!important}
+}
 </style>
 <div id="xm-root">
   <div class="xm-head">
@@ -416,6 +480,7 @@ var CATS=[
 {name:"姓名學",color:"#ffc9dc",bg:"#e87fa8",head:"#f4a9c4",links:[
 ["姓名分析","https://www.dearmoney.com.tw/name"],
 ["難字","http://g.udn.com.tw/upfiles/B_YR/yrmmr2004/PSN_PHOTO/570/f_19765570_1.jpg"],
+["倉頡難字表","#cangjie","倉頡 難字 難字表 打字 字根 內建彈窗"],
 ["建議名","http://www.name104.com/naming.php#.YQFjt44zZPY"],
 ["三才五格","http://www.name104.com/"],
 ["十神姓名","http://www.myfate.com.tw/setName/setName00.asp"],
@@ -466,8 +531,10 @@ function xmHeadBg(hex){var c=xmRgb(hex);return "rgb("+Math.round(c[0]*0.52)+","+
 var MORANDI_HEADS=["#c9968b","#a9b88c","#c9a992","#9eb5a0","#8aa3b5","#a8a39b","#c8a48d","#c89c94","#a3b18a","#b89c8a","#8da89b","#88a0b2","#b59da8","#c9a390"];
 function itemHTML(it){
   var on=pins.indexOf(it.id)>=0;
-  var tip=CATS[it.cat].name+(it.note?"\u30fb"+it.note:"")+"\u30fb"+host(it.url);
-  return '<div class="xm-item'+(on?" xm-faved":"")+'" data-xm-cell="'+it.id+'"><a class="xm-link" href="'+esc(it.url)+'" target="_blank" rel="noopener noreferrer" data-xm-id="'+it.id+'" title="'+esc(tip)+'"><span class="xm-name">'+esc(it.name)+'</span></a>'+
+  var isModal=it.url==="#cangjie";
+  var tip=CATS[it.cat].name+(it.note?"\u30fb"+it.note:"")+(isModal?"\u30fb內建彈窗":("\u30fb"+host(it.url)));
+  var linkAttr=isModal?'href="#cangjie" data-xm-modal="cangjie"':'href="'+esc(it.url)+'" target="_blank" rel="noopener noreferrer"';
+  return '<div class="xm-item'+(on?" xm-faved":"")+'" data-xm-cell="'+it.id+'"><a class="xm-link" '+linkAttr+' data-xm-id="'+it.id+'" title="'+esc(tip)+'"><span class="xm-name">'+esc(it.name)+'</span></a>'+
   '<button type="button" class="xm-pin'+(on?" xm-on":"")+'" data-xm-pin="'+it.id+'" aria-label="'+(on?"取消常用 ":"加入常用 ")+esc(it.name)+'">'+(on?"\u2605":"\u2606")+'</button></div>';
 }
 function xmFitNames(){
@@ -531,6 +598,10 @@ root.addEventListener("click",function(e){
     recent=recent.filter(function(x){return x!==rid;});recent.unshift(rid);recent=recent.slice(0,8);
     saveIds("xm-recent",recent);renderRecent();
     if(searchEl&&searchEl.value.trim())applySearch();
+    if(a.getAttribute("data-xm-modal")==="cangjie"){
+      e.preventDefault();
+      cjOpen();
+    }
   }
 });
 var searchEl=document.getElementById("xm-search"),clearBtn=document.getElementById("xm-clear"),searchMsg=document.getElementById("xm-searchmsg");
@@ -618,7 +689,8 @@ function xmExportList(){
     var col=ALL.filter(function(it){return it.cat===ci;});
     col.forEach(function(it,idx){
       var star=pins.indexOf(it.id)>=0?"\u2605":"\u2606";
-      lines.push((idx+1)+". "+star+" "+it.name+" | "+it.url);
+      var outUrl=it.url==="#cangjie"?"內建彈窗 #cangjie":it.url;
+      lines.push((idx+1)+". "+star+" "+it.name+" | "+outUrl);
     });
     lines.push("");
   });
@@ -628,9 +700,227 @@ var saveHtmlBtn=document.getElementById("xm-save-html");
 var saveListBtn=document.getElementById("xm-save-list");
 if(saveHtmlBtn)saveHtmlBtn.addEventListener("click",xmExportHtml);
 if(saveListBtn)saveListBtn.addEventListener("click",xmExportList);
+var CJ_DATA = [
+  {g:"難碼X",c:"臼",k:"HX",z:"竹難",n:"經典難字字根（兒、舅、鼠共用）"},
+  {g:"難碼X",c:"兒",k:"HXU",z:"竹難山",n:"臼＋儿（倪=OHXU）"},
+  {g:"難碼X",c:"舅",k:"HXWKS",z:"竹難田大尸",n:"臼＋男"},
+  {g:"難碼X",c:"寫",k:"JHXF",z:"十竹難火",n:"宀＋舄（高頻常用）"},
+  {g:"難碼X",c:"與",k:"HXYC",z:"竹難卜金",n:"速成 HC"},
+  {g:"難碼X",c:"興",k:"HXBC",z:"竹難月金",n:"𦥑＋同＋八"},
+  {g:"難碼X",c:"輿",k:"HXJC",z:"竹難十金",n:"𦥑＋車＋八"},
+  {g:"難碼X",c:"鼠",k:"HXVU",z:"竹難女山",n:"臼＋鼠足（速成 HU）"},
+  {g:"難碼X",c:"身",k:"HXH",z:"竹難竹",n:"射=HHDI、謝=YRHHI"},
+  {g:"難碼X",c:"齊",k:"YX",z:"卜難",n:"濟=EYX、擠=QYX、劑=YXLN"},
+  {g:"難碼X",c:"齋",k:"YXF",z:"卜難火",n:"齊＋示"},
+  {g:"難碼X",c:"肅",k:"LX",z:"中難",n:"蕭=TLX、嘯=RLX、簫=HLX、鏽=CLX"},
+  {g:"難碼X",c:"兼",k:"TXC",z:"廿難金",n:"賺=BCTXC、謙=YRTXC、嫌=VTXC"},
+  {g:"難碼X",c:"廉",k:"ITXC",z:"戈廿難金",n:"广＋兼"},
+  {g:"難碼X",c:"龜",k:"NXU",z:"弓難山",n:"速成 NU"},
+  {g:"難碼X",c:"鹿",k:"IXP",z:"戈難心",n:"麒=IPTMC、塵=IPG"},
+  {g:"難碼X",c:"慶",k:"IXPE",z:"戈難心水",n:"广＋𠁣＋心＋夂"},
+  {g:"高頻易錯",c:"學",k:"HBND",z:"竹月弓木",n:"𦥯冖＋子"},
+  {g:"高頻易錯",c:"覺",k:"HBUU",z:"竹月山山",n:"𦥯冖＋見"},
+  {g:"高頻易錯",c:"舉",k:"HCQ",z:"竹金手",n:"與(首尾)＋手"},
+  {g:"高頻易錯",c:"譽",k:"HCYR",z:"竹金卜口",n:"與(首尾)＋言"},
+  {g:"高頻易錯",c:"為",k:"IKNF",z:"戈大弓火",n:"偽=OIKF"},
+  {g:"高頻易錯",c:"無",k:"OTF",z:"人廿火",n:"舞=OTNQ"},
+  {g:"高頻易錯",c:"年",k:"OQ",z:"人手",n:"易誤拆成 HOQ"},
+  {g:"高頻易錯",c:"垂",k:"HJM",z:"竹十一",n:"睡=BUHJM、郵=HMNL"},
+  {g:"高頻易錯",c:"重",k:"HJWG",z:"竹吉田土",n:"動=HGKS、種=HDHJG"},
+  {g:"高頻易錯",c:"乘",k:"HDLP",z:"竹木中心",n:"剩=HPLN"},
+  {g:"高頻易錯",c:"我",k:"HQI",z:"竹手戈",n:"記住口訣：竹手戈"},
+  {g:"高頻易錯",c:"成",k:"IHS",z:"戈竹尸",n:"城=GIHS、誠=YRIHS"},
+  {g:"高頻易錯",c:"非",k:"LMYYY",z:"中一卜卜卜",n:"排=QLMYY、罪=WLLMY"},
+  {g:"高頻易錯",c:"飛",k:"NOHTO",z:"弓人竹廿人",n:"速成 NO"},
+  {g:"高頻易錯",c:"必",k:"PH",z:"心竹",n:"秘=HDPH、蜜=JPHI"},
+  {g:"高頻易錯",c:"世",k:"PT",z:"心廿",n:"葉=TPTD"},
+  {g:"高頻易錯",c:"也",k:"PD",z:"心木",n:"地=GPD、她=VPD"},
+  {g:"高頻易錯",c:"民",k:"RVP",z:"口女心",n:"眠=BURVP"},
+  {g:"高頻易錯",c:"氏",k:"HVP",z:"竹女心",n:"紙=VFHVP（比民少一橫變H）"},
+  {g:"高頻易錯",c:"步",k:"YMH",z:"卜一竹",n:"涉=EYMH"},
+  {g:"形近幾何",c:"鬼",k:"HUI",z:"竹山戈",n:"塊=GHUI、魂=MIHUI、魄=HAHUI、魔=IDHUI"},
+  {g:"形近幾何",c:"馬",k:"SQSF",z:"尸手尸火",n:"媽=VSQF、騎=SFKMR"},
+  {g:"形近幾何",c:"鳥",k:"HAYF",z:"竹日卜火",n:"鴨=WLHAF"},
+  {g:"形近幾何",c:"烏",k:"HRYF",z:"竹口卜火",n:"少一橫變成口(R)"},
+  {g:"形近幾何",c:"魚",k:"NWF",z:"弓田火",n:"鮮=NFTQ、魯=NWFA"},
+  {g:"形近幾何",c:"象",k:"NAPO",z:"弓日心人",n:"像=ONAO、橡=DNAO"},
+  {g:"形近幾何",c:"免",k:"NAHU",z:"弓日竹山",n:"晚=ANAU、挽=QNAU"},
+  {g:"形近幾何",c:"兔",k:"NAHI",z:"弓日竹戈",n:"多一點尾碼變I（逸=YNAI）"},
+  {g:"形近幾何",c:"長",k:"SMV",z:"尸一女",n:"張=NSMV"},
+  {g:"形近幾何",c:"黑",k:"WGF",z:"田土火",n:"墨=WFG、點=WFYR、默=WFIK"},
+  {g:"形近幾何",c:"凹",k:"SSU",z:"尸尸山",n:"下有凹谷 U"},
+  {g:"形近幾何",c:"凸",k:"BSS",z:"月尸尸",n:"幾何形難字"},
+  {g:"形近幾何",c:"出",k:"UU",z:"山山",n:"兩座山相疊"},
+  {g:"形近幾何",c:"亞",k:"MLLM",z:"一中中一",n:"啞=RMLLM"},
+  {g:"形近幾何",c:"巨",k:"SS",z:"尸尸",n:"距=RMSS"},
+  {g:"形近幾何",c:"臣",k:"SLSL",z:"尸中尸中",n:"易誤拆成區"},
+  {g:"VF與文書",c:"變",k:"VFK",z:"女火大",n:"糹言糹(VF)＋攵"},
+  {g:"VF與文書",c:"戀",k:"VFP",z:"女火心",n:"糹言糹(VF)＋心"},
+  {g:"VF與文書",c:"彎",k:"VFN",z:"女火弓",n:"糹言糹(VF)＋弓"},
+  {g:"VF與文書",c:"灣",k:"EVFN",z:"水女火弓",n:"氵＋彎"},
+  {g:"VF與文書",c:"蠻",k:"VFI",z:"女火戈",n:"糹言糹(VF)＋虫"},
+  {g:"VF與文書",c:"攣",k:"VFQ",z:"女火手",n:"糹言糹(VF)＋手"},
+  {g:"VF與文書",c:"巒",k:"VFU",z:"女火山",n:"糹言糹(VF)＋山"},
+  {g:"VF與文書",c:"專",k:"JII",z:"十戈戈",n:"轉=JJJII、傳=OJII"},
+  {g:"VF與文書",c:"惠",k:"JIP",z:"十戈心",n:"穗=HDJIP"},
+  {g:"VF與文書",c:"團",k:"WJII",z:"田十戈戈",n:"囗＋專"},
+  {g:"VF與文書",c:"國",k:"WIRM",z:"田戈口一",n:"囗＋或"},
+  {g:"VF與文書",c:"感",k:"IHRP",z:"戈竹口心",n:"咸＋心"},
+  {g:"VF與文書",c:"惑",k:"IRMP",z:"戈口一心",n:"或＋心"},
+  {g:"VF與文書",c:"處",k:"YPHE",z:"卜心竹水",n:"虍＋夂几"},
+  {g:"VF與文書",c:"虛",k:"YPTM",z:"卜心廿一",n:"虍＋业一"},
+  {g:"VF與文書",c:"虐",k:"YPSM",z:"卜心尸一",n:"虍＋彐"},
+  {g:"VF與文書",c:"報",k:"GJSLE",z:"土十尸中水",n:"幸＋卩又"},
+  {g:"VF與文書",c:"執",k:"GJKNI",z:"土十大弓戈",n:"幸＋丸"},
+  {g:"VF與文書",c:"熱",k:"GIF",z:"土戈火",n:"執(首尾)＋灬"},
+  {g:"VF與文書",c:"熟",k:"YDIF",z:"卜木戈火",n:"享(首尾)＋丸(尾)＋灬"},
+  {g:"VF與文書",c:"總",k:"VFHWP",z:"女火竹田心",n:"糹＋悤（聰=SJHWP）"},
+  {g:"VF與文書",c:"窗",k:"JCHWK",z:"十金竹田大",n:"穴＋囱"},
+  {g:"常用偏旁",c:"微",k:"HOUK",z:"竹人山大",n:"彳＋山兀攵"},
+  {g:"常用偏旁",c:"衛",k:"HODQN",z:"竹人木手弓",n:"彳＋韋＋亍"},
+  {g:"常用偏旁",c:"德",k:"HOJWP",z:"竹人十田心",n:"彳＋十罒一心"},
+  {g:"常用偏旁",c:"聽",k:"SGJWP",z:"尸土十田心",n:"左耳王＋右同德"},
+  {g:"常用偏旁",c:"應",k:"IGP",z:"戈土心",n:"广＋亻隹(尾)＋心"},
+  {g:"常用偏旁",c:"就",k:"YFIKU",z:"卜火戈大山",n:"京＋尤"},
+  {g:"常用偏旁",c:"承",k:"NNQO",z:"弓弓手人",n:"易漏拆中間手(Q)"},
+  {g:"常用偏旁",c:"拜",k:"HQMQJ",z:"竹手一手十",n:"左手＋右丰"},
+  {g:"常用偏旁",c:"印",k:"HPSL",z:"竹心尸中",n:"右卩=SL"},
+  {g:"常用偏旁",c:"留",k:"HSHW",z:"竹尸竹田",n:"溜=EHSW、榴=DHSW"},
+  {g:"常用偏旁",c:"段",k:"HJHNE",z:"竹十竹弓水",n:"鍛=CHJHE、緞=VFHJE"},
+  {g:"常用偏旁",c:"即",k:"AISL",z:"日戈尸中",n:"節=HAIL"},
+  {g:"常用偏旁",c:"既",k:"AIMVU",z:"日戈一女山",n:"艮無底＋无"},
+  {g:"常用偏旁",c:"建",k:"NKLQ",z:"弓大中手",n:"健=ONKQ、鍵=CNKQ"},
+  {g:"常用偏旁",c:"延",k:"NKHYM",z:"弓大竹卜一",n:"誕=YRNKM"},
+  {g:"常用偏旁",c:"將",k:"VMBDI",z:"女一月木戈",n:"丬夕＋寸"},
+  {g:"常用偏旁",c:"獎",k:"VMBIK",z:"女一月戈大",n:"將上＋犬"},
+  {g:"常用偏旁",c:"醬",k:"VMBMW",z:"女一月一田",n:"將上＋酉"},
+  {g:"常用偏旁",c:"假",k:"ORSE",z:"人口尸水",n:"暇=ARSE、霞=MBRSE"},
+  {g:"常用偏旁",c:"區",k:"SRR",z:"尸口口",n:"歐=SRNO、驅=SFSRR"},
+  {g:"常用偏旁",c:"舞",k:"OTNQ",z:"人廿弓手",n:"無上＋舛"},
+  {g:"常用偏旁",c:"武",k:"MPYM",z:"一心卜一",n:"賦=BCMPM、斌=YKMPM"},
+  {g:"常用偏旁",c:"臥",k:"SLO",z:"尸中人",n:"臣(首尾)＋人"}
+];
+var CJ_CATS=["全部","難碼X","高頻易錯","形近幾何","VF與文書","常用偏旁"];
+var cjCat="全部",cjQ="",cjToastTimer=null;
+function cjEnsureDom(){
+  var m=document.getElementById("cj-modal");
+  if(m)return m;
+  var wrap=document.createElement("div");
+  wrap.innerHTML='<div id="cj-modal" role="dialog" aria-modal="true" aria-label="倉頡常用難字資料表">'+
+    '<div class="cj-panel">'+
+      '<div class="cj-head">'+
+        '<h2 class="cj-title">倉頡常用難字資料表（第三代標準・'+CJ_DATA.length+'字）</h2>'+
+        '<div class="cj-headbtns">'+
+          '<button type="button" class="cj-btn" id="cj-print-btn">列印</button>'+
+          '<button type="button" class="cj-btn cj-btn-close" id="cj-close-btn">關閉 ✕</button>'+
+        '</div>'+
+      '</div>'+
+      '<div class="cj-controls">'+
+        '<input type="search" class="cj-search" id="cj-search" placeholder="搜尋國字、倉頡碼（例：HXU）、字根（例：竹難）或提示…" aria-label="搜尋倉頡難字">'+
+        '<div class="cj-cats" id="cj-cats"></div>'+
+        '<details class="cj-radicals" id="cj-radicals"><summary>字根速查對照（24 字根＋難 X）</summary><div class="cj-radlist">日A 月B 金C 木D 水E 火F 土G 竹H 戈I 十J 大K 中L 一M 弓N 人O 心P 手Q 口R 尸S 廿T 山U 女V 田W 卜Y 難X</div></details>'+
+      '</div>'+
+      '<div class="cj-body"><div class="cj-grid" id="cj-grid"></div></div>'+
+    '</div>'+
+  '</div><div id="cj-toast" role="status" aria-live="polite"></div>';
+  while(wrap.firstChild)document.body.appendChild(wrap.firstChild);
+  m=document.getElementById("cj-modal");
+  document.getElementById("cj-close-btn").addEventListener("click",cjClose);
+  document.getElementById("cj-print-btn").addEventListener("click",cjPrint);
+  m.addEventListener("click",function(ev){if(ev.target===m)cjClose();});
+  document.getElementById("cj-search").addEventListener("input",function(ev){cjQ=ev.target.value;cjRender();});
+  document.getElementById("cj-cats").addEventListener("click",function(ev){
+    var b=ev.target.closest&&ev.target.closest("[data-cj-cat]");
+    if(!b)return;
+    cjCat=b.getAttribute("data-cj-cat");
+    cjRender();
+  });
+  document.getElementById("cj-grid").addEventListener("click",function(ev){
+    var card=ev.target.closest&&ev.target.closest("[data-cj-copy]");
+    if(!card)return;
+    var txt=card.getAttribute("data-cj-copy");
+    cjCopyText(txt);
+  });
+  document.addEventListener("keydown",function(ev){
+    if(ev.key==="Escape"&&m.classList.contains("open"))cjClose();
+  });
+  window.addEventListener("afterprint",function(){
+    document.body.classList.remove("cj-printing");
+  });
+  return m;
+}
+function cjShowToast(msg){
+  var t=document.getElementById("cj-toast");
+  if(!t)return;
+  t.textContent=msg;
+  t.classList.add("show");
+  clearTimeout(cjToastTimer);
+  cjToastTimer=setTimeout(function(){t.classList.remove("show");},1600);
+}
+function cjCopyText(txt){
+  var done=function(){cjShowToast("已複製："+txt);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done).catch(function(){cjFallbackCopy(txt);done();});
+  }else{cjFallbackCopy(txt);done();}
+}
+function cjFallbackCopy(txt){
+  var ta=document.createElement("textarea");
+  ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand("copy");}catch(e){}
+  ta.remove();
+}
+function cjRender(){
+  var catsEl=document.getElementById("cj-cats");
+  var gridEl=document.getElementById("cj-grid");
+  if(!catsEl||!gridEl)return;
+  catsEl.innerHTML=CJ_CATS.map(function(name){
+    var cnt=name==="全部"?CJ_DATA.length:CJ_DATA.filter(function(x){return x.g===name;}).length;
+    return '<button type="button" class="cj-pill'+(cjCat===name?" on":"")+'" data-cj-cat="'+esc(name)+'">'+esc(name)+' ('+cnt+')</button>';
+  }).join("");
+  var q=(cjQ||"").trim().toLowerCase();
+  var list=CJ_DATA.filter(function(x){
+    if(cjCat!=="全部"&&x.g!==cjCat)return false;
+    if(!q)return true;
+    return x.c.indexOf(q)>=0||x.k.toLowerCase().indexOf(q)>=0||x.z.indexOf(q)>=0||x.n.toLowerCase().indexOf(q)>=0||x.g.toLowerCase().indexOf(q)>=0;
+  });
+  if(!list.length){gridEl.innerHTML='<div class="cj-empty">找不到符合「'+esc(cjQ.trim())+'」的難字</div>';return;}
+  gridEl.innerHTML=list.map(function(x){
+    var copyVal=x.c+"\uff0f"+x.k;
+    return '<button type="button" class="cj-card" data-cj-copy="'+esc(copyVal)+'" title="點擊複製 '+esc(copyVal)+'">'+
+      '<div class="cj-char">'+esc(x.c)+'</div>'+
+      '<div class="cj-info">'+
+        '<div class="cj-code-row"><span class="cj-code">'+esc(x.k)+'</span><span class="cj-z">'+esc(x.z)+'</span><span class="cj-tag">'+esc(x.g)+'</span></div>'+
+        '<div class="cj-note">'+esc(x.n)+'</div>'+
+      '</div>'+
+    '</button>';
+  }).join("");
+}
+function cjOpen(){
+  var m=cjEnsureDom();
+  cjRender();
+  m.classList.add("open");
+  var s=document.getElementById("cj-search");
+  if(s)setTimeout(function(){try{s.focus();}catch(e){}},60);
+}
+function cjClose(){
+  var m=document.getElementById("cj-modal");
+  if(m)m.classList.remove("open");
+  document.body.classList.remove("cj-printing");
+}
+function cjPrint(){
+  var rad=document.getElementById("cj-radicals");
+  if(rad)rad.open=true;
+  document.body.classList.add("cj-printing");
+  setTimeout(function(){
+    window.print();
+    setTimeout(function(){document.body.classList.remove("cj-printing");},500);
+  },50);
+}
+if(location.hash==="#cangjie")setTimeout(cjOpen,120);
 })();
 </script>
-<div class="xm-version">standalone51</div>
+<div class="xm-version">standalone52</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
