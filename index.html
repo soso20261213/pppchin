@@ -22,7 +22,7 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#f6f2e8">
-<meta name="version" content="standalone52">
+<meta name="version" content="standalone53">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v2.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v2.svg">
@@ -348,6 +348,8 @@ var CATS=[
 ]},
 {name:"3C工具",color:"#ffd4e7",bg:"#ec91bd",head:"#f6bad5",links:[
 ["鬧鐘","https://naozhong.tw/#time=19:59&title=%E9%AC%A7%E9%90%98&enabled=0&sound=bells&loop=1","鬧鐘 時鐘 提醒"],
+["難字","http://g.udn.com.tw/upfiles/B_YR/yrmmr2004/PSN_PHOTO/570/f_19765570_1.jpg","倉頡 難字 查字 字根"],
+["倉頡難字表","#cangjie","倉頡 難字 難字表 打字 字根 內建彈窗"],
 ["米克師","https://spedmix.com/#detail/student-zone"],
 ["信箱","https://mail.google.com/mail/?source=navclient"],
 ["雲端硬碟","https://drive.google.com/drive/my-drive"],
@@ -479,8 +481,6 @@ var CATS=[
 ]},
 {name:"姓名學",color:"#ffc9dc",bg:"#e87fa8",head:"#f4a9c4",links:[
 ["姓名分析","https://www.dearmoney.com.tw/name"],
-["難字","http://g.udn.com.tw/upfiles/B_YR/yrmmr2004/PSN_PHOTO/570/f_19765570_1.jpg"],
-["倉頡難字表","#cangjie","倉頡 難字 難字表 打字 字根 內建彈窗"],
 ["建議名","http://www.name104.com/naming.php#.YQFjt44zZPY"],
 ["三才五格","http://www.name104.com/"],
 ["十神姓名","http://www.myfate.com.tw/setName/setName00.asp"],
@@ -920,7 +920,7 @@ function cjPrint(){
 if(location.hash==="#cangjie")setTimeout(cjOpen,120);
 })();
 </script>
-<div class="xm-version">standalone52</div>
+<div class="xm-version">standalone53</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
