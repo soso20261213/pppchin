@@ -22,7 +22,7 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#f6f2e8">
-<meta name="version" content="standalone48">
+<meta name="version" content="standalone49">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v2.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v2.svg">
@@ -606,6 +606,71 @@ function selectAllCode(){
 }
 if(selectBtn)selectBtn.addEventListener("click",selectAllCode);
 if(codeBox)codeBox.addEventListener("click",selectAllCode);
+function xmTodayStr(){
+  var d=new Date(),m=d.getMonth()+1,day=d.getDate();
+  return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(day<10?"0":"")+day;
+}
+function xmDownloadBlob(content,mime,filename){
+  var blob=new Blob([content],{type:mime});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=url;a.download=filename;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},4000);
+}
+function xmInjectStarComment(html){
+  var starred=pins.map(function(id){return ALL[id];}).filter(Boolean).map(function(it){return itemKey(it);});
+  var tag="<!-- STARRED_ITEMS: "+JSON.stringify(starred).replace(/--/g,"\\u002d\\u002d")+" -->";
+  var cleaned=html.replace(/\s*<!-- STARRED_ITEMS:[\s\S]*?-->\s*/g,"\n");
+  if(/<\/body>/i.test(cleaned))return cleaned.replace(/<\/body>/i,"\n"+tag+"\n</body>");
+  return cleaned+"\n"+tag+"\n";
+}
+function xmExportHtml(){
+  var fname="pppchin-"+xmTodayStr()+".html";
+  var fallback=function(){
+    var raw="<!doctype html>\n"+document.documentElement.outerHTML;
+    xmDownloadBlob(xmInjectStarComment(raw),"text/html;charset=utf-8",fname);
+  };
+  if(location.protocol==="http:"||location.protocol==="https:"){
+    fetch(window.location.href,{cache:"no-store"}).then(function(r){
+      if(!r.ok)throw new Error("fetch failed");
+      return r.text();
+    }).then(function(txt){
+      xmDownloadBlob(xmInjectStarComment(txt),"text/html;charset=utf-8",fname);
+    }).catch(fallback);
+  }else{
+    fallback();
+  }
+}
+function xmExportList(){
+  var lines=[];
+  lines.push("=== 頂部 APP 按鈕 ===");
+  var appBtns=root.querySelectorAll("#xm-appbar .xm-appbtn");
+  if(appBtns&&appBtns.length){
+    appBtns.forEach(function(a){
+      lines.push("- "+a.textContent.trim()+" | "+(a.getAttribute("href")||a.href));
+    });
+  }else if(CATS[0]&&CATS[0].links){
+    CATS[0].links.forEach(function(l){
+      lines.push("- "+(l[3]||l[0])+" | "+l[1]);
+    });
+  }
+  lines.push("");
+  CATS.forEach(function(c,ci){
+    lines.push("=== "+c.name+" ===");
+    var col=ALL.filter(function(it){return it.cat===ci;});
+    col.forEach(function(it,idx){
+      var star=pins.indexOf(it.id)>=0?"\u2605":"\u2606";
+      lines.push((idx+1)+". "+star+" "+it.name+" | "+it.url);
+    });
+    lines.push("");
+  });
+  xmDownloadBlob("\uFEFF"+lines.join("\r\n"),"text/plain;charset=utf-8","pppchin-list-"+xmTodayStr()+".txt");
+}
+var saveHtmlBtn=document.getElementById("xm-save-html");
+var saveListBtn=document.getElementById("xm-save-list");
+if(saveHtmlBtn)saveHtmlBtn.addEventListener("click",xmExportHtml);
+if(saveListBtn)saveListBtn.addEventListener("click",xmExportList);
 })();
 &lt;/script&gt;</textarea>
 </div>
@@ -617,11 +682,17 @@ if(codeBox)codeBox.addEventListener("click",selectAllCode);
 #xm-root *{box-sizing:border-box}
 #xm-root .xm-head{margin:2px 2px 12px;height:calc(clamp(30px,7vw,64px) + clamp(64px,17vw,132px) + 4px);border-radius:20px;overflow:hidden;box-shadow:0 4px 18px rgba(90,72,50,.12),inset 0 0 0 1px rgba(255,255,255,.45);background:#d8cbb6}
 #xm-root .xm-banner{display:block;width:100%;height:100%;object-fit:cover;object-position:center 96%}
-#xm-root .xm-searchrow{display:flex;gap:8px;position:sticky;top:0;z-index:50;background:var(--xm-bg);padding:6px 0}
+#xm-root .xm-searchrow{display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:50;background:var(--xm-bg);padding:6px 0}
 #xm-root .xm-search::placeholder{color:#9a8e7e}
 #xm-root .xm-search{flex:1;min-width:0;height:42px;font-size:15px;padding:0 16px;border:1.5px solid #d7cbb7;border-radius:999px;background:var(--xm-card);color:var(--xm-ink);outline:none;box-shadow:0 1px 4px rgba(80,66,48,.05)}
 #xm-root .xm-search:focus{border-color:#c9968b;box-shadow:0 0 0 3px rgba(201,150,139,.18)}
 #xm-root .xm-clear{flex:0 0 auto;height:42px;padding:0 16px;font-size:14px;font-weight:700;border:1px solid #d7cbb7;border-radius:999px;background:var(--xm-chip);color:var(--xm-ink);cursor:pointer;display:none}
+#xm-root .xm-export-btns{flex:0 0 auto;display:flex;align-items:center;gap:6px}
+#xm-root .xm-expbtn{height:36px;padding:0 13px;font-size:12.5px;font-weight:700;letter-spacing:.3px;color:#54493b;background:#ede5d5;border:1px solid #d2c4ad;border-radius:999px;cursor:pointer;white-space:nowrap;font-family:inherit;box-shadow:0 1px 2px rgba(80,66,48,.05);transition:background-color .15s ease,border-color .15s ease}
+#xm-root .xm-expbtn:hover{background:#e3d8c3;border-color:#c0ae92}
+#xm-root .xm-expbtn:active{background:#d9ccb4}
+@media (max-width:640px){#xm-root .xm-searchrow{flex-wrap:wrap}#xm-root .xm-search{flex:1 1 180px}#xm-root .xm-export-btns{margin-left:auto}#xm-root .xm-expbtn{height:34px;padding:0 12px;font-size:12px}}
+@media print{#xm-root .xm-export-btns,#xm-root .xm-expbtn{display:none!important}}
 #xm-root .xm-searchmsg{display:none;font-size:13.5px;color:#b4432a;font-weight:700;margin:2px 4px 6px}
 #xm-root .xm-searchmsg.xm-on{display:block}
 #xm-root .xm-appbar{display:flex;flex-wrap:nowrap;gap:8px;margin:4px 0 12px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0}
@@ -671,6 +742,10 @@ if(codeBox)codeBox.addEventListener("click",selectAllCode);
   <div class="xm-searchrow">
     <input class="xm-search" id="xm-search" type="search" placeholder="搜尋連結名稱，例：銀行、youtube、姓名" aria-label="搜尋連結" />
     <button class="xm-clear" id="xm-clear" type="button">清除</button>
+    <div class="xm-export-btns">
+      <button class="xm-expbtn" id="xm-save-html" type="button" title="下載目前完整離線網頁 (.html)">存網頁</button>
+      <button class="xm-expbtn" id="xm-save-list" type="button" title="下載 14 欄所有連結與收藏狀態 (.txt)">存清單</button>
+    </div>
   </div>
   <p class="xm-searchmsg" id="xm-searchmsg" role="status"></p>
   <nav class="xm-appbar" id="xm-appbar" aria-label="自製APP">
@@ -1053,9 +1128,74 @@ function selectAllCode(){
 }
 if(selectBtn)selectBtn.addEventListener("click",selectAllCode);
 if(codeBox)codeBox.addEventListener("click",selectAllCode);
+function xmTodayStr(){
+  var d=new Date(),m=d.getMonth()+1,day=d.getDate();
+  return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(day<10?"0":"")+day;
+}
+function xmDownloadBlob(content,mime,filename){
+  var blob=new Blob([content],{type:mime});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=url;a.download=filename;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},4000);
+}
+function xmInjectStarComment(html){
+  var starred=pins.map(function(id){return ALL[id];}).filter(Boolean).map(function(it){return itemKey(it);});
+  var tag="<!-- STARRED_ITEMS: "+JSON.stringify(starred).replace(/--/g,"\\u002d\\u002d")+" -->";
+  var cleaned=html.replace(/\s*<!-- STARRED_ITEMS:[\s\S]*?-->\s*/g,"\n");
+  if(/<\/body>/i.test(cleaned))return cleaned.replace(/<\/body>/i,"\n"+tag+"\n</body>");
+  return cleaned+"\n"+tag+"\n";
+}
+function xmExportHtml(){
+  var fname="pppchin-"+xmTodayStr()+".html";
+  var fallback=function(){
+    var raw="<!doctype html>\n"+document.documentElement.outerHTML;
+    xmDownloadBlob(xmInjectStarComment(raw),"text/html;charset=utf-8",fname);
+  };
+  if(location.protocol==="http:"||location.protocol==="https:"){
+    fetch(window.location.href,{cache:"no-store"}).then(function(r){
+      if(!r.ok)throw new Error("fetch failed");
+      return r.text();
+    }).then(function(txt){
+      xmDownloadBlob(xmInjectStarComment(txt),"text/html;charset=utf-8",fname);
+    }).catch(fallback);
+  }else{
+    fallback();
+  }
+}
+function xmExportList(){
+  var lines=[];
+  lines.push("=== 頂部 APP 按鈕 ===");
+  var appBtns=root.querySelectorAll("#xm-appbar .xm-appbtn");
+  if(appBtns&&appBtns.length){
+    appBtns.forEach(function(a){
+      lines.push("- "+a.textContent.trim()+" | "+(a.getAttribute("href")||a.href));
+    });
+  }else if(CATS[0]&&CATS[0].links){
+    CATS[0].links.forEach(function(l){
+      lines.push("- "+(l[3]||l[0])+" | "+l[1]);
+    });
+  }
+  lines.push("");
+  CATS.forEach(function(c,ci){
+    lines.push("=== "+c.name+" ===");
+    var col=ALL.filter(function(it){return it.cat===ci;});
+    col.forEach(function(it,idx){
+      var star=pins.indexOf(it.id)>=0?"\u2605":"\u2606";
+      lines.push((idx+1)+". "+star+" "+it.name+" | "+it.url);
+    });
+    lines.push("");
+  });
+  xmDownloadBlob("\uFEFF"+lines.join("\r\n"),"text/plain;charset=utf-8","pppchin-list-"+xmTodayStr()+".txt");
+}
+var saveHtmlBtn=document.getElementById("xm-save-html");
+var saveListBtn=document.getElementById("xm-save-list");
+if(saveHtmlBtn)saveHtmlBtn.addEventListener("click",xmExportHtml);
+if(saveListBtn)saveListBtn.addEventListener("click",xmExportList);
 })();
 </script>
-<div class="xm-version">standalone48</div>
+<div class="xm-version">standalone49</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
