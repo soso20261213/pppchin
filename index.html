@@ -22,7 +22,7 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#f6f2e8">
-<meta name="version" content="standalone58">
+<meta name="version" content="standalone59">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v2.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v2.svg">
@@ -832,9 +832,77 @@ var CJ_DATA = [
   {g:"常用偏旁",c:"區",k:"SRR",z:"尸口口",n:"歐=SRNO、驅=SFSRR"},
   {g:"常用偏旁",c:"舞",k:"OTNQ",z:"人廿弓手",n:"無上＋舛"},
   {g:"常用偏旁",c:"武",k:"MPYM",z:"一心卜一",n:"賦=BCMPM、斌=YKMPM"},
-  {g:"常用偏旁",c:"臥",k:"SLO",z:"尸中人",n:"臣(首尾)＋人"}
+  {g:"常用偏旁",c:"臥",k:"SLO",z:"尸中人",n:"臣(首尾)＋人"},
+  {g:"補充難字",c:"瓦",k:"MVNI",z:"一女弓戈",n:"試算表補充"},
+  {g:"補充難字",c:"兆",k:"LMUO",z:"中一山人",n:"試算表補充"},
+  {g:"補充難字",c:"卍",k:"NX",z:"弓難",n:"試算表補充（難碼X）"},
+  {g:"補充難字",c:"兵",k:"OMC",z:"人一金",n:"試算表補充"},
+  {g:"補充難字",c:"姊",k:"VLXH",z:"女中難竹",n:"試算表補充（難碼X）"},
+  {g:"補充難字",c:"疝",k:"KU",z:"大山",n:"試算表補充"},
+  {g:"補充難字",c:"秉",k:"HDL",z:"竹木中",n:"試算表補充"},
+  {g:"補充難字",c:"脊",k:"FCB",z:"火金月",n:"試算表補充"},
+  {g:"補充難字",c:"釜",k:"CKMGC",z:"金大一土金",n:"試算表補充"},
+  {g:"補充難字",c:"兜",k:"HVHU",z:"竹女竹山",n:"試算表補充"},
+  {g:"補充難字",c:"殻",k:"GNHNE",z:"土弓竹弓水",n:"試算表補充"},
+  {g:"補充難字",c:"壺",k:"GBLM",z:"土月中一",n:"試算表補充"},
+  {g:"補充難字",c:"筑",k:"HMNJ",z:"竹一弓十",n:"試算表補充"},
+  {g:"補充難字",c:"逸",k:"YNUI",z:"卜弓山戈",n:"試算表補充"},
+  {g:"補充難字",c:"傻",k:"OHCE",z:"人竹金水",n:"試算表補充"},
+  {g:"補充難字",c:"溫",k:"EWTO",z:"水田廿人",n:"試算表補充"},
+  {g:"補充難字",c:"禽",k:"OYUB",z:"人卜山月",n:"試算表補充"},
+  {g:"補充難字",c:"雋",k:"OGLMS",z:"人土中一尸",n:"試算表補充"},
+  {g:"補充難字",c:"凳",k:"NOMRN",z:"弓人一口弓",n:"試算表補充"},
+  {g:"補充難字",c:"塾",k:"YIG",z:"卜戈土",n:"試算表補充"},
+  {g:"補充難字",c:"腐",k:"IIOBO",z:"戈戈人月人",n:"試算表補充"},
+  {g:"補充難字",c:"臧",k:"IMS",z:"戈一尸",n:"試算表補充"},
+  {g:"補充難字",c:"鼻",k:"HUWML",z:"竹山田一中",n:"試算表補充"},
+  {g:"補充難字",c:"儀",k:"OINRI",z:"人戈弓口戈",n:"試算表補充"},
+  {g:"補充難字",c:"貓",k:"BHTW",z:"月竹廿田",n:"試算表補充"},
+  {g:"補充難字",c:"罄",k:"GEOJU",z:"土水人十山",n:"試算表補充"},
+  {g:"補充難字",c:"藏",k:"TIMS",z:"廿戈一尸",n:"試算表補充"},
+  {g:"補充難字",c:"瀞",k:"EQBD",z:"水手月木",n:"試算表補充"},
+  {g:"補充難字",c:"韻",k:"GKRXU",z:"土大口難山",n:"試算表補充（難碼X）"},
+  {g:"補充難字",c:"癢",k:"KTOV",z:"大廿人女",n:"試算表補充"},
+  {g:"補充難字",c:"贏",k:"YRBBN",z:"卜口月月弓",n:"試算表補充"},
+  {g:"補充難字",c:"鐘",k:"CYQM",z:"金卜手一",n:"試算表補充"},
+  {g:"補充難字",c:"攜",k:"QUOB",z:"手山人月",n:"試算表補充"},
+  {g:"補充難字",c:"襪",k:"LTWI",z:"中廿田戈",n:"試算表補充"},
+  {g:"補充難字",c:"囊",k:"JBRRV",z:"十月口口女",n:"試算表補充"},
+  {g:"補充難字",c:"臟",k:"BTIS",z:"月廿戈尸",n:"試算表補充"},
+  {g:"補充難字",c:"讒",k:"YRNRI",z:"卜口弓口戈",n:"試算表補充"},
+  {g:"補充難字",c:"鹼",k:"YWOMO",z:"卜田人一人",n:"試算表補充"},
+  {g:"補充難字",c:"鬱",k:"DDBUH",z:"木木月山竹",n:"試算表補充"}
 ];
-var CJ_CATS=["★ 已收藏","全部","難碼X","高頻易錯","形近幾何","VF與文書","常用偏旁"];
+var CJ_PUNCT = [
+  {g:"標點符號",c:"，",k:"Ctrl+,",z:"快捷鍵",n:"全形逗號"},
+  {g:"標點符號",c:"。",k:"Ctrl+.",z:"快捷鍵",n:"全形句號"},
+  {g:"標點符號",c:"、",k:"Ctrl+'",z:"快捷鍵",n:"頓號"},
+  {g:"標點符號",c:"；",k:"Ctrl+;",z:"快捷鍵",n:"全形分號"},
+  {g:"標點符號",c:"：",k:"Ctrl+Shift+:",z:"快捷鍵",n:"全形冒號"},
+  {g:"標點符號",c:"？",k:"Ctrl+Shift+?",z:"快捷鍵",n:"全形問號"},
+  {g:"標點符號",c:"！",k:"Ctrl+Shift+!",z:"快捷鍵",n:"全形驚嘆號"},
+  {g:"標點符號",c:"。",k:"ZXAD",z:"Z難日木",n:"全形句號"},
+  {g:"標點符號",c:"，",k:"ZXAB",z:"Z難日月",n:"全形逗號"},
+  {g:"標點符號",c:"、",k:"ZXAC",z:"Z難日金",n:"頓號"},
+  {g:"標點符號",c:"；",k:"ZXAG",z:"Z難日土",n:"全形分號"},
+  {g:"標點符號",c:"：",k:"ZXAH",z:"Z難日竹",n:"全形冒號"},
+  {g:"標點符號",c:"「",k:"ZXCD",z:"Z難金木",n:"左單引號"},
+  {g:"標點符號",c:"」",k:"ZXCE",z:"Z難金水",n:"右單引號"},
+  {g:"標點符號",c:"『",k:"ZXCH",z:"Z難金竹",n:"左雙引號"},
+  {g:"標點符號",c:"』",k:"ZXCI",z:"Z難金戈",n:"右雙引號"},
+  {g:"標點符號",c:"（",k:"ZXBE",z:"Z難月水",n:"左括號"},
+  {g:"標點符號",c:"）",k:"ZXBF",z:"Z難月火",n:"右括號"},
+  {g:"標點符號",c:"？",k:"ZXAI",z:"Z難日戈",n:"全形問號"},
+  {g:"標點符號",c:"！",k:"ZXAJ",z:"Z難日十",n:"全形驚嘆號"},
+  {g:"標點符號",c:"…",k:"ZXAL",z:"Z難日中",n:"刪節號"},
+  {g:"標點符號",c:"《",k:"ZXBU",z:"Z難月山",n:"左雙書名號"},
+  {g:"標點符號",c:"》",k:"ZXBV",z:"Z難月女",n:"右雙書名號"},
+  {g:"標點符號",c:"〈",k:"ZXBY",z:"Z難月卜",n:"左單書名號"},
+  {g:"標點符號",c:"〉",k:"ZXCA",z:"Z難金日",n:"右單書名號"},
+  {g:"標點符號",c:"．",k:"ZXAE",z:"Z難日水",n:"全形點／間隔號"},
+  {g:"標點符號",c:"—",k:"ZXAY",z:"Z難日卜",n:"破折號"}
+];
+var CJ_CATS=["★ 已收藏","全部","難碼X","高頻易錯","形近幾何","VF與文書","常用偏旁","補充難字","標點符號"];
 var cjCat="全部",cjQ="",cjTopQ="",cjRadOpen=false,cjToastTimer=null,cjFlashTimer=null;
 var cjPins=[];
 try{var rawCjPins=JSON.parse(localStorage.getItem("xm-cj-pins")||"[]");if(Array.isArray(rawCjPins))cjPins=rawCjPins.filter(function(v){return typeof v==="string";});}catch(e){}
@@ -862,7 +930,7 @@ var cjSecEl=document.getElementById("xm-cangjie");
 function cjBuildSection(){
   if(!cjSecEl)return;
   cjSecEl.innerHTML='<div class="cj-head">'+
-    '<h2 class="cj-title">倉頡常用難字資料表（第三代標準・'+CJ_DATA.length+'字）</h2>'+
+    '<h2 class="cj-title">倉頡常用難字資料表（第三代標準・'+CJ_DATA.length+'字＋'+CJ_PUNCT.length+'標點）</h2>'+
     '<div class="cj-headbtns">'+
       '<button type="button" class="cj-btn" id="cj-rad-btn">字根速查</button>'+
       '<button type="button" class="cj-btn" id="cj-print-btn">列印難字表</button>'+
@@ -1065,7 +1133,7 @@ cjBuildSection();
 if(location.hash==="#cangjie"||location.hash==="#xm-cangjie")setTimeout(cjScrollTo,150);
 })();
 </script>
-<div class="xm-version">standalone58</div>
+<div class="xm-version">standalone59</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
