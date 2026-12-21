@@ -22,7 +22,7 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#f6f2e8">
-<meta name="version" content="standalone57">
+<meta name="version" content="standalone58">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v2.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v2.svg">
@@ -158,9 +158,6 @@ function xianSha256(input){
 #xm-root .xm-appbtn:active{transform:translateY(0);filter:brightness(0.91)}
 @media (max-width:640px){#xm-root .xm-appbar{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:6px;padding:2px 0 4px}#xm-root .xm-appbtn{flex:0 0 auto;min-width:80px;max-width:none;min-height:38px;padding:6px 14px;font-size:14px;letter-spacing:.5px}}
 #xm-root .xm-secname{font-size:14.5px;font-weight:800;letter-spacing:1px}
-#xm-root .xm-recentsec{margin:0 0 12px;border:1px solid #c6d3c6;border-radius:12px;overflow:hidden;background:var(--xm-tray);box-shadow:0 1px 4px rgba(80,66,48,.05)}
-#xm-root .xm-recenthead{display:flex;align-items:center;gap:8px;min-height:34px;padding:6px 14px;background:#dce6dc;color:#2f4230}
-#xm-root .xm-recentgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:5px;padding:8px}
 #xm-root .xm-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--xm-line);border-radius:12px;background:var(--xm-tray);margin-bottom:14px;padding:4px;box-shadow:0 1px 4px rgba(80,66,48,.05)}
 #xm-root table.xm-cols{border-collapse:separate;border-spacing:3px 3px;table-layout:fixed;width:100%;min-width:1232px;background:transparent}
 #xm-root .xm-cols th,#xm-root .xm-cols td{border:0;padding:0;vertical-align:top}
@@ -294,7 +291,6 @@ function xianSha256(input){
   </nav>
   <div id="xm-fav"></div>
   <div class="xm-tablewrap" id="xm-sections"></div>
-  <div id="xm-recent"></div>
   <section id="xm-cangjie" aria-label="倉頡常用難字資料表"></section>
   <p class="xm-foot">一類一欄，手機可左右滑看其他欄；按格子旁的 <span class="xm-staro"></span> 標記收藏變色，收藏紀錄只存在這台裝置。</p>
 </div>
@@ -525,7 +521,7 @@ var CATS=[
 var ALL=[];CATS.forEach(function(c,ci){c.links.forEach(function(l){ALL.push({id:ALL.length,cat:ci,name:l[0],url:l[1],note:l[2]||""});});});
 function load(k){try{var v=JSON.parse(localStorage.getItem(k)||"[]");return Array.isArray(v)?v:[];}catch(e){return[];}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
-var pins=load("xm-pins"),recent=load("xm-recent"),openCats=load("xm-open");
+var pins=load("xm-pins"),openCats=load("xm-open");
 function itemKey(it){return it.name+"|"+it.url;}
 var byKey={};ALL.forEach(function(it){byKey[itemKey(it)]=it;});
 var XM_RENAMED={"台指期|https://www.cmoney.tw/forum/futures/TXF1?s=p":"夜盤|https://www.cmoney.tw/forum/futures/TXF1?s=p","羅東衛生所|https://luo.ilshb.gov.tw/":"衛生所|https://luo.ilshb.gov.tw/","肉丸愛店|https://soso20261213.github.io/yilan-restaurants/":"米克聚|https://soso20261213.github.io/pppchin5/","米克聚|https://soso20261213.github.io/yilan-restaurants/":"米克聚|https://soso20261213.github.io/pppchin5/","肉丸|https://www.youtube.com/watch?v=If6_6rcQpr0":"肉丸可樂|https://www.youtube.com/watch?v=If6_6rcQpr0","肉丸threads|https://www.threads.com/@rouwan_yellow_soso":"三狗脆|https://www.threads.com/@rouwan_yellow_soso","肉丸擇日天書|https://soso20261213.github.io/rou-wan-ze-ri/":"肉丸天書|https://soso20261213.github.io/pppchin2/","擇日天書|https://soso20261213.github.io/rou-wan-ze-ri/":"肉丸天書|https://soso20261213.github.io/pppchin2/","肉丸天書|https://soso20261213.github.io/rou-wan-ze-ri/":"肉丸天書|https://soso20261213.github.io/pppchin2/","小鐵姓名學|http://www.stargogo.com/search/label/%E5%A7%93%E5%90%8D%E5%AD%B8?max-results=80":"小鐵姓名|http://www.stargogo.com/search/label/%E5%A7%93%E5%90%8D%E5%AD%B8?max-results=80","八字命盤|https://soso20261213.github.io/ba-zi-ming-pan/":"嫻嫻算算|https://soso20261213.github.io/pppchin1/","嫻嫻算算|https://soso20261213.github.io/ba-zi-ming-pan/":"嫻嫻算算|https://soso20261213.github.io/pppchin1/","薪資試算|https://soso20261213.github.io/teacher-salary/":"薪資試算|https://soso20261213.github.io/pppchin3/","手術試算|https://soso20261213.github.io/psi-surgery-claim/":"手術查詢|https://soso20261213.github.io/pppchin4/","手術試算|https://soso20261213.github.io/pppchin4/":"手術查詢|https://soso20261213.github.io/pppchin4/","小朱甜點|https://soso20261213.github.io/pppchin22/":"丸丸記事|https://soso20261213.github.io/pppchin22/","號碼|http://v.8s8s.com/haoma_1.php":"測手機號|http://v.8s8s.com/haoma_1.php","號碼|http://www.st-55.com.tw/index8.asp?no=5":"易經號碼|http://www.st-55.com.tw/index8.asp?no=5","雷達回撥|https://www.cwa.gov.tw/V8/C/W/OBS_Radar.html":"雷達回波|https://www.cwa.gov.tw/V8/C/W/OBS_Radar.html","醫貶|http://yibian.hopto.org/":"醫砭|http://yibian.hopto.org/","wiibly|https://www.weebly.com/home":"Weebly|https://www.weebly.com/home","薪資試算|https://soso20261213.github.io/pppchin3/":"教師薪資|https://soso20261213.github.io/pppchin3/","郵局轉帳|https://webatm.post.gov.tw/postatm/index.jsp?_portal=login?1=":"郵局轉帳|https://webatm.post.gov.tw/","claude|https://claude.ai/chat/4ac4d937-119c-4870-a6d2-332b970cda85":"claude|https://claude.ai/new","chatPDF|https://www.chatpdf.com/?fbclid=IwAR2iFmw2zqe4048RVX9evIkSypl65lSyviCvAaQGhSolpthjMP_a2pZWLp4":"chatPDF|https://www.chatpdf.com/","小朱脆|https://www.threads.net/@cooking_pig2019?xmt=AQGzICxmBCXINgDm_4NYYpoVYugSYDrDyu4Dd3Fnfdaj6g":"小朱脆|https://www.threads.net/@cooking_pig2019","碩博論文|https://ndltd.ncl.edu.tw/cgi-bin/gs32/gsweb.cgi/ccd=1QwFxX/webmge?webmgemode=graduate&mode=advance":"碩博論文|https://ndltd.ncl.edu.tw/","酷澎|https://www.tw.coupang.com/?pageType=HOME&pageValue=HOME&wPcid=17549206087763479427557&wRef=www.google.com&wTime=20260323223329&redirect=landing&lptag=home&gclid=CjwKCAjwyYPOBhBxEiwAgpT8P9hHNKB8nmR-KLffSrEd0Mt9I_2oK5fVCl_JboCy8ERurOQ37m7xtRoCiqUQAvD_BwE&mcid=3bd50b3688f84fed97c5777c0ef5dbc2&src=1043016&campaignid=22696835018&adgroupid=184120984951&gbraid=0AAAAABS75HXthzAhk-lxPCpj2HE_gbqX3&ctag=home&spec=10304001&network=g&addtag=900":"酷澎|https://www.tw.coupang.com/","矮房子|https://www.facebook.com/privacy/consent/gdp/?params%5Bapp_id%5D=227581108147337&params%5Bkid_directed_site%5D=false&params%5Blogger_id%5D=%2295896bd9-c14a-4a5c-9b26-92da092a6d4b%22&params%5Bnext%5D=%22confirm%22&params%5Bredirect_uri%5D=%22https%3A%5C%2F%5C%2Filan-admin.littlehouse.shop%5C%2Ffacebook%5C%2Fapi%5C%2Flogin%22&params%5Breturn_scopes%5D=false&params%5Bscope%5D=%5B%22public_profile%22%2C%22email%22%5D&params%5Bstate%5D=%22prod_ilan%22&params%5Bsteps%5D=%7B%7D&params%5Btp%5D=%22unspecified%22&params%5Bcui_gk%5D=%22%5BPASS%5D%3A%22&params%5Bis_limited_login_shim%5D=false&source=gdp_delegated":"矮房子|https://ilan-admin.littlehouse.shop/"};
@@ -541,10 +537,10 @@ function migrateIds(list){
 function saveIds(k,ids){save(k,ids.map(function(id){return itemKey(ALL[id]);}));}
 var xmMigrated=false;
 try{xmMigrated=localStorage.getItem("xm-v")==="2";}catch(e){}
-pins=migrateIds(pins);recent=migrateIds(recent);
+pins=migrateIds(pins);
 if(!xmMigrated){
   openCats=openCats.filter(function(ci,i,a){return typeof ci==="number"&&ci>=0&&ci<CATS.length&&a.indexOf(ci)===i;});
-  saveIds("xm-pins",pins);saveIds("xm-recent",recent);save("xm-open",openCats);
+  saveIds("xm-pins",pins);save("xm-open",openCats);
   try{localStorage.setItem("xm-v","2");}catch(e){}
 }
 
@@ -594,11 +590,6 @@ function renderSections(){
   sectionsEl.innerHTML=h+'</table>';
   xmFitNames();
 }
-function renderRecent(){
-  var items=recent.map(function(id){return ALL[id];}).filter(Boolean);
-  document.getElementById("xm-recent").innerHTML=items.length?'<section class="xm-recentsec"><div class="xm-recenthead"><span class="xm-secname">最近點過</span></div><div class="xm-recentgrid">'+items.map(itemHTML).join("")+'</div></section>':"";
-  xmFitNames();
-}
 function renderFav(){
   var favEl=document.getElementById("xm-fav");
   if(!favEl)return;
@@ -613,7 +604,7 @@ function renderAppBar(){
     return '<a class="xm-appbtn" href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(btnLabel)+'</a>';
   }).join("");
 }
-renderAppBar();renderFav();renderRecent();renderSections();
+renderAppBar();renderFav();renderSections();
 root.addEventListener("click",function(e){
   var pin=e.target.closest?e.target.closest("[data-xm-pin]"):null;
   if(pin){
@@ -629,10 +620,6 @@ root.addEventListener("click",function(e){
   }
   var a=e.target.closest?e.target.closest("a[data-xm-id]"):null;
   if(a){
-    var rid=+a.getAttribute("data-xm-id");
-    recent=recent.filter(function(x){return x!==rid;});recent.unshift(rid);recent=recent.slice(0,8);
-    saveIds("xm-recent",recent);renderRecent();
-    if(searchEl&&searchEl.value.trim())applySearch();
     if(a.getAttribute("data-xm-modal")==="cangjie"){
       e.preventDefault();
       cjScrollTo();
