@@ -22,7 +22,7 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#f6f2e8">
-<meta name="version" content="standalone46">
+<meta name="version" content="standalone47">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v2.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v2.svg">
@@ -403,6 +403,12 @@ var CATS=[
 ["pchome","https://mi.pchomeec.tw/sites/mi"],
 ["酷澎","https://www.tw.coupang.com/?pageType=HOME&amp;pageValue=HOME&amp;wPcid=17549206087763479427557&amp;wRef=www.google.com&amp;wTime=20260323223329&amp;redirect=landing&amp;lptag=home&amp;gclid=CjwKCAjwyYPOBhBxEiwAgpT8P9hHNKB8nmR-KLffSrEd0Mt9I_2oK5fVCl_JboCy8ERurOQ37m7xtRoCiqUQAvD_BwE&amp;mcid=3bd50b3688f84fed97c5777c0ef5dbc2&amp;src=1043016&amp;campaignid=22696835018&amp;adgroupid=184120984951&amp;gbraid=0AAAAABS75HXthzAhk-lxPCpj2HE_gbqX3&amp;ctag=home&amp;spec=10304001&amp;network=g&amp;addtag=900"],
 ["好市多","https://www.costco.com.tw/"],
+["好市多優惠","https://www.costco.com.tw/savings","好市多 優惠 costco"],
+["1688","https://www.1688.com/","1688 阿里 阿里巴巴"],
+["阿里進貨","https://cart.1688.com/cart.htm?spm=0.0.0.0.h1sOsf","阿里 進貨 購物車 1688"],
+["阿里已買","https://air.1688.com/app/ctf-page/trade-order-list/buyer-order-list.html?spm=a360q.8274423.0.0.17524c9abj7K9M&scene_type=&source=dx&page=1&pageSize=10","阿里 已買 訂單 買家 1688 阿里巴巴"],
+["收貨地址","https://work.1688.com/?spm=a261p.2203641.recentmenu.dreceivea.72ce2abeU3MbFX&_path_=buyer2017Base/2017buyerbase_trade/receiveAddresses","收貨 地址 1688 阿里"],
+["淘購物車","https://world.taobao.com/?spm=1.7156474.0.0.xZ5G2V","淘寶 購物車 taobao"],
 ["賣貨便","https://myship.7-11.com.tw/Home"],
 ["矮房子","https://www.facebook.com/privacy/consent/gdp/?params%5Bapp_id%5D=227581108147337&amp;params%5Bkid_directed_site%5D=false&amp;params%5Blogger_id%5D=%2295896bd9-c14a-4a5c-9b26-92da092a6d4b%22&amp;params%5Bnext%5D=%22confirm%22&amp;params%5Bredirect_uri%5D=%22https%3A%5C%2F%5C%2Filan-admin.littlehouse.shop%5C%2Ffacebook%5C%2Fapi%5C%2Flogin%22&amp;params%5Breturn_scopes%5D=false&amp;params%5Bscope%5D=%5B%22public_profile%22%2C%22email%22%5D&amp;params%5Bstate%5D=%22prod_ilan%22&amp;params%5Bsteps%5D=%7B%7D&amp;params%5Btp%5D=%22unspecified%22&amp;params%5Bcui_gk%5D=%22%5BPASS%5D%3A%22&amp;params%5Bis_limited_login_shim%5D=false&amp;source=gdp_delegated"],
 ["三竹","http://msg.mitake.com.tw/SMS/RealSend.jsp"],
@@ -432,8 +438,8 @@ var CATS=[
 ["綜查","http://tool.httpcn.com/"],
 ["解釋","http://geomancy-geomancer01.blogspot.tw/p/blog-page_475.html?m=0"],
 ["年次","https://g.udn.com.tw/upfiles/B_YR/yrmmr2004/PSN_PHOTO/302/f_24406302_1.jpg?20260219000959"],
-["號碼","http://v.8s8s.com/haoma_1.php"],
-["號碼","http://www.st-55.com.tw/index8.asp?no=5"]
+["測手機號","http://v.8s8s.com/haoma_1.php","測手機號 手機 號碼"],
+["易經號碼","http://www.st-55.com.tw/index8.asp?no=5","易經號碼 易經 號碼"]
 ]},
 {name:"姓名學",color:"#ffc9dc",bg:"#e87fa8",head:"#f4a9c4",links:[
 ["姓名分析","https://www.dearmoney.com.tw/name"],
@@ -459,7 +465,7 @@ function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 var pins=load("xm-pins"),recent=load("xm-recent"),openCats=load("xm-open");
 function itemKey(it){return it.name+"|"+it.url;}
 var byKey={};ALL.forEach(function(it){byKey[itemKey(it)]=it;});
-var XM_RENAMED={"台指期|https://www.cmoney.tw/forum/futures/TXF1?s=p":"夜盤|https://www.cmoney.tw/forum/futures/TXF1?s=p","羅東衛生所|https://luo.ilshb.gov.tw/":"衛生所|https://luo.ilshb.gov.tw/","肉丸愛店|https://soso20261213.github.io/yilan-restaurants/":"米克聚|https://soso20261213.github.io/pppchin5/","米克聚|https://soso20261213.github.io/yilan-restaurants/":"米克聚|https://soso20261213.github.io/pppchin5/","肉丸|https://www.youtube.com/watch?v=If6_6rcQpr0":"肉丸可樂|https://www.youtube.com/watch?v=If6_6rcQpr0","肉丸threads|https://www.threads.com/@rouwan_yellow_soso":"三狗脆|https://www.threads.com/@rouwan_yellow_soso","肉丸擇日天書|https://soso20261213.github.io/rou-wan-ze-ri/":"肉丸天書|https://soso20261213.github.io/pppchin2/","擇日天書|https://soso20261213.github.io/rou-wan-ze-ri/":"肉丸天書|https://soso20261213.github.io/pppchin2/","肉丸天書|https://soso20261213.github.io/rou-wan-ze-ri/":"肉丸天書|https://soso20261213.github.io/pppchin2/","小鐵姓名學|http://www.stargogo.com/search/label/%E5%A7%93%E5%90%8D%E5%AD%B8?max-results=80":"小鐵姓名|http://www.stargogo.com/search/label/%E5%A7%93%E5%90%8D%E5%AD%B8?max-results=80","八字命盤|https://soso20261213.github.io/ba-zi-ming-pan/":"嫻嫻算算|https://soso20261213.github.io/pppchin1/","嫻嫻算算|https://soso20261213.github.io/ba-zi-ming-pan/":"嫻嫻算算|https://soso20261213.github.io/pppchin1/","薪資試算|https://soso20261213.github.io/teacher-salary/":"薪資試算|https://soso20261213.github.io/pppchin3/","手術試算|https://soso20261213.github.io/psi-surgery-claim/":"手術查詢|https://soso20261213.github.io/pppchin4/","手術試算|https://soso20261213.github.io/pppchin4/":"手術查詢|https://soso20261213.github.io/pppchin4/","小朱甜點|https://soso20261213.github.io/pppchin22/":"丸丸記事|https://soso20261213.github.io/pppchin22/"};
+var XM_RENAMED={"台指期|https://www.cmoney.tw/forum/futures/TXF1?s=p":"夜盤|https://www.cmoney.tw/forum/futures/TXF1?s=p","羅東衛生所|https://luo.ilshb.gov.tw/":"衛生所|https://luo.ilshb.gov.tw/","肉丸愛店|https://soso20261213.github.io/yilan-restaurants/":"米克聚|https://soso20261213.github.io/pppchin5/","米克聚|https://soso20261213.github.io/yilan-restaurants/":"米克聚|https://soso20261213.github.io/pppchin5/","肉丸|https://www.youtube.com/watch?v=If6_6rcQpr0":"肉丸可樂|https://www.youtube.com/watch?v=If6_6rcQpr0","肉丸threads|https://www.threads.com/@rouwan_yellow_soso":"三狗脆|https://www.threads.com/@rouwan_yellow_soso","肉丸擇日天書|https://soso20261213.github.io/rou-wan-ze-ri/":"肉丸天書|https://soso20261213.github.io/pppchin2/","擇日天書|https://soso20261213.github.io/rou-wan-ze-ri/":"肉丸天書|https://soso20261213.github.io/pppchin2/","肉丸天書|https://soso20261213.github.io/rou-wan-ze-ri/":"肉丸天書|https://soso20261213.github.io/pppchin2/","小鐵姓名學|http://www.stargogo.com/search/label/%E5%A7%93%E5%90%8D%E5%AD%B8?max-results=80":"小鐵姓名|http://www.stargogo.com/search/label/%E5%A7%93%E5%90%8D%E5%AD%B8?max-results=80","八字命盤|https://soso20261213.github.io/ba-zi-ming-pan/":"嫻嫻算算|https://soso20261213.github.io/pppchin1/","嫻嫻算算|https://soso20261213.github.io/ba-zi-ming-pan/":"嫻嫻算算|https://soso20261213.github.io/pppchin1/","薪資試算|https://soso20261213.github.io/teacher-salary/":"薪資試算|https://soso20261213.github.io/pppchin3/","手術試算|https://soso20261213.github.io/psi-surgery-claim/":"手術查詢|https://soso20261213.github.io/pppchin4/","手術試算|https://soso20261213.github.io/pppchin4/":"手術查詢|https://soso20261213.github.io/pppchin4/","小朱甜點|https://soso20261213.github.io/pppchin22/":"丸丸記事|https://soso20261213.github.io/pppchin22/","號碼|http://v.8s8s.com/haoma_1.php":"測手機號|http://v.8s8s.com/haoma_1.php","號碼|http://www.st-55.com.tw/index8.asp?no=5":"易經號碼|http://www.st-55.com.tw/index8.asp?no=5"};
 function migrateIds(list){
   var out=[];
   list.forEach(function(v){
@@ -639,9 +645,9 @@ if(codeBox)codeBox.addEventListener("click",selectAllCode);
 #xm-root .xm-cols td.xm-blank{background:transparent}
 #xm-root .xm-item{display:flex;align-items:stretch;border:1px solid #dfd6c6;border-radius:7px;background:#fffdf8;overflow:hidden;min-width:0;height:31px;transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease}
 #xm-root .xm-item:hover{border-color:#c9b99f;box-shadow:0 1px 4px rgba(80,66,48,.09)}
-#xm-root .xm-link{flex:1;min-width:0;display:flex;align-items:center;padding:3px 1px 3px 6px;text-decoration:none;color:#3d352d}
+#xm-root .xm-link{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;padding:3px 1px 3px 4px;text-align:center;text-decoration:none;color:#3d352d}
 #xm-root .xm-name{display:block;font-size:13px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;color:inherit}
-#xm-root .xm-pin{flex:0 0 20px;border:0;background:transparent;font-size:12.5px;color:#b8ae9c;cursor:pointer;padding:0;line-height:1}
+#xm-root .xm-pin{flex:0 0 18px;margin-left:auto;border:0;background:transparent;font-size:12px;color:#b8ae9c;cursor:pointer;padding:0;line-height:1;text-align:center}
 #xm-root .xm-pin:hover{color:#c8842a}
 #xm-root .xm-pin.xm-on{color:#c8842a}
 #xm-root .xm-item.xm-faved{background:var(--xm-fav-bg);border-color:var(--xm-fav-line)}
@@ -846,6 +852,12 @@ var CATS=[
 ["pchome","https://mi.pchomeec.tw/sites/mi"],
 ["酷澎","https://www.tw.coupang.com/?pageType=HOME&pageValue=HOME&wPcid=17549206087763479427557&wRef=www.google.com&wTime=20260323223329&redirect=landing&lptag=home&gclid=CjwKCAjwyYPOBhBxEiwAgpT8P9hHNKB8nmR-KLffSrEd0Mt9I_2oK5fVCl_JboCy8ERurOQ37m7xtRoCiqUQAvD_BwE&mcid=3bd50b3688f84fed97c5777c0ef5dbc2&src=1043016&campaignid=22696835018&adgroupid=184120984951&gbraid=0AAAAABS75HXthzAhk-lxPCpj2HE_gbqX3&ctag=home&spec=10304001&network=g&addtag=900"],
 ["好市多","https://www.costco.com.tw/"],
+["好市多優惠","https://www.costco.com.tw/savings","好市多 優惠 costco"],
+["1688","https://www.1688.com/","1688 阿里 阿里巴巴"],
+["阿里進貨","https://cart.1688.com/cart.htm?spm=0.0.0.0.h1sOsf","阿里 進貨 購物車 1688"],
+["阿里已買","https://air.1688.com/app/ctf-page/trade-order-list/buyer-order-list.html?spm=a360q.8274423.0.0.17524c9abj7K9M&scene_type=&source=dx&page=1&pageSize=10","阿里 已買 訂單 買家 1688 阿里巴巴"],
+["收貨地址","https://work.1688.com/?spm=a261p.2203641.recentmenu.dreceivea.72ce2abeU3MbFX&_path_=buyer2017Base/2017buyerbase_trade/receiveAddresses","收貨 地址 1688 阿里"],
+["淘購物車","https://world.taobao.com/?spm=1.7156474.0.0.xZ5G2V","淘寶 購物車 taobao"],
 ["賣貨便","https://myship.7-11.com.tw/Home"],
 ["矮房子","https://www.facebook.com/privacy/consent/gdp/?params%5Bapp_id%5D=227581108147337&params%5Bkid_directed_site%5D=false&params%5Blogger_id%5D=%2295896bd9-c14a-4a5c-9b26-92da092a6d4b%22&params%5Bnext%5D=%22confirm%22&params%5Bredirect_uri%5D=%22https%3A%5C%2F%5C%2Filan-admin.littlehouse.shop%5C%2Ffacebook%5C%2Fapi%5C%2Flogin%22&params%5Breturn_scopes%5D=false&params%5Bscope%5D=%5B%22public_profile%22%2C%22email%22%5D&params%5Bstate%5D=%22prod_ilan%22&params%5Bsteps%5D=%7B%7D&params%5Btp%5D=%22unspecified%22&params%5Bcui_gk%5D=%22%5BPASS%5D%3A%22&params%5Bis_limited_login_shim%5D=false&source=gdp_delegated"],
 ["三竹","http://msg.mitake.com.tw/SMS/RealSend.jsp"],
@@ -875,8 +887,8 @@ var CATS=[
 ["綜查","http://tool.httpcn.com/"],
 ["解釋","http://geomancy-geomancer01.blogspot.tw/p/blog-page_475.html?m=0"],
 ["年次","https://g.udn.com.tw/upfiles/B_YR/yrmmr2004/PSN_PHOTO/302/f_24406302_1.jpg?20260219000959"],
-["號碼","http://v.8s8s.com/haoma_1.php"],
-["號碼","http://www.st-55.com.tw/index8.asp?no=5"]
+["測手機號","http://v.8s8s.com/haoma_1.php","測手機號 手機 號碼"],
+["易經號碼","http://www.st-55.com.tw/index8.asp?no=5","易經號碼 易經 號碼"]
 ]},
 {name:"姓名學",color:"#ffc9dc",bg:"#e87fa8",head:"#f4a9c4",links:[
 ["姓名分析","https://www.dearmoney.com.tw/name"],
@@ -902,7 +914,7 @@ function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 var pins=load("xm-pins"),recent=load("xm-recent"),openCats=load("xm-open");
 function itemKey(it){return it.name+"|"+it.url;}
 var byKey={};ALL.forEach(function(it){byKey[itemKey(it)]=it;});
-var XM_RENAMED={"台指期|https://www.cmoney.tw/forum/futures/TXF1?s=p":"夜盤|https://www.cmoney.tw/forum/futures/TXF1?s=p","羅東衛生所|https://luo.ilshb.gov.tw/":"衛生所|https://luo.ilshb.gov.tw/","肉丸愛店|https://soso20261213.github.io/yilan-restaurants/":"米克聚|https://soso20261213.github.io/pppchin5/","米克聚|https://soso20261213.github.io/yilan-restaurants/":"米克聚|https://soso20261213.github.io/pppchin5/","肉丸|https://www.youtube.com/watch?v=If6_6rcQpr0":"肉丸可樂|https://www.youtube.com/watch?v=If6_6rcQpr0","肉丸threads|https://www.threads.com/@rouwan_yellow_soso":"三狗脆|https://www.threads.com/@rouwan_yellow_soso","肉丸擇日天書|https://soso20261213.github.io/rou-wan-ze-ri/":"肉丸天書|https://soso20261213.github.io/pppchin2/","擇日天書|https://soso20261213.github.io/rou-wan-ze-ri/":"肉丸天書|https://soso20261213.github.io/pppchin2/","肉丸天書|https://soso20261213.github.io/rou-wan-ze-ri/":"肉丸天書|https://soso20261213.github.io/pppchin2/","小鐵姓名學|http://www.stargogo.com/search/label/%E5%A7%93%E5%90%8D%E5%AD%B8?max-results=80":"小鐵姓名|http://www.stargogo.com/search/label/%E5%A7%93%E5%90%8D%E5%AD%B8?max-results=80","八字命盤|https://soso20261213.github.io/ba-zi-ming-pan/":"嫻嫻算算|https://soso20261213.github.io/pppchin1/","嫻嫻算算|https://soso20261213.github.io/ba-zi-ming-pan/":"嫻嫻算算|https://soso20261213.github.io/pppchin1/","薪資試算|https://soso20261213.github.io/teacher-salary/":"薪資試算|https://soso20261213.github.io/pppchin3/","手術試算|https://soso20261213.github.io/psi-surgery-claim/":"手術查詢|https://soso20261213.github.io/pppchin4/","手術試算|https://soso20261213.github.io/pppchin4/":"手術查詢|https://soso20261213.github.io/pppchin4/","小朱甜點|https://soso20261213.github.io/pppchin22/":"丸丸記事|https://soso20261213.github.io/pppchin22/"};
+var XM_RENAMED={"台指期|https://www.cmoney.tw/forum/futures/TXF1?s=p":"夜盤|https://www.cmoney.tw/forum/futures/TXF1?s=p","羅東衛生所|https://luo.ilshb.gov.tw/":"衛生所|https://luo.ilshb.gov.tw/","肉丸愛店|https://soso20261213.github.io/yilan-restaurants/":"米克聚|https://soso20261213.github.io/pppchin5/","米克聚|https://soso20261213.github.io/yilan-restaurants/":"米克聚|https://soso20261213.github.io/pppchin5/","肉丸|https://www.youtube.com/watch?v=If6_6rcQpr0":"肉丸可樂|https://www.youtube.com/watch?v=If6_6rcQpr0","肉丸threads|https://www.threads.com/@rouwan_yellow_soso":"三狗脆|https://www.threads.com/@rouwan_yellow_soso","肉丸擇日天書|https://soso20261213.github.io/rou-wan-ze-ri/":"肉丸天書|https://soso20261213.github.io/pppchin2/","擇日天書|https://soso20261213.github.io/rou-wan-ze-ri/":"肉丸天書|https://soso20261213.github.io/pppchin2/","肉丸天書|https://soso20261213.github.io/rou-wan-ze-ri/":"肉丸天書|https://soso20261213.github.io/pppchin2/","小鐵姓名學|http://www.stargogo.com/search/label/%E5%A7%93%E5%90%8D%E5%AD%B8?max-results=80":"小鐵姓名|http://www.stargogo.com/search/label/%E5%A7%93%E5%90%8D%E5%AD%B8?max-results=80","八字命盤|https://soso20261213.github.io/ba-zi-ming-pan/":"嫻嫻算算|https://soso20261213.github.io/pppchin1/","嫻嫻算算|https://soso20261213.github.io/ba-zi-ming-pan/":"嫻嫻算算|https://soso20261213.github.io/pppchin1/","薪資試算|https://soso20261213.github.io/teacher-salary/":"薪資試算|https://soso20261213.github.io/pppchin3/","手術試算|https://soso20261213.github.io/psi-surgery-claim/":"手術查詢|https://soso20261213.github.io/pppchin4/","手術試算|https://soso20261213.github.io/pppchin4/":"手術查詢|https://soso20261213.github.io/pppchin4/","小朱甜點|https://soso20261213.github.io/pppchin22/":"丸丸記事|https://soso20261213.github.io/pppchin22/","號碼|http://v.8s8s.com/haoma_1.php":"測手機號|http://v.8s8s.com/haoma_1.php","號碼|http://www.st-55.com.tw/index8.asp?no=5":"易經號碼|http://www.st-55.com.tw/index8.asp?no=5"};
 function migrateIds(list){
   var out=[];
   list.forEach(function(v){
@@ -932,7 +944,7 @@ var MORANDI_HEADS=["#c9968b","#a9b88c","#c9a992","#9eb5a0","#8aa3b5","#a8a39b","
 function itemHTML(it){
   var on=pins.indexOf(it.id)>=0;
   var tip=CATS[it.cat].name+(it.note?"\u30fb"+it.note:"")+"\u30fb"+host(it.url);
-  return '<div class="xm-item'+(on?" xm-faved":"")+'" data-xm-cell="'+it.id+'"><a class="xm-link" href="'+esc(it.url)+'" target="_blank" rel="noopener" data-xm-id="'+it.id+'" title="'+esc(tip)+'"><span class="xm-name">'+esc(it.name)+'</span></a>'+
+  return '<div class="xm-item'+(on?" xm-faved":"")+'" data-xm-cell="'+it.id+'"><a class="xm-link" href="'+esc(it.url)+'" target="_blank" rel="noopener noreferrer" data-xm-id="'+it.id+'" title="'+esc(tip)+'"><span class="xm-name">'+esc(it.name)+'</span></a>'+
   '<button type="button" class="xm-pin'+(on?" xm-on":"")+'" data-xm-pin="'+it.id+'" aria-label="'+(on?"取消常用 ":"加入常用 ")+esc(it.name)+'">'+(on?"\u2605":"\u2606")+'</button></div>';
 }
 function xmFitNames(){
@@ -1048,7 +1060,7 @@ if(selectBtn)selectBtn.addEventListener("click",selectAllCode);
 if(codeBox)codeBox.addEventListener("click",selectAllCode);
 })();
 </script>
-<div class="xm-version">standalone46</div>
+<div class="xm-version">standalone47</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
