@@ -22,7 +22,7 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#f6f2e8">
-<meta name="version" content="standalone60">
+<meta name="version" content="standalone61">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v2.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v2.svg">
@@ -218,6 +218,15 @@ function xianSha256(input){
 #xm-root .cj-favtitle{font-size:13px;font-weight:800;color:#8c321b;letter-spacing:.3px}
 #xm-root .cj-favclear{height:24px;padding:0 10px;border-radius:999px;border:1px solid #dfb79c;background:#fffdf8;color:#7a3322;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit}
 #xm-root .cj-favclear:hover{background:#f7e3d4}
+#xm-root #xm-cj-favbox .cj-grid{display:flex;flex-wrap:wrap;gap:5px}
+#xm-root #xm-cj-favbox .cj-card{flex:0 0 auto;flex-direction:row;align-items:center;gap:0;padding:4px 23px 4px 6px;border-radius:8px}
+#xm-root #xm-cj-favbox .cj-top{gap:5px;padding-right:0}
+#xm-root #xm-cj-favbox .cj-char{flex:0 0 24px;height:24px;border-radius:6px;font-size:15px}
+#xm-root #xm-cj-favbox .cj-code{font-size:12px;line-height:1.1}
+#xm-root #xm-cj-favbox .cj-z{font-size:10px;line-height:1.1;margin-top:1px}
+#xm-root #xm-cj-favbox .cj-note{display:none}
+#xm-root #xm-cj-favbox .cj-pin{top:50%;right:3px;transform:translateY(-50%);width:18px;height:18px;font-size:12px}
+#xm-root #xm-cj-favbox .cj-pin:hover{transform:translateY(-50%) scale(1.12)}
 #xm-root .cj-top{display:flex;align-items:center;gap:7px;padding-right:22px}
 #xm-root .cj-char{flex:0 0 34px;height:34px;border-radius:8px;background:#f4ede0;border:1px solid #e2d7c5;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800;color:#2f261d;line-height:1}
 #xm-root .cj-codestack{flex:1;min-width:0}
@@ -1112,7 +1121,7 @@ cjBuildSection();
 if(location.hash==="#cangjie"||location.hash==="#xm-cangjie")setTimeout(cjScrollTo,150);
 })();
 </script>
-<div class="xm-version">standalone60</div>
+<div class="xm-version">standalone61</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
