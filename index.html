@@ -22,7 +22,7 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#f6f2e8">
-<meta name="version" content="standalone55">
+<meta name="version" content="standalone56">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v2.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v2.svg">
@@ -203,10 +203,25 @@ function xianSha256(input){
 #xm-root .cj-pill:hover{background:#eee5d6}
 #xm-root .cj-pill.on{background:#c9968b;border-color:#b57f74;color:#fffdf8}
 #xm-root .cj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:6px}
-#xm-root .cj-card{display:flex;flex-direction:column;gap:4px;padding:8px 9px;background:#fffdf8;border:1px solid #dfd6c6;border-radius:10px;cursor:pointer;text-align:left;transition:border-color .14s ease,background-color .14s ease,transform .1s ease;font-family:inherit;color:#3d352d;min-width:0}
+#xm-root .cj-card{position:relative;display:flex;flex-direction:column;gap:4px;padding:8px 9px;background:#fffdf8;border:1px solid #dfd6c6;border-radius:10px;cursor:pointer;text-align:left;transition:border-color .14s ease,background-color .14s ease,transform .1s ease;font-family:inherit;color:#3d352d;min-width:0;user-select:none}
 #xm-root .cj-card:hover{border-color:#c9968b;background:#fdf8f0;transform:translateY(-1px)}
 #xm-root .cj-card:active{transform:translateY(0);background:#f7ede0}
-#xm-root .cj-top{display:flex;align-items:center;gap:7px}
+#xm-root .cj-card.cj-faved{background:#9e3720;border:1px solid #7d2916;color:#fffdf8}
+#xm-root .cj-card.cj-faved:hover{background:#8e301b;border-color:#6d2312}
+#xm-root .cj-card.cj-faved .cj-char{background:rgba(255,253,248,.16);border-color:rgba(255,253,248,.3);color:#fffdf8}
+#xm-root .cj-card.cj-faved .cj-code{color:#fffdf8}
+#xm-root .cj-card.cj-faved .cj-z,#xm-root .cj-card.cj-faved .cj-note{color:#f7e7df}
+#xm-root .cj-pin{position:absolute;top:5px;right:5px;width:22px;height:22px;padding:0;border:0;border-radius:999px;background:transparent;color:#b8ae9c;font-size:14px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:color .12s ease,transform .12s ease}
+#xm-root .cj-pin:hover{color:#c8842a;transform:scale(1.12)}
+#xm-root .cj-pin.on{color:#ffe082}
+#xm-root .cj-pin.on:hover{color:#fff3b0;transform:scale(1.15)}
+#xm-root .cj-favbox{margin-bottom:10px;padding:8px 10px;background:#fdf3e7;border:1px solid #dfae82;border-radius:10px;display:none}
+#xm-root .cj-favbox.show{display:block}
+#xm-root .cj-favhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;flex-wrap:wrap}
+#xm-root .cj-favtitle{font-size:13px;font-weight:800;color:#8c321b;letter-spacing:.3px}
+#xm-root .cj-favclear{height:24px;padding:0 10px;border-radius:999px;border:1px solid #dfb79c;background:#fffdf8;color:#7a3322;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit}
+#xm-root .cj-favclear:hover{background:#f7e3d4}
+#xm-root .cj-top{display:flex;align-items:center;gap:7px;padding-right:22px}
 #xm-root .cj-char{flex:0 0 34px;height:34px;border-radius:8px;background:#f4ede0;border:1px solid #e2d7c5;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800;color:#2f261d;line-height:1}
 #xm-root .cj-codestack{flex:1;min-width:0}
 #xm-root .cj-code{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;font-weight:800;color:#b4432a;letter-spacing:.4px;line-height:1.15;word-break:break-all}
@@ -234,7 +249,10 @@ function xianSha256(input){
   body.cj-printing #xm-root .cj-bodywrap{padding:0!important}
   body.cj-printing #xm-root .cj-radbar{display:block!important;border:1px solid #999!important;background:#fff!important;padding:4px 8px!important;font-size:8pt!important;margin-bottom:6px!important}
   body.cj-printing #xm-root .cj-grid{grid-template-columns:repeat(5,1fr)!important;gap:4px!important}
-  body.cj-printing #xm-root .cj-card{border:1px solid #bbb!important;border-radius:5px!important;padding:4px 5px!important;background:#fff!important;break-inside:avoid!important}
+  body.cj-printing #xm-root .cj-card{border:1px solid #bbb!important;border-radius:5px!important;padding:4px 5px!important;background:#fff!important;break-inside:avoid!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  body.cj-printing #xm-root .cj-card.cj-faved{border:2px solid #7d2916!important;background:#9e3720!important;color:#fffdf8!important}
+  body.cj-printing #xm-root .cj-pin{font-size:9pt!important;top:2px!important;right:2px!important;width:14px!important;height:14px!important}
+  body.cj-printing #xm-root .cj-favbox{display:none!important}
   body.cj-printing #xm-root .cj-char{flex:0 0 24px!important;height:24px!important;font-size:14pt!important;background:#f4f4f4!important;border-color:#ccc!important}
   body.cj-printing #xm-root .cj-code{font-size:9pt!important;color:#000!important}
   body.cj-printing #xm-root .cj-z{font-size:7pt!important;color:#333!important}
@@ -646,11 +664,14 @@ function xmDownloadBlob(content,mime,filename){
 }
 function xmInjectStarComment(html){
   var starred=pins.map(function(id){return ALL[id];}).filter(Boolean).map(function(it){return itemKey(it);});
+  var cjSaved=[];
+  try{var rawCj=JSON.parse(localStorage.getItem("xm-cj-pins")||"[]");if(Array.isArray(rawCj))cjSaved=rawCj;}catch(e){}
   var tag="<!-- STARRED_ITEMS: "+JSON.stringify(starred).replace(/--/g,"\\u002d\\u002d")+" -->";
-  var cleaned=html.replace(/\s*<!-- STARRED_ITEMS:[\s\S]*?-->\s*/g,"\n");
+  var cjTag="<!-- STARRED_CJ_ITEMS: "+JSON.stringify(cjSaved).replace(/--/g,"\\u002d\\u002d").replace(/[\r\n]+/g," ")+" -->";
+  var cleaned=html.replace(/\s*<!-- STARRED_ITEMS:[\s\S]*?-->\s*/g,"\n").replace(/\s*<!-- STARRED_CJ_ITEMS:[\s\S]*?-->\s*/g,"\n");
   var idx=cleaned.toLowerCase().lastIndexOf("</body>");
-  if(idx>=0)return cleaned.slice(0,idx)+"\n"+tag+"\n"+cleaned.slice(idx);
-  return cleaned+"\n"+tag+"\n";
+  if(idx>=0)return cleaned.slice(0,idx)+"\n"+tag+"\n"+cjTag+"\n"+cleaned.slice(idx);
+  return cleaned+"\n"+tag+"\n"+cjTag+"\n";
 }
 function xmExportHtml(){
   var fname="pppchin-"+xmTodayStr()+".html";
@@ -693,6 +714,12 @@ function xmExportList(){
     });
     lines.push("");
   });
+  var cjPinList=(typeof cjGetPinnedEntries==="function")?cjGetPinnedEntries():[];
+  lines.push("=== 倉頡收藏（共 "+cjPinList.length+" 筆） ===");
+  cjPinList.forEach(function(x,idx){
+    lines.push((idx+1)+". \u2605 "+x.c+" | "+x.k+(x.z?(" ("+x.z+")"):""));
+  });
+  lines.push("");
   xmDownloadBlob("\uFEFF"+lines.join("\r\n"),"text/plain;charset=utf-8","pppchin-list-"+xmTodayStr()+".txt");
 }
 var saveHtmlBtn=document.getElementById("xm-save-html");
@@ -799,8 +826,28 @@ var CJ_DATA = [
   {g:"常用偏旁",c:"武",k:"MPYM",z:"一心卜一",n:"賦=BCMPM、斌=YKMPM"},
   {g:"常用偏旁",c:"臥",k:"SLO",z:"尸中人",n:"臣(首尾)＋人"}
 ];
-var CJ_CATS=["全部","難碼X","高頻易錯","形近幾何","VF與文書","常用偏旁"];
+var CJ_CATS=["★ 已收藏","全部","難碼X","高頻易錯","形近幾何","VF與文書","常用偏旁"];
 var cjCat="全部",cjQ="",cjTopQ="",cjRadOpen=false,cjToastTimer=null,cjFlashTimer=null;
+var cjPins=[];
+try{var rawCjPins=JSON.parse(localStorage.getItem("xm-cj-pins")||"[]");if(Array.isArray(rawCjPins))cjPins=rawCjPins.filter(function(v){return typeof v==="string";});}catch(e){}
+function cjSavePins(){try{localStorage.setItem("xm-cj-pins",JSON.stringify(cjPins));}catch(e){}}
+function cjAllItems(){
+  var punct=(typeof CJ_PUNCT!=="undefined"&&Array.isArray(CJ_PUNCT))?CJ_PUNCT:[];
+  var out=[];
+  CJ_DATA.forEach(function(x){out.push({g:x.g,c:x.c,k:x.k,z:x.z||"",n:x.n||"",key:"c:"+x.c});});
+  punct.forEach(function(x){out.push({g:x.g,c:x.c,k:x.k,z:x.z||"",n:x.n||"",key:"p:"+x.g+":"+x.k});});
+  return out;
+}
+function cjGetPinnedEntries(){
+  var map={};cjAllItems().forEach(function(x){map[x.key]=x;});
+  return cjPins.map(function(k){return map[k];}).filter(Boolean);
+}
+function cjTogglePin(key){
+  var i=cjPins.indexOf(key);
+  if(i>=0)cjPins.splice(i,1);else cjPins.unshift(key);
+  cjSavePins();
+  cjRender();
+}
 var cjOpen=true;
 try{var savedCjOpen=localStorage.getItem("xm-cj-open");if(savedCjOpen==="0")cjOpen=false;}catch(e){}
 var cjSecEl=document.getElementById("xm-cangjie");
@@ -819,6 +866,10 @@ function cjBuildSection(){
     '<div class="cj-controls">'+
       '<input type="search" class="cj-search" id="cj-search" placeholder="搜尋國字、倉頡碼（例：HXU）、字根（例：竹難）或提示…" aria-label="搜尋倉頡難字">'+
       '<div class="cj-cats" id="cj-cats"></div>'+
+    '</div>'+
+    '<div class="cj-favbox" id="xm-cj-favbox">'+
+      '<div class="cj-favhead"><span class="cj-favtitle" id="cj-favtitle">★ 收藏難字（共 0 筆）</span><button type="button" class="cj-favclear" id="cj-favclear">全部取消</button></div>'+
+      '<div class="cj-grid" id="cj-favgrid"></div>'+
     '</div>'+
     '<div class="cj-grid" id="cj-grid"></div>'+
   '</div>';
@@ -847,9 +898,31 @@ function cjBuildSection(){
     cjCat=b.getAttribute("data-cj-cat");
     cjRender();
   });
-  document.getElementById("cj-grid").addEventListener("click",function(ev){
+  document.getElementById("cj-favclear").addEventListener("click",function(){
+    if(!cjPins.length)return;
+    if(!confirm("確定要取消全部 "+cjPins.length+" 筆倉頡收藏嗎？"))return;
+    cjPins=[];cjSavePins();
+    if(cjCat==="★ 已收藏")cjCat="全部";
+    cjRender();
+  });
+  cjSecEl.addEventListener("click",function(ev){
+    var pinBtn=ev.target.closest&&ev.target.closest("[data-cj-pin]");
+    if(pinBtn){
+      ev.stopPropagation();ev.preventDefault();
+      cjTogglePin(pinBtn.getAttribute("data-cj-pin"));
+      return;
+    }
     var card=ev.target.closest&&ev.target.closest("[data-cj-copy]");
+    if(card){
+      cjCopyText(card.getAttribute("data-cj-copy"));
+    }
+  });
+  cjSecEl.addEventListener("keydown",function(ev){
+    if(ev.key!=="Enter"&&ev.key!==" ")return;
+    if(ev.target&&ev.target.closest&&ev.target.closest("[data-cj-pin]"))return;
+    var card=ev.target&&ev.target.closest&&ev.target.closest("[data-cj-copy]");
     if(!card)return;
+    ev.preventDefault();
     cjCopyText(card.getAttribute("data-cj-copy"));
   });
   window.addEventListener("afterprint",function(){
@@ -866,11 +939,28 @@ function cjApplyOpen(){
 }
 function cjMatchList(qStr,catName){
   var q=(qStr||"").trim().toLowerCase();
-  return CJ_DATA.filter(function(x){
-    if(catName&&catName!=="全部"&&x.g!==catName)return false;
+  var items=cjAllItems();
+  return items.filter(function(x){
+    if(catName==="★ 已收藏"){
+      if(cjPins.indexOf(x.key)<0)return false;
+    }else if(catName&&catName!=="全部"&&x.g!==catName){
+      return false;
+    }
     if(!q)return true;
-    return x.c.indexOf(q)>=0||x.k.toLowerCase().indexOf(q)>=0||x.z.indexOf(q)>=0||x.n.toLowerCase().indexOf(q)>=0||x.g.toLowerCase().indexOf(q)>=0;
+    return x.c.indexOf(q)>=0||x.k.toLowerCase().indexOf(q)>=0||x.z.toLowerCase().indexOf(q)>=0||x.n.toLowerCase().indexOf(q)>=0||x.g.toLowerCase().indexOf(q)>=0;
   });
+}
+function cjCardHTML(x){
+  var on=cjPins.indexOf(x.key)>=0;
+  var copyVal=x.c+"\uff0f"+x.k;
+  return '<div role="button" tabindex="0" class="cj-card'+(on?" cj-faved":"")+'" data-cj-copy="'+esc(copyVal)+'" data-cj-key="'+esc(x.key)+'" title="點擊複製 '+esc(copyVal)+'">'+
+    '<button type="button" class="cj-pin'+(on?" on":"")+'" data-cj-pin="'+esc(x.key)+'" aria-label="'+(on?"取消收藏 ":"加入收藏 ")+esc(x.c)+'">'+(on?"\u2605":"\u2606")+'</button>'+
+    '<div class="cj-top">'+
+      '<div class="cj-char">'+esc(x.c)+'</div>'+
+      '<div class="cj-codestack"><span class="cj-code">'+esc(x.k)+'</span><span class="cj-z">'+esc(x.z)+'</span></div>'+
+    '</div>'+
+    '<div class="cj-note">'+esc(x.n)+'</div>'+
+  '</div>';
 }
 function cjShowToast(msg){
   var t=document.getElementById("cj-toast");
@@ -896,24 +986,35 @@ function cjFallbackCopy(txt){
 function cjRender(){
   var catsEl=document.getElementById("cj-cats");
   var gridEl=document.getElementById("cj-grid");
+  var favBox=document.getElementById("xm-cj-favbox");
+  var favTitle=document.getElementById("cj-favtitle");
+  var favGrid=document.getElementById("cj-favgrid");
   if(!catsEl||!gridEl)return;
+  var all=cjAllItems();
+  var pinEntries=cjGetPinnedEntries();
   catsEl.innerHTML=CJ_CATS.map(function(name){
-    var cnt=name==="全部"?CJ_DATA.length:CJ_DATA.filter(function(x){return x.g===name;}).length;
+    var cnt=name==="★ 已收藏"?pinEntries.length:(name==="全部"?all.length:all.filter(function(x){return x.g===name;}).length);
     return '<button type="button" class="cj-pill'+(cjCat===name?" on":"")+'" data-cj-cat="'+esc(name)+'">'+esc(name)+' ('+cnt+')</button>';
   }).join("");
   var effectiveQ=(cjQ||"").trim()||(cjTopQ||"").trim();
+  if(favBox&&favTitle&&favGrid){
+    var qLower=effectiveQ.toLowerCase();
+    var favShow=pinEntries.filter(function(x){
+      if(!qLower)return true;
+      return x.c.indexOf(qLower)>=0||x.k.toLowerCase().indexOf(qLower)>=0||x.z.toLowerCase().indexOf(qLower)>=0||x.n.toLowerCase().indexOf(qLower)>=0||x.g.toLowerCase().indexOf(qLower)>=0;
+    });
+    var showBox=(cjCat!=="★ 已收藏")&&favShow.length>0;
+    favBox.classList.toggle("show",showBox);
+    if(showBox){
+      favTitle.textContent="★ 收藏難字（共 "+pinEntries.length+" 筆"+(qLower&&favShow.length!==pinEntries.length?"，符合 "+favShow.length+" 筆":"")+"）";
+      favGrid.innerHTML=favShow.map(cjCardHTML).join("");
+    }else{
+      favGrid.innerHTML="";
+    }
+  }
   var list=cjMatchList(effectiveQ,cjCat);
-  if(!list.length){gridEl.innerHTML='<div class="cj-empty">找不到符合「'+esc(effectiveQ)+'」的難字</div>';return;}
-  gridEl.innerHTML=list.map(function(x){
-    var copyVal=x.c+"\uff0f"+x.k;
-    return '<button type="button" class="cj-card" data-cj-copy="'+esc(copyVal)+'" title="點擊複製 '+esc(copyVal)+'">'+
-      '<div class="cj-top">'+
-        '<div class="cj-char">'+esc(x.c)+'</div>'+
-        '<div class="cj-codestack"><span class="cj-code">'+esc(x.k)+'</span><span class="cj-z">'+esc(x.z)+'</span></div>'+
-      '</div>'+
-      '<div class="cj-note">'+esc(x.n)+'</div>'+
-    '</button>';
-  }).join("");
+  if(!list.length){gridEl.innerHTML='<div class="cj-empty">'+(cjCat==="★ 已收藏"&&!pinEntries.length?"尚未收藏任何難字，點卡片右上角 ☆ 即可加入收藏。":("找不到符合「"+esc(effectiveQ)+"」的難字"))+'</div>';return;}
+  gridEl.innerHTML=list.map(cjCardHTML).join("");
 }
 function cjSyncTopSearch(q){
   cjTopQ=(q||"").trim();
@@ -956,7 +1057,7 @@ cjBuildSection();
 if(location.hash==="#cangjie"||location.hash==="#xm-cangjie")setTimeout(cjScrollTo,150);
 })();
 </script>
-<div class="xm-version">standalone55</div>
+<div class="xm-version">standalone56</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
