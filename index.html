@@ -22,7 +22,7 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#f6f2e8">
-<meta name="version" content="standalone47">
+<meta name="version" content="standalone48">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v2.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v2.svg">
@@ -626,15 +626,18 @@ if(codeBox)codeBox.addEventListener("click",selectAllCode);
 #xm-root .xm-searchmsg.xm-on{display:block}
 #xm-root .xm-appbar{display:flex;flex-wrap:nowrap;gap:8px;margin:4px 0 12px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0}
 #xm-root .xm-appbar::-webkit-scrollbar{display:none}
-#xm-root .xm-appbtn{flex:1 1 0;min-width:0;max-width:155px;min-height:38px;display:flex;align-items:center;justify-content:center;padding:6px 14px;background:#eee5d6;border:1px solid #d7cbb7;border-radius:999px;color:#3d352d;font-size:clamp(12.5px,1.2vw,14px);font-weight:700;letter-spacing:.5px;white-space:nowrap;text-decoration:none;box-shadow:0 1px 3px rgba(80,66,48,.06);transition:transform .12s ease,background-color .15s ease}
-#xm-root .xm-appbtn:nth-child(even){background:#e3ede3;border-color:#c0d4c0;color:#2f4230}
-#xm-root .xm-appbtn:hover{filter:brightness(.97);transform:translateY(-1px)}
-#xm-root .xm-appbtn:active{transform:translateY(0);filter:brightness(.93)}
+#xm-root .xm-appbtn{flex:1 1 0;min-width:0;max-width:155px;min-height:38px;display:flex;align-items:center;justify-content:center;padding:6px 14px;background:#BCE4C4;border:1px solid #84B78E;border-radius:999px;color:#203624;font-size:clamp(12.5px,1.2vw,14px);font-weight:700;letter-spacing:.5px;white-space:nowrap;text-decoration:none;box-shadow:0 1px 3px rgba(80,66,48,.06);transition:transform .12s ease,filter .15s ease}
+#xm-root .xm-appbtn:nth-child(1){background:#BCE4C4;border-color:#84B78E;color:#203624}
+#xm-root .xm-appbtn:nth-child(2){background:#FBE19C;border-color:#D1B263;color:#3D2F13}
+#xm-root .xm-appbtn:nth-child(3){background:#D5C2ED;border-color:#A68ECA;color:#302342}
+#xm-root .xm-appbtn:nth-child(4){background:#B4D7F4;border-color:#7BA8CE;color:#1D3347}
+#xm-root .xm-appbtn:nth-child(5){background:#FABAC6;border-color:#CE8A96;color:#432026}
+#xm-root .xm-appbtn:nth-child(6){background:#FAC8A3;border-color:#CE966E;color:#422614}
+#xm-root .xm-appbtn:nth-child(7){background:#EED492;border-color:#C3A65E;color:#3C2F13}
+#xm-root .xm-appbtn:hover{filter:brightness(0.95);transform:translateY(-1px)}
+#xm-root .xm-appbtn:active{transform:translateY(0);filter:brightness(0.91)}
 @media (max-width:640px){#xm-root .xm-appbar{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:6px;padding:2px 0 4px}#xm-root .xm-appbtn{flex:0 0 auto;min-width:80px;max-width:none;min-height:38px;padding:6px 14px;font-size:14px;letter-spacing:.5px}}
-#xm-root .xm-sec{margin:0 0 12px;border:1px solid #dfd2bc;border-radius:12px;overflow:hidden;background:var(--xm-tray);box-shadow:0 1px 4px rgba(80,66,48,.05)}
-#xm-root .xm-favhead{display:flex;align-items:center;gap:8px;min-height:36px;padding:6px 14px;background:#e9d8bc;color:#3f3528}
 #xm-root .xm-secname{font-size:14.5px;font-weight:800;letter-spacing:1px}
-#xm-root .xm-favgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:5px;padding:8px}
 #xm-root .xm-recentsec{margin:0 0 12px;border:1px solid #c6d3c6;border-radius:12px;overflow:hidden;background:var(--xm-tray);box-shadow:0 1px 4px rgba(80,66,48,.05)}
 #xm-root .xm-recenthead{display:flex;align-items:center;gap:8px;min-height:34px;padding:6px 14px;background:#dce6dc;color:#2f4230}
 #xm-root .xm-recentgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:5px;padding:8px}
@@ -679,10 +682,9 @@ if(codeBox)codeBox.addEventListener("click",selectAllCode);
     <a class="xm-appbtn" href="https://soso20261213.github.io/pppchin22/" target="_blank" rel="noopener">丸丸記事</a>
     <a class="xm-appbtn" href="https://soso20261213.github.io/pppchin6/" target="_blank" rel="noopener">數字易經</a>
   </nav>
-  <div id="xm-fav"></div>
   <div class="xm-tablewrap" id="xm-sections"></div>
   <div id="xm-recent"></div>
-  <p class="xm-foot">一類一欄，手機可左右滑看其他欄；按格子旁的 <span class="xm-staro"></span> 加入「<span class="xm-stars"></span> 嫻嫻沒事」，常用只存在這台裝置。</p>
+  <p class="xm-foot">一類一欄，手機可左右滑看其他欄；按格子旁的 <span class="xm-staro"></span> 標記收藏變色，收藏紀錄只存在這台裝置。</p>
 </div>
 <script id="xm-script">
 (function(){
@@ -976,13 +978,6 @@ function renderSections(){
   sectionsEl.innerHTML=h+'</table>';
   xmFitNames();
 }
-function renderFav(){
-  var items=pins.map(function(id){return ALL[id];}).filter(Boolean);
-  items=items.map(function(it,i){return {it:it,i:i};}).sort(function(a,b){return a.it.cat-b.it.cat||a.i-b.i;}).map(function(x){return x.it;});
-  var body=items.length?'<div class="xm-favgrid">'+items.map(itemHTML).join("")+'</div>':'<p class="xm-empty">按格子旁的 \u2606 加入嫻嫻沒事</p>';
-  document.getElementById("xm-fav").innerHTML='<section class="xm-sec"><div class="xm-favhead"><span class="xm-secname">\u2605 嫻嫻沒事</span></div>'+body+'</section>';
-  xmFitNames();
-}
 function renderRecent(){
   var items=recent.map(function(id){return ALL[id];}).filter(Boolean);
   document.getElementById("xm-recent").innerHTML=items.length?'<section class="xm-recentsec"><div class="xm-recenthead"><span class="xm-secname">最近點過</span></div><div class="xm-recentgrid">'+items.map(itemHTML).join("")+'</div></section>':"";
@@ -996,14 +991,14 @@ function renderAppBar(){
     return '<a class="xm-appbtn" href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(btnLabel)+'</a>';
   }).join("");
 }
-renderAppBar();renderFav();renderRecent();renderSections();
+renderAppBar();renderRecent();renderSections();
 root.addEventListener("click",function(e){
   var pin=e.target.closest?e.target.closest("[data-xm-pin]"):null;
   if(pin){
     var id=+pin.getAttribute("data-xm-pin"),i=pins.indexOf(id);
     if(i>=0)pins.splice(i,1);else pins.unshift(id);
     var isOn=pins.indexOf(id)>=0;
-    saveIds("xm-pins",pins);renderFav();
+    saveIds("xm-pins",pins);
     root.querySelectorAll('[data-xm-pin="'+id+'"]').forEach(function(b){b.classList.toggle("xm-on",isOn);b.textContent=isOn?"\u2605":"\u2606";});
     root.querySelectorAll('[data-xm-cell="'+id+'"]').forEach(function(cell){cell.classList.toggle("xm-faved",isOn);});
     if(searchEl&&searchEl.value.trim())applySearch();
@@ -1060,7 +1055,7 @@ if(selectBtn)selectBtn.addEventListener("click",selectAllCode);
 if(codeBox)codeBox.addEventListener("click",selectAllCode);
 })();
 </script>
-<div class="xm-version">standalone47</div>
+<div class="xm-version">standalone48</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
