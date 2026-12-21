@@ -22,7 +22,7 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#f6f2e8">
-<meta name="version" content="standalone59">
+<meta name="version" content="standalone60">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v2.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v2.svg">
@@ -170,19 +170,8 @@ function xianSha256(input){
 #xm-root .xm-pin{flex:0 0 18px;margin-left:auto;border:0;background:transparent;font-size:12px;color:#b8ae9c;cursor:pointer;padding:0;line-height:1;text-align:center}
 #xm-root .xm-pin:hover{color:#c8842a}
 #xm-root .xm-pin.xm-on{color:#c8842a}
-#xm-root .xm-item.xm-faved{background:#9e3720;border-color:#7d2916}
-#xm-root .xm-item.xm-faved:hover{background:#8e301b;border-color:#6d2312}
-#xm-root .xm-item.xm-faved .xm-link,#xm-root .xm-item.xm-faved .xm-name{color:#fffdf8;font-weight:800}
-#xm-root .xm-item.xm-faved .xm-pin,#xm-root .xm-item.xm-faved .xm-pin.xm-on{color:#ffe082}
-#xm-root .xm-item.xm-faved .xm-pin:hover{color:#fff3b0}
-#xm-root .xm-favsec{margin:0 0 12px;padding:7px 10px 8px;border:1px solid #dfae82;border-radius:12px;background:#fdf3e7;box-shadow:0 1px 4px rgba(80,66,48,.05)}
-#xm-root .xm-favhead{display:flex;align-items:center;gap:6px;margin:0 0 6px;color:#7d2916;font-size:13px;font-weight:800;letter-spacing:.4px}
-#xm-root .xm-favgrid{display:flex;flex-wrap:wrap;gap:6px}
-#xm-root .xm-favgrid .xm-item{flex:0 0 auto;height:30px;border-radius:999px;padding:0 5px 0 8px}
-#xm-root .xm-favgrid .xm-link{padding:2px 3px 2px 2px}
-#xm-root .xm-favgrid .xm-name{font-size:12.5px}
-#xm-root .xm-favgrid .xm-pin{flex:0 0 18px}
-@media print{#xm-root .xm-item.xm-faved{background:#9e3720!important;border-color:#7d2916!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}#xm-root .xm-item.xm-faved .xm-link,#xm-root .xm-item.xm-faved .xm-name{color:#fffdf8!important}}
+#xm-root .xm-item.xm-faved{background:var(--xm-fav-bg);border-color:var(--xm-fav-line)}
+#xm-root .xm-item.xm-faved .xm-link,#xm-root .xm-item.xm-faved .xm-name{color:var(--xm-fav-ink);font-weight:800}
 #xm-root .xm-item.xm-dim{opacity:.22}
 #xm-root .xm-item.xm-hit{box-shadow:inset 0 0 0 2px #d4a017;border-color:#d4a017}
 #xm-root .xm-cols th.xm-dim{opacity:.3}
@@ -289,7 +278,6 @@ function xianSha256(input){
     <a class="xm-appbtn" href="https://soso20261213.github.io/pppchin22/" target="_blank" rel="noopener">丸丸記事</a>
     <a class="xm-appbtn" href="https://soso20261213.github.io/pppchin6/" target="_blank" rel="noopener">數字易經</a>
   </nav>
-  <div id="xm-fav"></div>
   <div class="xm-tablewrap" id="xm-sections"></div>
   <section id="xm-cangjie" aria-label="倉頡常用難字資料表"></section>
   <p class="xm-foot">一類一欄，手機可左右滑看其他欄；按格子旁的 <span class="xm-staro"></span> 標記收藏變色，收藏紀錄只存在這台裝置。</p>
@@ -562,9 +550,7 @@ function itemHTML(it){
 function xmFitNames(){
   root.querySelectorAll(".xm-name").forEach(function(sp){
     sp.style.fontSize="";
-    var link=sp.parentNode;
-    if(link&&link.closest&&link.closest(".xm-favgrid"))return;
-    var avail=link.clientWidth-6,w=sp.scrollWidth;
+    var link=sp.parentNode,avail=link.clientWidth-6,w=sp.scrollWidth;
     if(avail>0&&w>avail){
       var fs=Math.max(7.5,Math.floor(13*avail/w*10)/10);
       sp.style.fontSize=fs+"px";
@@ -590,12 +576,6 @@ function renderSections(){
   sectionsEl.innerHTML=h+'</table>';
   xmFitNames();
 }
-function renderFav(){
-  var favEl=document.getElementById("xm-fav");
-  if(!favEl)return;
-  var items=pins.map(function(id){return ALL[id];}).filter(Boolean).sort(function(a,b){return a.cat-b.cat||a.id-b.id;});
-  favEl.innerHTML=items.length?'<section class="xm-favsec" aria-label="收藏集中"><div class="xm-favhead"><span>\u2605 \u6536\u85cf\u96c6\u4e2d\uff08\u5171 '+items.length+' \u7b46\uff09</span></div><div class="xm-favgrid">'+items.map(itemHTML).join("")+'</div></section>':"";
-}
 function renderAppBar(){
   var bar=document.getElementById("xm-appbar");
   if(!bar||!CATS[0]||!CATS[0].links)return;
@@ -604,7 +584,7 @@ function renderAppBar(){
     return '<a class="xm-appbtn" href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(btnLabel)+'</a>';
   }).join("");
 }
-renderAppBar();renderFav();renderSections();
+renderAppBar();renderSections();
 root.addEventListener("click",function(e){
   var pin=e.target.closest?e.target.closest("[data-xm-pin]"):null;
   if(pin){
@@ -614,7 +594,6 @@ root.addEventListener("click",function(e){
     saveIds("xm-pins",pins);
     root.querySelectorAll('[data-xm-pin="'+id+'"]').forEach(function(b){b.classList.toggle("xm-on",isOn);b.textContent=isOn?"\u2605":"\u2606";});
     root.querySelectorAll('[data-xm-cell="'+id+'"]').forEach(function(cell){cell.classList.toggle("xm-faved",isOn);});
-    renderFav();
     if(searchEl&&searchEl.value.trim())applySearch();
     return;
   }
@@ -1133,7 +1112,7 @@ cjBuildSection();
 if(location.hash==="#cangjie"||location.hash==="#xm-cangjie")setTimeout(cjScrollTo,150);
 })();
 </script>
-<div class="xm-version">standalone59</div>
+<div class="xm-version">standalone60</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
