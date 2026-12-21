@@ -22,7 +22,7 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#f6f2e8">
-<meta name="version" content="standalone53">
+<meta name="version" content="standalone54">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v2.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v2.svg">
@@ -183,69 +183,62 @@ function xianSha256(input){
 #xm-root .xm-empty{padding:10px 12px;font-size:13.5px;color:var(--xm-sub);margin:0}
 #xm-root .xm-hidden{display:none!important}
 #xm-root .xm-foot{font-size:12px;color:var(--xm-sub);text-align:center;padding:8px 0 2px;margin:0}
-#cj-modal{position:fixed;inset:0;z-index:2147483000;background:rgba(52,42,30,.46);display:none;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:#3d352d}
-#cj-modal.open{display:flex}
-#cj-modal *{box-sizing:border-box}
-#cj-modal .cj-panel{width:100%;max-width:960px;max-height:90vh;background:#f6f2e8;border:1px solid #dfd6c6;border-radius:16px;box-shadow:0 18px 50px rgba(42,32,20,.26);display:flex;flex-direction:column;overflow:hidden}
-#cj-modal .cj-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;background:#efe6d5;border-bottom:1px solid #dfd6c6;flex-wrap:wrap}
-#cj-modal .cj-title{margin:0;font-size:17px;font-weight:800;color:#3f3528;letter-spacing:.4px}
-#cj-modal .cj-headbtns{display:flex;align-items:center;gap:8px}
-#cj-modal .cj-btn{height:34px;padding:0 13px;border-radius:999px;border:1px solid #cfc0a8;background:#fffdf8;color:#3d352d;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
-#cj-modal .cj-btn:hover{background:#ede4d4}
-#cj-modal .cj-btn-close{border-color:#d8b8ad;background:#faf0ec;color:#7a3322}
-#cj-modal .cj-btn-close:hover{background:#f3e0d9}
-#cj-modal .cj-controls{padding:12px 18px 8px;display:flex;flex-direction:column;gap:8px;background:#f6f2e8;border-bottom:1px solid #e7decf}
-#cj-modal .cj-search{width:100%;height:38px;padding:0 14px;border:1.5px solid #d7cbb7;border-radius:999px;background:#fffdf8;color:#3d352d;font-size:14px;outline:none;font-family:inherit}
-#cj-modal .cj-search:focus{border-color:#c9968b;box-shadow:0 0 0 3px rgba(201,150,139,.18)}
-#cj-modal .cj-cats{display:flex;flex-wrap:wrap;gap:6px}
-#cj-modal .cj-pill{padding:5px 12px;border-radius:999px;border:1px solid #d7cbb7;background:#fffdf8;color:#524739;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
-#cj-modal .cj-pill:hover{background:#eee5d6}
-#cj-modal .cj-pill.on{background:#c9968b;border-color:#b57f74;color:#fffdf8}
-#cj-modal .cj-radicals{background:#fffdf8;border:1px solid #dfd6c6;border-radius:10px;padding:6px 12px;font-size:12.5px;color:#524739}
-#cj-modal .cj-radicals summary{cursor:pointer;font-weight:700;color:#6e5e4b;user-select:none}
-#cj-modal .cj-radlist{margin-top:6px;line-height:1.8;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:#3d352d;word-spacing:6px}
-#cj-modal .cj-body{padding:12px 18px 18px;overflow-y:auto;flex:1}
-#cj-modal .cj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px}
-#cj-modal .cj-card{display:flex;align-items:center;gap:10px;padding:9px 11px;background:#fffdf8;border:1px solid #dfd6c6;border-radius:12px;cursor:pointer;text-align:left;transition:border-color .14s ease,background-color .14s ease,transform .1s ease;font-family:inherit;color:#3d352d}
-#cj-modal .cj-card:hover{border-color:#c9968b;background:#fdf8f0;transform:translateY(-1px)}
-#cj-modal .cj-card:active{transform:translateY(0);background:#f7ede0}
-#cj-modal .cj-char{flex:0 0 42px;height:42px;border-radius:10px;background:#f4ede0;border:1px solid #e2d7c5;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#2f261d;line-height:1}
-#cj-modal .cj-info{flex:1;min-width:0}
-#cj-modal .cj-code-row{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
-#cj-modal .cj-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14.5px;font-weight:800;color:#b4432a;letter-spacing:.5px}
-#cj-modal .cj-z{font-size:12px;font-weight:700;color:#6e5e4b}
-#cj-modal .cj-note{font-size:11.5px;color:#7a6f5f;margin-top:2px;line-height:1.35;word-break:break-word}
-#cj-modal .cj-tag{display:inline-block;margin-left:auto;font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:#efe6d5;color:#7a6852;white-space:nowrap}
-#cj-modal .cj-empty{text-align:center;color:#7a6f5f;padding:24px 0;font-size:14px}
-#cj-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);z-index:2147483100;background:#3f3528;color:#fffdf8;padding:8px 18px;border-radius:999px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;font-family:"PingFang TC","Microsoft JhengHei",sans-serif}
-#cj-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#xm-root #xm-cangjie{margin:0 0 12px;border:1px solid #d7cbb7;border-radius:12px;overflow:hidden;background:#f4ede0;box-shadow:0 1px 4px rgba(80,66,48,.05);transition:box-shadow .25s ease,border-color .25s ease}
+#xm-root #xm-cangjie.cj-flash{border-color:#d4a017;box-shadow:0 0 0 3px rgba(212,160,23,.38),0 4px 16px rgba(180,130,30,.18)}
+#xm-root .cj-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:38px;padding:7px 14px;background:#e9decb;color:#3f3528;flex-wrap:wrap}
+#xm-root .cj-title{margin:0;font-size:14.5px;font-weight:800;letter-spacing:.6px;color:#3f3528}
+#xm-root .cj-headbtns{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#xm-root .cj-btn{height:28px;padding:0 11px;border-radius:999px;border:1px solid #cfc0a8;background:#fffdf8;color:#3d352d;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
+#xm-root .cj-btn:hover{background:#ede4d4}
+#xm-root .cj-btn.on{background:#c9968b;border-color:#b57f74;color:#fffdf8}
+#xm-root .cj-bodywrap{padding:10px 12px 12px}
+#xm-root #xm-cangjie.cj-collapsed .cj-bodywrap{display:none}
+#xm-root .cj-radbar{margin-bottom:8px;padding:7px 12px;background:#fffdf8;border:1px solid #dfd6c6;border-radius:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.75;color:#3d352d;word-spacing:5px;display:none}
+#xm-root .cj-radbar.open{display:block}
+#xm-root .cj-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+#xm-root .cj-search{flex:1 1 200px;min-width:0;height:34px;padding:0 13px;border:1.5px solid #d7cbb7;border-radius:999px;background:#fffdf8;color:#3d352d;font-size:13px;outline:none;font-family:inherit}
+#xm-root .cj-search:focus{border-color:#c9968b;box-shadow:0 0 0 3px rgba(201,150,139,.18)}
+#xm-root .cj-cats{display:flex;flex-wrap:wrap;gap:5px}
+#xm-root .cj-pill{padding:4px 10px;border-radius:999px;border:1px solid #d7cbb7;background:#fffdf8;color:#524739;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
+#xm-root .cj-pill:hover{background:#eee5d6}
+#xm-root .cj-pill.on{background:#c9968b;border-color:#b57f74;color:#fffdf8}
+#xm-root .cj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:6px}
+#xm-root .cj-card{display:flex;flex-direction:column;gap:4px;padding:8px 9px;background:#fffdf8;border:1px solid #dfd6c6;border-radius:10px;cursor:pointer;text-align:left;transition:border-color .14s ease,background-color .14s ease,transform .1s ease;font-family:inherit;color:#3d352d;min-width:0}
+#xm-root .cj-card:hover{border-color:#c9968b;background:#fdf8f0;transform:translateY(-1px)}
+#xm-root .cj-card:active{transform:translateY(0);background:#f7ede0}
+#xm-root .cj-top{display:flex;align-items:center;gap:7px}
+#xm-root .cj-char{flex:0 0 34px;height:34px;border-radius:8px;background:#f4ede0;border:1px solid #e2d7c5;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800;color:#2f261d;line-height:1}
+#xm-root .cj-codestack{flex:1;min-width:0}
+#xm-root .cj-code{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;font-weight:800;color:#b4432a;letter-spacing:.4px;line-height:1.15;word-break:break-all}
+#xm-root .cj-z{display:block;font-size:11px;font-weight:700;color:#6e5e4b;line-height:1.2;margin-top:2px}
+#xm-root .cj-note{font-size:11px;color:#7a6f5f;line-height:1.3;word-break:break-word}
+#xm-root .cj-empty{grid-column:1/-1;text-align:center;color:#7a6f5f;padding:18px 0;font-size:13.5px}
+#cj-toast{position:fixed;right:18px;bottom:18px;z-index:2147483100;background:#3f3528;color:#fffdf8;padding:8px 16px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .18s ease,transform .18s ease;font-family:"PingFang TC","Microsoft JhengHei",sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+#cj-toast.show{opacity:1;transform:translateY(0)}
 @media (max-width:600px){
-  #cj-modal{padding:8px}
-  #cj-modal .cj-panel{max-height:94vh}
-  #cj-modal .cj-head,#cj-modal .cj-controls,#cj-modal .cj-body{padding-left:12px;padding-right:12px}
-  #cj-modal .cj-grid{grid-template-columns:repeat(2,1fr);gap:6px}
-  #cj-modal .cj-card{padding:7px 8px;gap:7px}
-  #cj-modal .cj-char{flex:0 0 36px;height:36px;font-size:21px}
+  #xm-root .cj-bodywrap{padding:8px}
+  #xm-root .cj-grid{grid-template-columns:repeat(2,1fr);gap:5px}
+  #xm-root .cj-card{padding:7px}
+  #xm-root .cj-char{flex:0 0 30px;height:30px;font-size:19px}
 }
 @media print{
   body.cj-printing{background:#fff!important;padding:0!important}
-  body.cj-printing #xm-root,body.cj-printing #xian-gate-lock,body.cj-printing .xm-version,body.cj-printing #cj-toast{display:none!important}
-  body.cj-printing #cj-modal{position:static!important;display:block!important;background:#fff!important;padding:0!important}
-  body.cj-printing #cj-modal .cj-panel{max-width:none!important;max-height:none!important;border:0!important;box-shadow:none!important;background:#fff!important}
-  body.cj-printing #cj-modal .cj-head{background:#fff!important;border-bottom:2px solid #333!important;padding:0 0 6px!important;margin-bottom:6px!important}
-  body.cj-printing #cj-modal .cj-title{font-size:15pt!important;color:#000!important}
-  body.cj-printing #cj-modal .cj-headbtns,body.cj-printing #cj-modal .cj-search,body.cj-printing #cj-modal .cj-cats{display:none!important}
-  body.cj-printing #cj-modal .cj-controls{padding:0 0 6px!important;background:#fff!important;border:0!important}
-  body.cj-printing #cj-modal .cj-radicals{display:block!important;border:1px solid #999!important;padding:4px 8px!important;font-size:8.5pt!important}
-  body.cj-printing #cj-modal .cj-radicals .cj-radlist{display:block!important;font-size:8pt!important;line-height:1.45!important}
-  body.cj-printing #cj-modal .cj-body{padding:0!important;overflow:visible!important}
-  body.cj-printing #cj-modal .cj-grid{grid-template-columns:repeat(4,1fr)!important;gap:4px!important}
-  body.cj-printing #cj-modal .cj-card{border:1px solid #bbb!important;border-radius:6px!important;padding:4px 6px!important;gap:5px!important;break-inside:avoid!important;background:#fff!important}
-  body.cj-printing #cj-modal .cj-char{flex:0 0 26px!important;height:26px!important;font-size:15pt!important;background:#f4f4f4!important;border-color:#ccc!important}
-  body.cj-printing #cj-modal .cj-code{font-size:9pt!important;color:#000!important}
-  body.cj-printing #cj-modal .cj-z{font-size:7.5pt!important;color:#333!important}
-  body.cj-printing #cj-modal .cj-note{font-size:6.8pt!important;color:#444!important;margin-top:1px!important}
-  body.cj-printing #cj-modal .cj-tag{display:none!important}
+  body.cj-printing #xian-gate-lock,body.cj-printing .xm-version,body.cj-printing #cj-toast{display:none!important}
+  body.cj-printing #xm-root{background:#fff!important;padding:0!important;max-width:none!important}
+  body.cj-printing #xm-root > :not(#xm-cangjie){display:none!important}
+  body.cj-printing #xm-root #xm-cangjie{display:block!important;border:0!important;box-shadow:none!important;background:#fff!important;margin:0!important}
+  body.cj-printing #xm-root #xm-cangjie.cj-collapsed .cj-bodywrap{display:block!important}
+  body.cj-printing #xm-root .cj-head{background:#fff!important;border-bottom:2px solid #333!important;padding:0 0 6px!important;margin-bottom:6px!important}
+  body.cj-printing #xm-root .cj-title{font-size:14pt!important;color:#000!important}
+  body.cj-printing #xm-root .cj-headbtns,body.cj-printing #xm-root .cj-controls{display:none!important}
+  body.cj-printing #xm-root .cj-bodywrap{padding:0!important}
+  body.cj-printing #xm-root .cj-radbar{display:block!important;border:1px solid #999!important;background:#fff!important;padding:4px 8px!important;font-size:8pt!important;margin-bottom:6px!important}
+  body.cj-printing #xm-root .cj-grid{grid-template-columns:repeat(5,1fr)!important;gap:4px!important}
+  body.cj-printing #xm-root .cj-card{border:1px solid #bbb!important;border-radius:5px!important;padding:4px 5px!important;background:#fff!important;break-inside:avoid!important}
+  body.cj-printing #xm-root .cj-char{flex:0 0 24px!important;height:24px!important;font-size:14pt!important;background:#f4f4f4!important;border-color:#ccc!important}
+  body.cj-printing #xm-root .cj-code{font-size:9pt!important;color:#000!important}
+  body.cj-printing #xm-root .cj-z{font-size:7pt!important;color:#333!important}
+  body.cj-printing #xm-root .cj-note{font-size:6.5pt!important;color:#444!important}
 }
 </style>
 <div id="xm-root">
@@ -272,6 +265,7 @@ function xianSha256(input){
   </nav>
   <div class="xm-tablewrap" id="xm-sections"></div>
   <div id="xm-recent"></div>
+  <section id="xm-cangjie" aria-label="倉頡常用難字資料表"></section>
   <p class="xm-foot">一類一欄，手機可左右滑看其他欄；按格子旁的 <span class="xm-staro"></span> 標記收藏變色，收藏紀錄只存在這台裝置。</p>
 </div>
 <script id="xm-script">
@@ -532,8 +526,8 @@ var MORANDI_HEADS=["#c9968b","#a9b88c","#c9a992","#9eb5a0","#8aa3b5","#a8a39b","
 function itemHTML(it){
   var on=pins.indexOf(it.id)>=0;
   var isModal=it.url==="#cangjie";
-  var tip=CATS[it.cat].name+(it.note?"\u30fb"+it.note:"")+(isModal?"\u30fb內建彈窗":("\u30fb"+host(it.url)));
-  var linkAttr=isModal?'href="#cangjie" data-xm-modal="cangjie"':'href="'+esc(it.url)+'" target="_blank" rel="noopener noreferrer"';
+  var tip=CATS[it.cat].name+(it.note?"\u30fb"+it.note:"")+(isModal?"\u30fb頁內區塊":("\u30fb"+host(it.url)));
+  var linkAttr=isModal?'href="#xm-cangjie" data-xm-modal="cangjie"':'href="'+esc(it.url)+'" target="_blank" rel="noopener noreferrer"';
   return '<div class="xm-item'+(on?" xm-faved":"")+'" data-xm-cell="'+it.id+'"><a class="xm-link" '+linkAttr+' data-xm-id="'+it.id+'" title="'+esc(tip)+'"><span class="xm-name">'+esc(it.name)+'</span></a>'+
   '<button type="button" class="xm-pin'+(on?" xm-on":"")+'" data-xm-pin="'+it.id+'" aria-label="'+(on?"取消常用 ":"加入常用 ")+esc(it.name)+'">'+(on?"\u2605":"\u2606")+'</button></div>';
 }
@@ -555,7 +549,7 @@ var sectionsEl=document.getElementById("xm-sections");
 function renderSections(){
   var cols=CATS.map(function(c,ci){return ALL.filter(function(it){return it.cat===ci;});});
   var max=0;cols.forEach(function(col){if(col.length>max)max=col.length;});
-  var h='<table class="xm-cols"><tr>'+CATS.map(function(c,ci){
+  var h='<table class="xm-cols" style="min-width:'+(CATS.length*88)+'px"><tr>'+CATS.map(function(c,ci){
     return '<th data-xm-col="'+ci+'" style="background:'+MORANDI_HEADS[ci%MORANDI_HEADS.length]+'">'+esc(c.name)+'</th>';
   }).join("")+'</tr>';
   for(var r=0;r<max;r++){
@@ -600,7 +594,7 @@ root.addEventListener("click",function(e){
     if(searchEl&&searchEl.value.trim())applySearch();
     if(a.getAttribute("data-xm-modal")==="cangjie"){
       e.preventDefault();
-      cjOpen();
+      cjScrollTo();
     }
   }
 });
@@ -609,6 +603,7 @@ function clearSearch(){
   searchEl.value="";clearBtn.style.display="none";
   searchMsg.textContent="";searchMsg.classList.remove("xm-on");
   root.querySelectorAll(".xm-dim,.xm-hit").forEach(function(el){el.classList.remove("xm-dim");el.classList.remove("xm-hit");});
+  if(typeof cjSyncTopSearch==="function")cjSyncTopSearch("");
 }
 function applySearch(){
   var q=searchEl.value.trim().toLowerCase();
@@ -628,7 +623,9 @@ function applySearch(){
   sectionsEl.querySelectorAll("th[data-xm-col]").forEach(function(th){
     th.classList.toggle("xm-dim",!hitCats[+th.getAttribute("data-xm-col")]);
   });
-  searchMsg.textContent=n?("\u91d1\u6846\u7684\u5c31\u662f\u627e\u5230\u7684\uff0c\u4e0d\u7b26\u5408\u7684\u5df2\u8b8a\u6de1\uff1b\u6309\u6e05\u9664\u6062\u5fa9\u3002"):("\u627e\u4e0d\u5230\u300c"+searchEl.value.trim()+"\u300d\uff0c\u63db\u500b\u5b57\u8a66\u8a66\uff1b\u6309\u6e05\u9664\u6062\u5fa9\u3002");
+  var cjHits=typeof cjSyncTopSearch==="function"?cjSyncTopSearch(q):0;
+  var total=n+cjHits;
+  searchMsg.textContent=total?("\u91d1\u6846\u7684\u5c31\u662f\u627e\u5230\u7684"+(cjHits?"（下方倉頡難字表同步篩出 "+cjHits+" 字）":"")+"\uff0c\u4e0d\u7b26\u5408\u7684\u5df2\u8b8a\u6de1\uff1b\u6309\u6e05\u9664\u6062\u5fa9\u3002"):("\u627e\u4e0d\u5230\u300c"+searchEl.value.trim()+"\u300d\uff0c\u63db\u500b\u5b57\u8a66\u8a66\uff1b\u6309\u6e05\u9664\u6062\u5fa9\u3002");
   searchMsg.classList.add("xm-on");
 }
 clearBtn.addEventListener("click",function(){clearSearch();searchEl.focus();});
@@ -689,7 +686,7 @@ function xmExportList(){
     var col=ALL.filter(function(it){return it.cat===ci;});
     col.forEach(function(it,idx){
       var star=pins.indexOf(it.id)>=0?"\u2605":"\u2606";
-      var outUrl=it.url==="#cangjie"?"內建彈窗 #cangjie":it.url;
+      var outUrl=it.url==="#cangjie"?"頁內區塊 #xm-cangjie":it.url;
       lines.push((idx+1)+". "+star+" "+it.name+" | "+outUrl);
     });
     lines.push("");
@@ -801,34 +798,47 @@ var CJ_DATA = [
   {g:"常用偏旁",c:"臥",k:"SLO",z:"尸中人",n:"臣(首尾)＋人"}
 ];
 var CJ_CATS=["全部","難碼X","高頻易錯","形近幾何","VF與文書","常用偏旁"];
-var cjCat="全部",cjQ="",cjToastTimer=null;
-function cjEnsureDom(){
-  var m=document.getElementById("cj-modal");
-  if(m)return m;
-  var wrap=document.createElement("div");
-  wrap.innerHTML='<div id="cj-modal" role="dialog" aria-modal="true" aria-label="倉頡常用難字資料表">'+
-    '<div class="cj-panel">'+
-      '<div class="cj-head">'+
-        '<h2 class="cj-title">倉頡常用難字資料表（第三代標準・'+CJ_DATA.length+'字）</h2>'+
-        '<div class="cj-headbtns">'+
-          '<button type="button" class="cj-btn" id="cj-print-btn">列印</button>'+
-          '<button type="button" class="cj-btn cj-btn-close" id="cj-close-btn">關閉 ✕</button>'+
-        '</div>'+
-      '</div>'+
-      '<div class="cj-controls">'+
-        '<input type="search" class="cj-search" id="cj-search" placeholder="搜尋國字、倉頡碼（例：HXU）、字根（例：竹難）或提示…" aria-label="搜尋倉頡難字">'+
-        '<div class="cj-cats" id="cj-cats"></div>'+
-        '<details class="cj-radicals" id="cj-radicals"><summary>字根速查對照（24 字根＋難 X）</summary><div class="cj-radlist">日A 月B 金C 木D 水E 火F 土G 竹H 戈I 十J 大K 中L 一M 弓N 人O 心P 手Q 口R 尸S 廿T 山U 女V 田W 卜Y 難X</div></details>'+
-      '</div>'+
-      '<div class="cj-body"><div class="cj-grid" id="cj-grid"></div></div>'+
+var cjCat="全部",cjQ="",cjTopQ="",cjRadOpen=false,cjToastTimer=null,cjFlashTimer=null;
+var cjOpen=true;
+try{var savedCjOpen=localStorage.getItem("xm-cj-open");if(savedCjOpen==="0")cjOpen=false;}catch(e){}
+var cjSecEl=document.getElementById("xm-cangjie");
+function cjBuildSection(){
+  if(!cjSecEl)return;
+  cjSecEl.innerHTML='<div class="cj-head">'+
+    '<h2 class="cj-title">倉頡常用難字資料表（第三代標準・'+CJ_DATA.length+'字）</h2>'+
+    '<div class="cj-headbtns">'+
+      '<button type="button" class="cj-btn" id="cj-rad-btn">字根速查</button>'+
+      '<button type="button" class="cj-btn" id="cj-print-btn">列印難字表</button>'+
+      '<button type="button" class="cj-btn" id="cj-toggle-btn"></button>'+
     '</div>'+
-  '</div><div id="cj-toast" role="status" aria-live="polite"></div>';
-  while(wrap.firstChild)document.body.appendChild(wrap.firstChild);
-  m=document.getElementById("cj-modal");
-  document.getElementById("cj-close-btn").addEventListener("click",cjClose);
+  '</div>'+
+  '<div class="cj-bodywrap">'+
+    '<div class="cj-radbar" id="cj-radbar">日A 月B 金C 木D 水E 火F 土G 竹H 戈I 十J 大K 中L 一M 弓N 人O 心P 手Q 口R 尸S 廿T 山U 女V 田W 卜Y 難X</div>'+
+    '<div class="cj-controls">'+
+      '<input type="search" class="cj-search" id="cj-search" placeholder="搜尋國字、倉頡碼（例：HXU）、字根（例：竹難）或提示…" aria-label="搜尋倉頡難字">'+
+      '<div class="cj-cats" id="cj-cats"></div>'+
+    '</div>'+
+    '<div class="cj-grid" id="cj-grid"></div>'+
+  '</div>';
+  if(!document.getElementById("cj-toast")){
+    var toast=document.createElement("div");
+    toast.id="cj-toast";toast.setAttribute("role","status");toast.setAttribute("aria-live","polite");
+    document.body.appendChild(toast);
+  }
+  document.getElementById("cj-rad-btn").addEventListener("click",function(){
+    cjRadOpen=!cjRadOpen;
+    this.classList.toggle("on",cjRadOpen);
+    document.getElementById("cj-radbar").classList.toggle("open",cjRadOpen);
+  });
   document.getElementById("cj-print-btn").addEventListener("click",cjPrint);
-  m.addEventListener("click",function(ev){if(ev.target===m)cjClose();});
-  document.getElementById("cj-search").addEventListener("input",function(ev){cjQ=ev.target.value;cjRender();});
+  document.getElementById("cj-toggle-btn").addEventListener("click",function(){
+    cjOpen=!cjOpen;
+    try{localStorage.setItem("xm-cj-open",cjOpen?"1":"0");}catch(e){}
+    cjApplyOpen();
+  });
+  document.getElementById("cj-search").addEventListener("input",function(ev){
+    cjQ=ev.target.value;cjRender();
+  });
   document.getElementById("cj-cats").addEventListener("click",function(ev){
     var b=ev.target.closest&&ev.target.closest("[data-cj-cat]");
     if(!b)return;
@@ -838,16 +848,27 @@ function cjEnsureDom(){
   document.getElementById("cj-grid").addEventListener("click",function(ev){
     var card=ev.target.closest&&ev.target.closest("[data-cj-copy]");
     if(!card)return;
-    var txt=card.getAttribute("data-cj-copy");
-    cjCopyText(txt);
-  });
-  document.addEventListener("keydown",function(ev){
-    if(ev.key==="Escape"&&m.classList.contains("open"))cjClose();
+    cjCopyText(card.getAttribute("data-cj-copy"));
   });
   window.addEventListener("afterprint",function(){
     document.body.classList.remove("cj-printing");
   });
-  return m;
+  cjApplyOpen();
+  cjRender();
+}
+function cjApplyOpen(){
+  if(!cjSecEl)return;
+  cjSecEl.classList.toggle("cj-collapsed",!cjOpen);
+  var tb=document.getElementById("cj-toggle-btn");
+  if(tb)tb.textContent=cjOpen?"收合":"展開";
+}
+function cjMatchList(qStr,catName){
+  var q=(qStr||"").trim().toLowerCase();
+  return CJ_DATA.filter(function(x){
+    if(catName&&catName!=="全部"&&x.g!==catName)return false;
+    if(!q)return true;
+    return x.c.indexOf(q)>=0||x.k.toLowerCase().indexOf(q)>=0||x.z.indexOf(q)>=0||x.n.toLowerCase().indexOf(q)>=0||x.g.toLowerCase().indexOf(q)>=0;
+  });
 }
 function cjShowToast(msg){
   var t=document.getElementById("cj-toast");
@@ -878,49 +899,62 @@ function cjRender(){
     var cnt=name==="全部"?CJ_DATA.length:CJ_DATA.filter(function(x){return x.g===name;}).length;
     return '<button type="button" class="cj-pill'+(cjCat===name?" on":"")+'" data-cj-cat="'+esc(name)+'">'+esc(name)+' ('+cnt+')</button>';
   }).join("");
-  var q=(cjQ||"").trim().toLowerCase();
-  var list=CJ_DATA.filter(function(x){
-    if(cjCat!=="全部"&&x.g!==cjCat)return false;
-    if(!q)return true;
-    return x.c.indexOf(q)>=0||x.k.toLowerCase().indexOf(q)>=0||x.z.indexOf(q)>=0||x.n.toLowerCase().indexOf(q)>=0||x.g.toLowerCase().indexOf(q)>=0;
-  });
-  if(!list.length){gridEl.innerHTML='<div class="cj-empty">找不到符合「'+esc(cjQ.trim())+'」的難字</div>';return;}
+  var effectiveQ=(cjQ||"").trim()||(cjTopQ||"").trim();
+  var list=cjMatchList(effectiveQ,cjCat);
+  if(!list.length){gridEl.innerHTML='<div class="cj-empty">找不到符合「'+esc(effectiveQ)+'」的難字</div>';return;}
   gridEl.innerHTML=list.map(function(x){
     var copyVal=x.c+"\uff0f"+x.k;
     return '<button type="button" class="cj-card" data-cj-copy="'+esc(copyVal)+'" title="點擊複製 '+esc(copyVal)+'">'+
-      '<div class="cj-char">'+esc(x.c)+'</div>'+
-      '<div class="cj-info">'+
-        '<div class="cj-code-row"><span class="cj-code">'+esc(x.k)+'</span><span class="cj-z">'+esc(x.z)+'</span><span class="cj-tag">'+esc(x.g)+'</span></div>'+
-        '<div class="cj-note">'+esc(x.n)+'</div>'+
+      '<div class="cj-top">'+
+        '<div class="cj-char">'+esc(x.c)+'</div>'+
+        '<div class="cj-codestack"><span class="cj-code">'+esc(x.k)+'</span><span class="cj-z">'+esc(x.z)+'</span></div>'+
       '</div>'+
+      '<div class="cj-note">'+esc(x.n)+'</div>'+
     '</button>';
   }).join("");
 }
-function cjOpen(){
-  var m=cjEnsureDom();
+function cjSyncTopSearch(q){
+  cjTopQ=(q||"").trim();
+  if(!cjTopQ){cjRender();return 0;}
+  var hits=cjMatchList(cjTopQ,"全部");
+  if(hits.length){
+    if(!cjOpen){cjOpen=true;cjApplyOpen();}
+    cjCat="全部";
+  }
   cjRender();
-  m.classList.add("open");
-  var s=document.getElementById("cj-search");
-  if(s)setTimeout(function(){try{s.focus();}catch(e){}},60);
+  return hits.length;
 }
-function cjClose(){
-  var m=document.getElementById("cj-modal");
-  if(m)m.classList.remove("open");
-  document.body.classList.remove("cj-printing");
+function cjScrollTo(){
+  if(!cjSecEl)return;
+  if(!cjOpen){
+    cjOpen=true;
+    try{localStorage.setItem("xm-cj-open","1");}catch(e){}
+    cjApplyOpen();
+  }
+  cjSecEl.scrollIntoView({behavior:"smooth",block:"start"});
+  cjSecEl.classList.remove("cj-flash");
+  void cjSecEl.offsetWidth;
+  cjSecEl.classList.add("cj-flash");
+  clearTimeout(cjFlashTimer);
+  cjFlashTimer=setTimeout(function(){cjSecEl.classList.remove("cj-flash");},1500);
 }
 function cjPrint(){
-  var rad=document.getElementById("cj-radicals");
-  if(rad)rad.open=true;
+  var rad=document.getElementById("cj-radbar");
+  if(rad)rad.classList.add("open");
   document.body.classList.add("cj-printing");
   setTimeout(function(){
     window.print();
-    setTimeout(function(){document.body.classList.remove("cj-printing");},500);
+    setTimeout(function(){
+      document.body.classList.remove("cj-printing");
+      if(rad&&!cjRadOpen)rad.classList.remove("open");
+    },500);
   },50);
 }
-if(location.hash==="#cangjie")setTimeout(cjOpen,120);
+cjBuildSection();
+if(location.hash==="#cangjie"||location.hash==="#xm-cangjie")setTimeout(cjScrollTo,150);
 })();
 </script>
-<div class="xm-version">standalone53</div>
+<div class="xm-version">standalone54</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
