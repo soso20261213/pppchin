@@ -22,7 +22,7 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#f6f2e8">
-<meta name="version" content="standalone61">
+<meta name="version" content="standalone62">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v2.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v2.svg">
@@ -844,7 +844,7 @@ var CJ_DATA = [
   {g:"補充難字",c:"腐",k:"IIOBO",z:"戈戈人月人",n:"試算表補充"},
   {g:"補充難字",c:"臧",k:"IMS",z:"戈一尸",n:"試算表補充"},
   {g:"補充難字",c:"鼻",k:"HUWML",z:"竹山田一中",n:"試算表補充"},
-  {g:"補充難字",c:"儀",k:"OINRI",z:"人戈弓口戈",n:"試算表補充"},
+  {g:"補充難字",c:"儀",k:"OTGHI",z:"人廿土竹戈",n:"試算表補充（已校正）"},
   {g:"補充難字",c:"貓",k:"BHTW",z:"月竹廿田",n:"試算表補充"},
   {g:"補充難字",c:"罄",k:"GEOJU",z:"土水人十山",n:"試算表補充"},
   {g:"補充難字",c:"藏",k:"TIMS",z:"廿戈一尸",n:"試算表補充"},
@@ -857,7 +857,8 @@ var CJ_DATA = [
   {g:"補充難字",c:"襪",k:"LTWI",z:"中廿田戈",n:"試算表補充"},
   {g:"補充難字",c:"囊",k:"JBRRV",z:"十月口口女",n:"試算表補充"},
   {g:"補充難字",c:"臟",k:"BTIS",z:"月廿戈尸",n:"試算表補充"},
-  {g:"補充難字",c:"讒",k:"YRNRI",z:"卜口弓口戈",n:"試算表補充"},
+  {g:"補充難字",c:"讒",k:"YRNRI",z:"卜口弓口戈",n:"同偏旁：饞=OINRI"},
+  {g:"補充難字",c:"饞",k:"OINRI",z:"人戈弓口戈",n:"原表儀碼勘誤（飠＋毚；同偏旁：讒=YRNRI）"},
   {g:"補充難字",c:"鹼",k:"YWOMO",z:"卜田人一人",n:"試算表補充"},
   {g:"補充難字",c:"鬱",k:"DDBUH",z:"木木月山竹",n:"試算表補充"}
 ];
@@ -1121,7 +1122,7 @@ cjBuildSection();
 if(location.hash==="#cangjie"||location.hash==="#xm-cangjie")setTimeout(cjScrollTo,150);
 })();
 </script>
-<div class="xm-version">standalone61</div>
+<div class="xm-version">standalone62</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
