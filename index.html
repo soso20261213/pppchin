@@ -29,7 +29,7 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 <style>.xm-version{text-align:center;color:#8c8070;font-size:11px;padding:10px 0 4px;font-family:system-ui,sans-serif;}</style>
 <title>嫻嫻沒事</title>
 <style>body{margin:0;padding:10px;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));background:#f6f2e8}</style>
-<meta name="app-version" content="v1.4">
+<meta name="app-version" content="v1.5">
 </head>
 <body>
 <div id="xian-gate" data-html2canvas-ignore="true">
@@ -139,6 +139,7 @@ function xianSha256(input){
 #xm-root .xm-clear{flex:0 0 auto;height:42px;padding:0 16px;font-size:14px;font-weight:700;border:1px solid #d7cbb7;border-radius:999px;background:var(--xm-chip);color:var(--xm-ink);cursor:pointer;display:none}
 #xm-root .xm-export-btns{flex:0 0 auto;display:flex;align-items:center;gap:6px}
 #xm-root .xm-expbtn{height:36px;padding:0 13px;font-size:12.5px;font-weight:700;letter-spacing:.3px;color:#54493b;background:#ede5d5;border:1px solid #d2c4ad;border-radius:999px;cursor:pointer;white-space:nowrap;font-family:inherit;box-shadow:0 1px 2px rgba(80,66,48,.05);transition:background-color .15s ease,border-color .15s ease}
+#xm-root .xm-clockbtn{display:inline-flex;align-items:center;text-decoration:none}
 #xm-root .xm-expbtn:hover{background:#e3d8c3;border-color:#c0ae92}
 #xm-root .xm-expbtn:active{background:#d9ccb4}
 @media (max-width:640px){#xm-root .xm-searchrow{flex-wrap:wrap}#xm-root .xm-search{flex:1 1 180px}#xm-root .xm-export-btns{margin-left:auto}#xm-root .xm-expbtn{height:34px;padding:0 12px;font-size:12px}}
@@ -293,6 +294,7 @@ function xianSha256(input){
     <input class="xm-search" id="xm-search" type="search" placeholder="搜尋連結名稱，例：銀行、youtube、姓名" aria-label="搜尋連結" />
     <button class="xm-clear" id="xm-clear" type="button">清除</button>
     <div class="xm-export-btns">
+      <a class="xm-expbtn xm-clockbtn" href="https://soso20261213.github.io/pppchin/clock/" target="_blank" rel="noopener" title="時鐘、鬧鐘、計時器、碼表">鬧鐘</a>
       <button class="xm-expbtn" id="xm-save-html" type="button" title="下載目前完整離線網頁 (.html)">存網頁</button>
       <button class="xm-expbtn" id="xm-save-list" type="button" title="下載 14 欄所有連結與收藏狀態 (.txt)">存清單</button>
     </div>
@@ -1168,7 +1170,7 @@ if(location.hash==="#cangjie"||location.hash==="#xm-cangjie")setTimeout(cjScroll
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
-<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v1.4</div>
+<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v1.5</div>
 <style>@media print{#app-ver-pill{display:none!important}}</style>
 </body>
 </html>

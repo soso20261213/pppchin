@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex,nofollow">
+<script>try{if(localStorage.getItem("xian-apps-gate-v1")!=="9228d90da73a7e612b0a88642a52cfcabf49f406476a3cbd0bce8132e3232ad1"&&localStorage.getItem("xian-apps-share-v1:xian-xian-mei-shi")!=="2cd7d99d06df9c57fd029799668518128d8d1fe057c64df3983ca8609981bc94")document.documentElement.classList.add("xian-gate-locked");}catch(e){document.documentElement.classList.add("xian-gate-locked");}</script>
+<style>
+html.xian-gate-locked body>*:not(#xian-gate){display:none!important;}
+html.xian-gate-locked body{overflow:hidden!important;}
+html:not(.xian-gate-locked) #xian-gate{display:none!important;}
+#xian-gate{position:fixed;inset:0;z-index:2147483647;background:#f6f2e8;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;}
+#xian-gate .xian-gate-card{background:#fffdf8;color:#3d352d;border:1px solid #dfd2bc;border-radius:18px;padding:28px 24px;width:100%;max-width:320px;box-sizing:border-box;text-align:center;box-shadow:0 10px 30px rgba(74,58,38,.12);}
+#xian-gate h1{font-size:22px;margin:0 0 6px;font-weight:800;letter-spacing:.04em;color:#3f3528;}
+#xian-gate p{font-size:13px;margin:0 0 18px;color:#7a6f5f;}
+#xian-gate input{width:100%;box-sizing:border-box;font-size:20px;text-align:center;letter-spacing:.35em;padding:12px 10px;border:2px solid #d4a017;border-radius:12px;background:#fcf9f2;color:#3d352d;outline:none;}
+#xian-gate button{width:100%;margin-top:14px;font-size:17px;font-weight:700;padding:12px;border:0;border-radius:12px;background:#c9968b;color:#fffdf8;cursor:pointer;}
+#xian-gate .xian-gate-err{min-height:20px;margin-top:10px;font-size:14px;color:#c0392b;font-weight:600;}
+#xian-gate-lock{position:fixed;right:10px;bottom:10px;z-index:2147483646;font-size:11px;line-height:1;padding:6px 9px;border:1px solid rgba(128,128,128,.45);border-radius:999px;background:rgba(255,255,255,.72);color:#555;cursor:pointer;font-family:system-ui,sans-serif;}
+@media print{#xian-gate,#xian-gate-lock{display:none!important;}}
+</style>
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f6f2e8">
+<meta name="app-version" content="v1.0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-v1.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>嫻嫻鬧鐘</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f6f2e8;--card:#fffdf8;--tray:#f4ede0;--ink:#3d352d;--sub:#6f6455;--line:#dfd6c6;--rose:#c9968b;--deep:#8f5347;--red:#b4432a}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #d4a017;outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding:12px 14px calc(64px + env(safe-area-inset-bottom,0px))}
+h1{font-size:1.25rem;margin:0 0 10px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#e9decb;border-radius:14px;padding:4px;margin-bottom:16px}
+.tab{border:0;background:transparent;border-radius:10px;min-height:44px;font-weight:700;padding:4px}
+.tab[aria-selected=true]{background:var(--card);color:var(--deep);box-shadow:0 1px 4px rgba(80,66,48,.16)}
+.btn{border:1px solid #d2c4ad;background:var(--card);border-radius:999px;min-height:46px;padding:8px 20px;font-weight:700}
+.btn:hover{background:#efe7d8}
+.btn.main{background:var(--deep);border-color:var(--deep);color:#fffdf8}
+.btn.main:hover{background:#7b453b}
+.btn.del{color:var(--red)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.num{font-variant-numeric:tabular-nums;font-weight:300;line-height:1.1;letter-spacing:.01em;text-align:center}
+.big{font-size:clamp(3.2rem,17vw,6rem)}
+#sound-warn{display:block;width:100%;margin:0 0 14px;padding:12px 14px;border:1px solid #dfae82;border-radius:12px;background:#fdf3e7;color:#8a3a1f;font-weight:700;text-align:left}
+#face{display:block;width:min(74vw,300px);margin:0 auto 14px}
+.date{text-align:center;font-size:1.05rem;color:var(--sub);margin:6px 0 14px}
+.next{text-align:center;margin:0 0 16px;font-weight:700;color:var(--deep)}
+.opt{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px}
+.opt input,.sw{accent-color:var(--deep);width:22px;height:22px}
+.list{list-style:none;margin:16px 0 0;padding:0}
+.alarm{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 14px 6px 6px;margin-bottom:8px}
+.alarm .open{flex:1;min-width:0;border:0;background:transparent;text-align:left;padding:6px 8px;border-radius:10px}
+.alarm .t{display:block;font-size:2.1rem;line-height:1.15;font-variant-numeric:tabular-nums}
+.alarm .d{display:block;font-size:.9rem;color:var(--sub);overflow-wrap:anywhere}
+.alarm.off .t{color:#978b7a}
+.toggle{appearance:none;flex:none;width:54px;height:32px;margin:0;border-radius:999px;background:#cfc3b0;position:relative;cursor:pointer;transition:background .15s}
+.toggle::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .15s}
+.toggle:checked{background:var(--deep)}
+.toggle:checked::after{left:25px}
+.note{color:var(--sub);font-size:.9rem;margin:16px 0 0}
+.empty{text-align:center;color:var(--sub);padding:28px 0}
+form.ed{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.ed label.f{display:block;font-weight:700;margin:14px 0 6px}
+.ed input[type=time],.ed input[type=text],select{width:100%;min-height:46px;border:1.5px solid #d7cbb7;border-radius:12px;background:#fff;padding:8px 12px}
+.ed input[type=time]{font-size:2rem;text-align:center;min-height:66px}
+.pick{display:flex;gap:8px}.pick select{flex:1;min-width:0}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;border:0;margin:0;padding:0}
+.days label{position:relative;text-align:center}
+.days input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.days span{display:block;line-height:42px;border:1px solid #d7cbb7;border-radius:12px;font-weight:700}
+.days input:checked+span{background:var(--deep);border-color:var(--deep);color:#fffdf8}
+.days input:focus-visible+span{outline:3px solid #d4a017;outline-offset:2px}
+.quick{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.quick button{border:1px solid #d7cbb7;background:var(--tray);border-radius:999px;min-height:36px;padding:4px 14px;font-size:.9rem;font-weight:700}
+.ed .row{margin-top:20px}
+.hms{display:flex;align-items:flex-start;justify-content:center;gap:8px;margin:8px 0 14px}
+.hms label{text-align:center;color:var(--sub);font-size:.9rem}
+.hms input{display:block;width:88px;height:76px;border:1.5px solid #d7cbb7;border-radius:14px;background:var(--card);font-size:2.4rem;text-align:center;color:var(--ink);font-variant-numeric:tabular-nums}
+.presets{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+.presets button{border:1px solid #d7cbb7;background:var(--card);border-radius:999px;min-height:42px;padding:4px 14px;font-weight:700}
+.bar{height:10px;border-radius:999px;background:#e9decb;overflow:hidden;margin:18px 0}
+.bar i{display:block;height:100%;width:100%;background:var(--rose);transform-origin:left}
+.tsound{max-width:330px;margin:0 auto 18px}
+.gap{margin:18px 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{font-size:.9rem;color:var(--sub)}
+#ring{position:fixed;inset:0;z-index:2147483647;background:#fbe9dd;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
+#ring.on,html.xian-gate-locked body>#ring.on{display:flex!important}
+#ring h2{margin:0;font-size:1.7rem;overflow-wrap:anywhere;max-width:100%}
+#ring p{margin:0;color:var(--sub)}
+#ring .btn{min-width:230px;min-height:64px;font-size:1.2rem}
+#app-ver-pill{position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:50;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="xian-gate" data-html2canvas-ignore="true">
+  <form class="xian-gate-card" id="xian-gate-form" autocomplete="off">
+    <h1>嫻嫻鬧鐘</h1>
+    <p>輸入一次，這台裝置會記住</p>
+    <input id="xian-gate-input" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="密碼" placeholder="密碼">
+    <button type="submit">進入</button>
+    <div class="xian-gate-err" id="xian-gate-err" role="alert"></div>
+  </form>
+</div>
+<button id="xian-gate-lock" type="button" data-html2canvas-ignore="true" aria-label="鎖定">鎖定</button>
+<script>
+(function(){
+  var HASH="9228d90da73a7e612b0a88642a52cfcabf49f406476a3cbd0bce8132e3232ad1";
+  var SHARE_HASH="2cd7d99d06df9c57fd029799668518128d8d1fe057c64df3983ca8609981bc94";
+  var SHARE_KEY="xian-apps-share-v1:xian-xian-mei-shi";
+  
+function xianSha256(input){
+  var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  var bytes=[];var utf8=unescape(encodeURIComponent(input));
+  for(var i=0;i<utf8.length;i++)bytes.push(utf8.charCodeAt(i)&0xff);
+  var bitLen=bytes.length*8;
+  bytes.push(0x80);
+  while(bytes.length%64!==56)bytes.push(0);
+  for(var i=7;i>=0;i--)bytes.push(Math.floor(bitLen/Math.pow(2,i*8))&0xff);
+  function rotr(x,n){return (x>>>n)|(x<<(32-n));}
+  for(var chunk=0;chunk<bytes.length;chunk+=64){
+    var w=new Array(64);
+    for(var t=0;t<16;t++)w[t]=(bytes[chunk+t*4]<<24)|(bytes[chunk+t*4+1]<<16)|(bytes[chunk+t*4+2]<<8)|bytes[chunk+t*4+3];
+    for(var t=16;t<64;t++){
+      var s0=rotr(w[t-15],7)^rotr(w[t-15],18)^(w[t-15]>>>3);
+      var s1=rotr(w[t-2],17)^rotr(w[t-2],19)^(w[t-2]>>>10);
+      w[t]=(w[t-16]+s0+w[t-7]+s1)|0;
+    }
+    var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(var t=0;t<64;t++){
+      var S1=rotr(e,6)^rotr(e,11)^rotr(e,25);
+      var ch=(e&f)^(~e&g);
+      var temp1=(h+S1+ch+K[t]+w[t])|0;
+      var S0=rotr(a,2)^rotr(a,13)^rotr(a,22);
+      var maj=(a&b)^(a&c)^(b&c);
+      var temp2=(S0+maj)|0;
+      h=g;g=f;f=e;e=(d+temp1)|0;d=c;c=b;b=a;a=(temp1+temp2)|0;
+    }
+    H[0]=(H[0]+a)|0;H[1]=(H[1]+b)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;
+    H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0;
+  }
+  return H.map(function(x){return ("00000000"+(x>>>0).toString(16)).slice(-8);}).join("");
+}
+
+  function digest(prefix,value){
+    var text=prefix+value;
+    if(window.crypto&&crypto.subtle&&window.TextEncoder){
+      return crypto.subtle.digest("SHA-256",new TextEncoder().encode(text)).then(function(buf){
+        return Array.prototype.map.call(new Uint8Array(buf),function(b){return ("0"+b.toString(16)).slice(-2);}).join("");
+      }).catch(function(){return xianSha256(text);});
+    }
+    return Promise.resolve(xianSha256(text));
+  }
+  var form=document.getElementById("xian-gate-form");
+  var input=document.getElementById("xian-gate-input");
+  var err=document.getElementById("xian-gate-err");
+  if(document.documentElement.classList.contains("xian-gate-locked")){
+    setTimeout(function(){try{input.focus();}catch(e){}},60);
+  }
+  form.addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var value=input.value;
+    Promise.all([digest("xian-apps-gate-v1:",value),digest("xian-apps-share-v1:xian-xian-mei-shi:",value)]).then(function(hexes){
+      if(hexes[0]===HASH){
+        try{localStorage.setItem("xian-apps-gate-v1",HASH);}catch(e){}
+      }else if(hexes[1]===SHARE_HASH){
+        try{localStorage.setItem(SHARE_KEY,SHARE_HASH);}catch(e){}
+      }else{
+        err.textContent="密碼不對，再試一次";
+        input.value="";input.focus();
+        return;
+      }
+      document.documentElement.classList.remove("xian-gate-locked");
+      input.value="";err.textContent="";
+      window.scrollTo(0,0);
+    });
+  });
+  document.getElementById("xian-gate-lock").addEventListener("click",function(){
+    try{["xian-apps-gate-v1","xian-apps-share-v1:xian-xian-mei-shi","xian-apps-share-v1:mi-ke-ju","xian-apps-share-v1:rou-wan-ze-ri","xian-apps-share-v1:xian-xian-suan-suan","xian-apps-share-v1:teacher-salary","xian-apps-share-v1:psi-surgery"].forEach(function(k){localStorage.removeItem(k);});}catch(e){}
+    document.documentElement.classList.add("xian-gate-locked");
+    input.value="";err.textContent="";
+    setTimeout(function(){try{input.focus();}catch(e){}},60);
+  });
+})();
+</script>
+<div class="wrap">
+  <h1>嫻嫻鬧鐘</h1>
+  <div class="tabs" role="tablist" aria-label="功能">
+    <button class="tab" role="tab" id="tab-clock" aria-controls="p-clock">時鐘</button>
+    <button class="tab" role="tab" id="tab-alarm" aria-controls="p-alarm">鬧鐘</button>
+    <button class="tab" role="tab" id="tab-timer" aria-controls="p-timer">計時器</button>
+    <button class="tab" role="tab" id="tab-sw" aria-controls="p-sw">碼表</button>
+  </div>
+  <button id="sound-warn" type="button" hidden>瀏覽器還沒允許聲音。點這裡開啟，鬧鐘才會響。</button>
+
+  <section id="p-clock" role="tabpanel" aria-labelledby="tab-clock">
+    <svg id="face" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#fffdf8" stroke="#d2c4ad" stroke-width="3"/><g id="ticks"></g>
+      <line id="hh" x1="100" y1="106" x2="100" y2="54" stroke="#3d352d" stroke-width="6" stroke-linecap="round"/>
+      <line id="mh" x1="100" y1="108" x2="100" y2="30" stroke="#3d352d" stroke-width="3.6" stroke-linecap="round"/>
+      <line id="sh" x1="100" y1="116" x2="100" y2="24" stroke="#b4432a" stroke-width="1.6" stroke-linecap="round"/><circle cx="100" cy="100" r="4.5" fill="#b4432a"/></svg>
+    <div class="num big" id="now"></div>
+    <div class="date" id="date"></div>
+    <p class="next" id="next"></p>
+    <label class="opt" id="wake-l"><input type="checkbox" id="wake">螢幕保持亮著</label>
+  </section>
+
+  <section id="p-alarm" role="tabpanel" aria-labelledby="tab-alarm" hidden>
+    <div id="a-main">
+      <div class="row"><button class="btn main" id="a-add" type="button">新增鬧鐘</button><button class="btn" id="a-notify" type="button">開啟桌面通知</button></div>
+      <ul class="list" id="a-list"></ul>
+      <p class="note">這一頁要開著才會響，可以縮到背景。關掉分頁、電腦睡眠或手機鎖住螢幕時可能不會響，重要的事請用手機內建鬧鐘。</p>
+    </div>
+    <form class="ed" id="a-form" hidden>
+      <label class="f" for="a-time" style="margin-top:0">時間</label><input type="time" id="a-time" required>
+      <label class="f" for="a-label">名稱</label><input type="text" id="a-label" maxlength="40" placeholder="例：起床、關火">
+      <label class="f" id="days-l">重複（不選就只響一次）</label>
+      <div class="days" id="a-days" role="group" aria-labelledby="days-l"></div>
+      <div class="quick"><button type="button" data-d="1,2,3,4,5">週一到週五</button><button type="button" data-d="0,6">週末</button><button type="button" data-d="0,1,2,3,4,5,6">每天</button><button type="button" data-d="">只響一次</button></div>
+      <label class="f" for="a-sound">鈴聲</label><div class="pick"><select id="a-sound" class="snd"></select><button type="button" class="btn" data-try="a-sound">試聽</button></div>
+      <div class="row"><button class="btn main" type="submit">儲存</button><button class="btn" type="button" id="a-cancel">取消</button><button class="btn del" type="button" id="a-del">刪除</button></div>
+    </form>
+  </section>
+
+  <section id="p-timer" role="tabpanel" aria-labelledby="tab-timer" hidden>
+    <div id="t-set">
+      <div class="hms"><label>時<input id="t-h" inputmode="numeric" maxlength="2" value="0"></label><label>分<input id="t-m" inputmode="numeric" maxlength="2" value="5"></label><label>秒<input id="t-s" inputmode="numeric" maxlength="2" value="0"></label></div>
+      <div class="presets" id="t-pre"></div>
+      <div class="pick tsound"><select id="t-sound" class="snd" aria-label="鈴聲"></select><button type="button" class="btn" data-try="t-sound">試聽</button></div>
+    </div>
+    <div id="t-run" hidden><div class="num big gap" id="t-left"></div><div class="bar"><i id="t-bar"></i></div></div>
+    <div class="row"><button class="btn main" id="t-go" type="button">開始</button><button class="btn" id="t-reset" type="button" hidden>取消</button></div>
+  </section>
+
+  <section id="p-sw" role="tabpanel" aria-labelledby="tab-sw" hidden>
+    <div class="num big gap" id="s-time"></div>
+    <div class="row"><button class="btn main" id="s-go" type="button">開始</button><button class="btn" id="s-lap" type="button">分圈</button><button class="btn" id="s-reset" type="button">歸零</button></div>
+    <table id="s-tab" class="gap" hidden><thead><tr><th>圈數</th><th>單圈</th><th>累計</th></tr></thead><tbody id="s-laps"></tbody></table>
+  </section>
+</div>
+<div id="ring" role="alertdialog" aria-modal="true" aria-labelledby="r-title"><div class="num big" id="r-time"></div><h2 id="r-title"></h2><p id="r-sub"></p><button class="btn main" id="r-stop" type="button">關掉</button><button class="btn" id="r-snooze" type="button">5 分鐘後再響</button></div>
+<div id="app-ver-pill" aria-label="版本">v1.0</div>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i);},KEY="xian-clock-v1",W="日一二三四五六",LATE=10*60000;
+function p2(n){return (n<10?"0":"")+n;}
+function fresh(){return {alarms:[],snooze:[],timer:null,sw:{run:0,acc:0,laps:[]},tab:"clock",tsound:"bell"};}
+function load(){var d=fresh();try{var o=JSON.parse(localStorage.getItem(KEY)||"{}");for(var k in d)if(o&&o[k]!=null)d[k]=o[k];}catch(e){}return d;}
+var S=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){alert("這台裝置存不進資料，關掉網頁後鬧鐘會不見。");}}
+
+/* ---- 鈴聲：現場合成，不用下載音檔 ---- */
+var SOUNDS={bell:["鈴鐺",[[880,0,.5],[1175,.22,.5],[1480,.44,.9]],1700,"sine"],beep:["電子嗶嗶",[[1000,0,.1],[1000,.18,.1],[1000,.36,.1],[1000,.54,.1]],1100,"square"],soft:["輕柔",[[523,0,.9],[659,.45,.9],[784,.9,1.4]],3000,"sine"],bird:["鳥叫",[[2300,0,.08],[2750,.1,.08],[2300,.2,.08],[2900,.45,.14]],1300,"triangle"]};
+var ac=null,live=[];
+function unlock(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=="running")ac.resume().then(warn,function(){});}catch(e){}warn();}
+function silence(){live.forEach(function(o){try{o.stop();}catch(e){}});live=[];}
+function play(id){
+  if(!ac||ac.state!=="running")return;
+  var s=SOUNDS[id]||SOUNDS.bell,t0=ac.currentTime+.02;
+  s[1].forEach(function(n){
+    var o=ac.createOscillator(),g=ac.createGain(),v=s[3]==="square"?.18:.45;
+    o.type=s[3];o.frequency.value=n[0];o.connect(g);g.connect(ac.destination);
+    g.gain.setValueAtTime(.0001,t0+n[1]);g.gain.exponentialRampToValueAtTime(v,t0+n[1]+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+n[1]+n[2]);
+    o.start(t0+n[1]);o.stop(t0+n[1]+n[2]+.03);live.push(o);o.onended=function(){live=live.filter(function(x){return x!==o;});};
+  });
+}
+function pending(){return S.alarms.some(function(a){return a.on;})||S.snooze.length||(S.timer&&S.timer.end)||queue.length;}
+function warn(){$("sound-warn").hidden=!(pending()&&(!ac||ac.state!=="running"));}
+["pointerdown","keydown","click"].forEach(function(e){document.addEventListener(e,function(){if(!ac||ac.state!=="running")unlock();},true);});
+
+/* ---- 鬧鐘 ---- */
+function nextAt(a,from){
+  var d=new Date(from);
+  for(var i=0;i<8;i++){var t=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i,a.h,a.m);if(t.getTime()>from&&(!a.days.length||a.days.indexOf(t.getDay())>=0))return t.getTime();}
+  return 0;
+}
+function daysText(a){var k=a.days.slice().sort().join("");return !k?"只響一次":k==="0123456"?"每天":k==="12345"?"週一到週五":k==="06"?"週末":"每週"+[1,2,3,4,5,6,0].filter(function(d){return a.days.indexOf(d)>=0;}).map(function(d){return W[d];}).join("、");}
+function until(ms){var m=Math.ceil(ms/60000),d=Math.floor(m/1440),h=Math.floor(m%1440/60);m%=60;return (d?d+" 天 ":"")+(h?h+" 小時 ":"")+(m||(!d&&!h)?m+" 分鐘":"")+"後";}
+function hm(t){var d=new Date(t);return p2(d.getHours())+":"+p2(d.getMinutes());}
+function renderAlarms(){
+  var ul=$("a-list");ul.textContent="";
+  if(!S.alarms.length){var e=document.createElement("li");e.className="empty";e.textContent="還沒有鬧鐘";ul.appendChild(e);}
+  S.alarms.slice().sort(function(a,b){return a.h*60+a.m-b.h*60-b.m;}).forEach(function(a){
+    var li=document.createElement("li"),b=document.createElement("button"),t=document.createElement("span"),d=document.createElement("span"),c=document.createElement("input"),time=p2(a.h)+":"+p2(a.m);
+    li.className="alarm"+(a.on?"":" off");b.type="button";b.className="open";t.className="t";d.className="d";t.textContent=time;
+    d.textContent=(a.label?a.label+"，":"")+daysText(a)+(a.on?"，"+until(a.next-Date.now()):"");
+    b.setAttribute("aria-label","編輯 "+time+" "+d.textContent);b.onclick=function(){edit(a);};
+    c.type="checkbox";c.className="toggle";c.checked=a.on;c.setAttribute("role","switch");c.setAttribute("aria-label",time+" 開關");
+    c.onchange=function(){a.on=c.checked;a.next=a.on?nextAt(a,Date.now()):0;if(!a.on)S.snooze=S.snooze.filter(function(z){return z.id!==a.id;});save();refresh();};
+    b.append(t,d);li.append(b,c);ul.appendChild(li);
+  });
+  $("a-notify").hidden=!("Notification" in window)||Notification.permission!=="default";
+}
+function nextText(){
+  var c=S.alarms.filter(function(a){return a.on;}).map(function(a){return [a.next,a.label];}).concat(S.snooze.map(function(z){return [z.at,z.label+"（再響）"];})).sort(function(a,b){return a[0]-b[0];})[0];
+  $("next").textContent=c?"下一個鬧鐘 "+hm(c[0])+(c[1]?" "+c[1]:"")+"，"+until(c[0]-Date.now()):"目前沒有開啟的鬧鐘";
+}
+function refresh(){renderAlarms();nextText();warn();}
+var cur=null;
+$("a-days").innerHTML=[1,2,3,4,5,6,0].map(function(d){return '<label><input type="checkbox" value="'+d+'" aria-label="星期'+W[d]+'"><span>'+W[d]+'</span></label>';}).join("");
+var boxes=[].slice.call($("a-days").querySelectorAll("input"));
+function setDays(l){boxes.forEach(function(b){b.checked=l.indexOf(+b.value)>=0;});}
+document.querySelectorAll("[data-d]").forEach(function(b){b.onclick=function(){setDays(b.dataset.d?b.dataset.d.split(",").map(Number):[]);};});
+document.querySelectorAll(".snd").forEach(function(s){for(var k in SOUNDS)s.add(new Option(SOUNDS[k][0],k));});
+document.querySelectorAll("[data-try]").forEach(function(b){b.onclick=function(){unlock();silence();setTimeout(function(){play($(b.dataset.try).value);},80);};});
+function edit(a){cur=a;var d=new Date(Date.now()+3600000);$("a-time").value=a?p2(a.h)+":"+p2(a.m):p2(d.getHours())+":00";$("a-label").value=a?a.label:"";setDays(a?a.days:[]);$("a-sound").value=a?a.sound:"bell";$("a-del").hidden=!a;$("a-main").hidden=true;$("a-form").hidden=false;$("a-time").focus();}
+function closeEd(){cur=null;$("a-form").hidden=true;$("a-main").hidden=false;refresh();}
+$("a-add").onclick=function(){edit(null);};$("a-cancel").onclick=closeEd;
+$("a-del").onclick=function(){var id=cur&&cur.id;S.alarms=S.alarms.filter(function(a){return a.id!==id;});S.snooze=S.snooze.filter(function(z){return z.id!==id;});save();closeEd();};
+$("a-form").onsubmit=function(e){
+  e.preventDefault();var v=$("a-time").value.split(":");if(v.length<2)return;
+  var id=cur?cur.id:"a"+Date.now()+Math.random().toString(36).slice(2,6),a={id:id,h:+v[0],m:+v[1],label:$("a-label").value.trim(),days:boxes.filter(function(b){return b.checked;}).map(function(b){return +b.value;}),sound:$("a-sound").value,on:true};
+  a.next=nextAt(a,Date.now());S.alarms=S.alarms.filter(function(x){return x.id!==id;}).concat(a);S.snooze=S.snooze.filter(function(z){return z.id!==id;});save();closeEd();
+};
+$("a-notify").onclick=function(){Notification.requestPermission().then(renderAlarms);};
+
+/* ---- 響鈴 ---- */
+var queue=[],lastPlay=0,ringFrom=0,title=document.title;
+function fire(r){
+  r.late=Date.now()-r.at>LATE;queue.push(r);
+  if(queue.length===1)showRing();
+  try{if("Notification" in window&&Notification.permission==="granted"){var n=new Notification(r.label,{body:r.late?"錯過了 "+hm(r.at):hm(r.at),tag:r.id});n.onclick=function(){window.focus();n.close();};}}catch(e){}
+}
+function showRing(){
+  var r=queue[0];$("ring").classList.toggle("on",!!r);silence();
+  if(!r){document.title=title;warn();return;}
+  ringFrom=Date.now();lastPlay=0;$("r-time").textContent=r.timer?"00:00":hm(r.at);$("r-title").textContent=r.label;
+  $("r-sub").textContent=r.late?"這個時間沒有響到，可能是電腦睡眠或網頁關著":"";
+  $("r-snooze").hidden=!!r.timer||r.late;document.title="響鈴："+r.label;$("r-stop").focus();warn();
+}
+$("r-stop").onclick=function(){queue.shift();showRing();};
+$("r-snooze").onclick=function(){var r=queue.shift();if(r)S.snooze.push({id:r.id,label:r.label,sound:r.sound,at:Date.now()+5*60000});save();showRing();refresh();};
+$("ring").addEventListener("keydown",function(e){if(e.key==="Tab"&&!$("r-snooze").hidden){e.preventDefault();(document.activeElement===$("r-stop")?$("r-snooze"):$("r-stop")).focus();}else if(e.key==="Tab")e.preventDefault();});
+
+/* ---- 計時器 ---- */
+[1,3,5,10,15,30,60].forEach(function(m){var b=document.createElement("button");b.type="button";b.textContent=m+" 分";b.onclick=function(){$("t-h").value=Math.floor(m/60);$("t-m").value=m%60;$("t-s").value=0;};$("t-pre").appendChild(b);});
+["t-h","t-m","t-s"].forEach(function(i){var el=$(i);el.onfocus=function(){el.select();};el.oninput=function(){el.value=el.value.replace(/\D/g,"");};el.onkeydown=function(e){if(e.key==="Enter")$("t-go").click();};});
+$("t-sound").value=S.tsound;$("t-sound").onchange=function(){S.tsound=this.value;save();};
+function left(){return S.timer.end?Math.max(0,S.timer.end-Date.now()):S.timer.left;}
+function renderTimer(){
+  var t=S.timer;$("t-set").hidden=!!t;$("t-run").hidden=!t;$("t-reset").hidden=!t;$("t-go").textContent=!t?"開始":t.end?"暫停":"繼續";
+  if(!t)return;var s=Math.ceil(left()/1000),h=Math.floor(s/3600);
+  $("t-left").textContent=(h?h+":":"")+p2(Math.floor(s%3600/60))+":"+p2(s%60);$("t-bar").style.transform="scaleX("+left()/t.total+")";
+}
+$("t-go").onclick=function(){
+  var t=S.timer;
+  if(!t){var ms=((+$("t-h").value||0)*3600+(+$("t-m").value||0)*60+(+$("t-s").value||0))*1000;if(!ms){$("t-m").focus();return;}S.timer={total:ms,end:Date.now()+ms,left:ms};}
+  else if(t.end){t.left=left();t.end=0;}else t.end=Date.now()+t.left;
+  save();renderTimer();warn();
+};
+$("t-reset").onclick=function(){S.timer=null;save();renderTimer();warn();};
+
+/* ---- 碼表 ---- */
+function swMs(){return S.sw.acc+(S.sw.run?Date.now()-S.sw.run:0);}
+function fmt(ms){var c=Math.floor(ms/10),h=Math.floor(c/360000);return (h?h+":":"")+p2(Math.floor(c%360000/6000))+":"+p2(Math.floor(c%6000/100))+"."+p2(c%100);}
+function renderSw(){
+  var r=S.sw.run,l=S.sw.laps;$("s-go").textContent=r?"停止":swMs()?"繼續":"開始";$("s-lap").disabled=!r;$("s-reset").disabled=!!r||!swMs();$("s-time").textContent=fmt(swMs());
+  $("s-tab").hidden=!l.length;$("s-laps").innerHTML=l.map(function(t,i){return "<tr><td>"+(i+1)+"</td><td>"+fmt(t-(i?l[i-1]:0))+"</td><td>"+fmt(t)+"</td></tr>";}).reverse().join("");
+}
+$("s-go").onclick=function(){var s=S.sw;if(s.run){s.acc=swMs();s.run=0;}else s.run=Date.now();save();renderSw();raf();};
+$("s-lap").onclick=function(){if(S.sw.run){S.sw.laps.push(swMs());save();renderSw();}};
+$("s-reset").onclick=function(){S.sw={run:0,acc:0,laps:[]};save();renderSw();};
+var rid=0;function raf(){cancelAnimationFrame(rid);if(!S.sw.run||S.tab!=="sw")return;$("s-time").textContent=fmt(swMs());rid=requestAnimationFrame(raf);}
+
+/* ---- 時鐘 ---- */
+var tk="";for(var i=0;i<60;i++)tk+='<line x1="100" y1="10" x2="100" y2="'+(i%5?13:19)+'" stroke="'+(i%5?"#cbbda6":"#6f6455")+'" stroke-width="'+(i%5?1:2.4)+'" transform="rotate('+i*6+' 100 100)"/>';$("ticks").innerHTML=tk;
+var lastSec=-1,lastMin=-1;
+function rot(i,a){$(i).setAttribute("transform","rotate("+a+" 100 100)");}
+function drawClock(){
+  var d=new Date(),s=d.getSeconds(),m=d.getMinutes(),h=d.getHours();if(s===lastSec)return;lastSec=s;
+  $("now").textContent=p2(h)+":"+p2(m)+":"+p2(s);rot("sh",s*6);rot("mh",m*6+s/10);rot("hh",h%12*30+m/2);
+  if(m!==lastMin){lastMin=m;$("date").textContent=d.getFullYear()+" 年 "+(d.getMonth()+1)+" 月 "+d.getDate()+" 日 星期"+W[d.getDay()];if($("a-form").hidden&&!$("a-list").contains(document.activeElement))renderAlarms();nextText();}
+}
+
+/* ---- 每 0.2 秒檢查一次 ---- */
+function tick(){
+  var now=Date.now(),ch=false;
+  S.alarms.forEach(function(a){if(a.on&&a.next<=now){var r={id:a.id,label:a.label||"鬧鐘",sound:a.sound,at:a.next};if(a.days.length)a.next=nextAt(a,now);else{a.on=false;a.next=0;}ch=true;fire(r);}});
+  S.snooze.slice().forEach(function(z){if(z.at<=now){S.snooze.splice(S.snooze.indexOf(z),1);ch=true;fire(z);}});
+  if(S.timer&&S.timer.end&&S.timer.end<=now){var e=S.timer.end;S.timer=null;ch=true;fire({id:"timer",label:"時間到",sound:S.tsound,at:e,timer:true});}
+  if(ch){save();refresh();renderTimer();}
+  if(S.timer&&S.timer.end)renderTimer();
+  drawClock();
+  var r=queue[0];
+  if(r&&!r.late&&now-ringFrom<LATE&&now-lastPlay>=(SOUNDS[r.sound]||SOUNDS.bell)[2]){lastPlay=now;play(r.sound);}
+}
+/* 分頁在背景時一般計時會被瀏覽器放慢，改由 Worker 叫醒 */
+try{var w=new Worker(URL.createObjectURL(new Blob(["setInterval(function(){postMessage(0)},200)"],{type:"text/javascript"})));w.onmessage=tick;w.onerror=function(){setInterval(tick,200);};}catch(e){setInterval(tick,200);}
+document.addEventListener("visibilitychange",function(){if(!document.hidden){tick();raf();if($("wake").checked)lockScreen();}});
+window.addEventListener("storage",function(e){if(e.key===KEY){var t=S.tab;S=load();S.tab=t;refresh();renderTimer();renderSw();raf();}});
+
+/* ---- 螢幕保持亮著 ---- */
+var wl=null;if(!("wakeLock" in navigator))$("wake-l").hidden=true;
+function lockScreen(){navigator.wakeLock.request("screen").then(function(x){if($("wake").checked)wl=x;else x.release();},function(){$("wake").checked=false;});}
+$("wake").onchange=function(){if(this.checked)lockScreen();else if(wl){wl.release();wl=null;}};
+
+/* ---- 分頁 ---- */
+var T=["clock","alarm","timer","sw"];
+function show(t,f){if(T.indexOf(t)<0)t="clock";S.tab=t;T.forEach(function(x){var on=x===t;$("p-"+x).hidden=!on;$("tab-"+x).setAttribute("aria-selected",on);$("tab-"+x).tabIndex=on?0:-1;if(on&&f)$("tab-"+x).focus();});raf();}
+T.forEach(function(t,i){$("tab-"+t).onclick=function(){show(t);save();};$("tab-"+t).onkeydown=function(e){var d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?3:0;if(d){show(T[(i+d)%4],true);save();}};});
+show(S.tab);refresh();renderTimer();renderSw();tick();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(function(){});
+})();
+</script>
+</body>
+</html>
