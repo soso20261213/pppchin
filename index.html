@@ -29,7 +29,7 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 <style>.xm-version{text-align:center;color:#8c8070;font-size:11px;padding:10px 0 4px;font-family:system-ui,sans-serif;}</style>
 <title>嫻嫻沒事</title>
 <style>body{margin:0;padding:10px;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));background:#f6f2e8}</style>
-<meta name="app-version" content="v1.1">
+<meta name="app-version" content="v1.3">
 </head>
 <body>
 <div id="xian-gate" data-html2canvas-ignore="true">
@@ -643,16 +643,18 @@ root.addEventListener("click",function(e){
   }
 });
 var searchEl=document.getElementById("xm-search"),clearBtn=document.getElementById("xm-clear"),searchMsg=document.getElementById("xm-searchmsg");
-function clearSearch(){
-  searchEl.value="";clearBtn.style.display="none";
+/* 只還原畫面，不改寫輸入框：組字途中改寫 value 會打斷注音／倉頡輸入法 */
+function resetSearchView(){
+  clearBtn.style.display="none";
   searchMsg.textContent="";searchMsg.classList.remove("xm-on");
   root.querySelectorAll(".xm-dim,.xm-hit").forEach(function(el){el.classList.remove("xm-dim");el.classList.remove("xm-hit");});
   if(typeof cjSyncTopSearch==="function")cjSyncTopSearch("");
 }
+function clearSearch(){searchEl.value="";resetSearchView();}
 function applySearch(){
   var q=searchEl.value.trim().toLowerCase();
   clearBtn.style.display=q?"block":"none";
-  if(!q){clearSearch();return;}
+  if(!q){resetSearchView();return;}
   var hitIds={},hitCats={},n=0;
   ALL.forEach(function(it){
     if(it.name.toLowerCase().indexOf(q)>=0||(it.note&&it.note.toLowerCase().indexOf(q)>=0)||CATS[it.cat].name.indexOf(q)>=0||host(it.url).toLowerCase().indexOf(q)>=0){
@@ -673,7 +675,17 @@ function applySearch(){
   searchMsg.classList.add("xm-on");
 }
 clearBtn.addEventListener("click",function(){clearSearch();searchEl.focus();});
-searchEl.addEventListener("input",applySearch);
+/* 組字中（注音、倉頡字根）先不搜尋，選好字才搜；純英數照常即時搜尋（手機鍵盤打英文也算組字） */
+function xmBindImeSearch(el,run){
+  var composing=false;
+  el.addEventListener("compositionstart",function(){composing=true;});
+  el.addEventListener("compositionend",function(){composing=false;run();});
+  el.addEventListener("input",function(ev){
+    if((composing||ev.isComposing)&&!/^[\x20-\x7e]+$/.test(el.value))return;
+    run();
+  });
+}
+xmBindImeSearch(searchEl,applySearch);
 function xmTodayStr(){
   var d=new Date(),m=d.getMonth()+1,day=d.getDate();
   return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(day<10?"0":"")+day;
@@ -982,9 +994,8 @@ function cjBuildSection(){
     try{localStorage.setItem("xm-cj-open",cjOpen?"1":"0");}catch(e){}
     cjApplyOpen();
   });
-  document.getElementById("cj-search").addEventListener("input",function(ev){
-    cjQ=ev.target.value;cjRender();
-  });
+  var cjSearchEl=document.getElementById("cj-search");
+  xmBindImeSearch(cjSearchEl,function(){cjQ=cjSearchEl.value;cjRender();});
   document.getElementById("cj-cats").addEventListener("click",function(ev){
     var b=ev.target.closest&&ev.target.closest("[data-cj-cat]");
     if(!b)return;
@@ -1157,7 +1168,7 @@ if(location.hash==="#cangjie"||location.hash==="#xm-cangjie")setTimeout(cjScroll
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
-<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v1.2</div>
+<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v1.3</div>
 <style>@media print{#app-ver-pill{display:none!important}}</style>
 </body>
 </html>
