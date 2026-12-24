@@ -29,7 +29,7 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 <style>.xm-version{text-align:center;color:#8c8070;font-size:11px;padding:10px 0 4px;font-family:system-ui,sans-serif;}</style>
 <title>嫻嫻沒事</title>
 <style>body{margin:0;padding:10px;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));background:#f6f2e8}</style>
-<meta name="app-version" content="v1.13">
+<meta name="app-version" content="v1.14">
 </head>
 <body>
 <div id="xian-gate" data-html2canvas-ignore="true">
@@ -437,6 +437,9 @@ var CATS=[
 ["IG","https://www.instagram.com/"],
 ["threads","https://www.threads.net/web/"],
 ["三狗脆","https://www.threads.com/@rouwan_yellow_soso"],
+["米克師脆","https://www.threads.com/@spedmix2025/post/DhSoaY3mFRC","米克師 threads 脆 spedmix"],
+["米克師IG","https://www.instagram.com/spedmix2025/","米克師 instagram spedmix"],
+["LINE貼圖","https://creator.line.me/my/F38pllANGy6sYDu9/sticker/?status=all&query=&page=1","LINE 貼圖 原創市集 creator 米克師"],
 ["Dcard","https://www.dcard.tw/f/teacher?tab=latest"],
 ["FB紀錄","https://www.facebook.com/wii687657/allactivity?privacy_source=activity_log_top_menu&entry_point=www_top_menu_button"],
 ["朱官","https://chu2019.com/"],
@@ -485,7 +488,8 @@ var CATS=[
 ["收貨地址","https://work.1688.com/?spm=a261p.2203641.recentmenu.dreceivea.72ce2abeU3MbFX&_path_=buyer2017Base/2017buyerbase_trade/receiveAddresses","收貨 地址 1688 阿里"],
 ["淘購物車","https://world.taobao.com/?spm=1.7156474.0.0.xZ5G2V","淘寶 購物車 taobao"],
 ["賣貨便","https://myship.7-11.com.tw/Home"],
-["矮房子","https://ilan-admin.littlehouse.shop/"]
+["矮房子","https://ilan-admin.littlehouse.shop/"],
+["靜岡煎茶","https://www.momoshop.com.tw/product/14174198","靜岡 靜崗 煎茶 茶葉 日本茶 momo"]
 ]},
 {name:"曆法醫療",color:"#bde4fb",bg:"#5aa9e6",head:"#93cdf2",links:[
 ["雷達回波","https://www.cwa.gov.tw/V8/C/W/OBS_Radar.html","雷達回撥"],
@@ -553,6 +557,18 @@ if(!xmMigrated){
   saveIds("xm-pins",pins);save("xm-open",openCats);
   try{localStorage.setItem("xm-v","2");}catch(e){}
 }
+/* 新連結預設加星：每台裝置只做一次，之後手動取消不會再被加回 */
+(function(){
+  try{
+    if(localStorage.getItem("xm-seed-v1.14")==="1")return;
+    ["米克師脆","米克師IG","LINE貼圖","靜岡煎茶"].forEach(function(n){
+      var it=ALL.filter(function(x){return x.name===n;})[0];
+      if(it&&pins.indexOf(it.id)<0)pins.push(it.id);
+    });
+    saveIds("xm-pins",pins);
+    localStorage.setItem("xm-seed-v1.14","1");
+  }catch(e){}
+})();
 
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
 function host(u){try{return new URL(u).hostname;}catch(e){return "";}}
@@ -1153,7 +1169,7 @@ if(location.hash==="#cangjie"||location.hash==="#xm-cangjie")setTimeout(cjScroll
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
-<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v1.13</div>
+<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v1.14</div>
 <style>@media print{#app-ver-pill{display:none!important}}</style>
 </body>
 </html>
