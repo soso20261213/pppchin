@@ -153,23 +153,14 @@ function xianSha256(input){
 @media print{#xm-root .xm-export-btns,#xm-root .xm-expbtn{display:none!important}}
 #xm-root .xm-searchmsg{display:none;font-size:13.5px;color:#b4432a;font-weight:700;margin:2px 4px 6px}
 #xm-root .xm-searchmsg.xm-on{display:block}
-#xm-root .xm-appbar{display:flex;flex-wrap:nowrap;gap:8px;margin:4px 0 12px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0}
+#xm-root .xm-appbar{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:10px;margin:4px 0 12px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:4px 2px}
 #xm-root .xm-appbar::-webkit-scrollbar{display:none}
 #xm-root .xm-appbtn{flex:1 1 0;min-width:0;max-width:155px;min-height:38px;display:flex;align-items:center;justify-content:center;padding:6px 14px;background:#BCE4C4;border:1px solid #84B78E;border-radius:999px;color:#203624;font-size:clamp(12.5px,1.2vw,14px);font-weight:700;letter-spacing:.5px;white-space:nowrap;text-decoration:none;box-shadow:0 1px 3px rgba(80,66,48,.06);transition:transform .12s ease,filter .15s ease}
-#xm-root .xm-appbtn:nth-child(1){background:#BCE4C4;border-color:#84B78E;color:#203624}
-#xm-root .xm-appbtn:nth-child(2){background:#FBE19C;border-color:#D1B263;color:#3D2F13}
-#xm-root .xm-appbtn:nth-child(3){background:#D5C2ED;border-color:#A68ECA;color:#302342}
-#xm-root .xm-appbtn:nth-child(4){background:#B4D7F4;border-color:#7BA8CE;color:#1D3347}
-#xm-root .xm-appbtn:nth-child(5){background:#FABAC6;border-color:#CE8A96;color:#432026}
-#xm-root .xm-appbtn:nth-child(6){background:#FAC8A3;border-color:#CE966E;color:#422614}
-#xm-root .xm-appbtn:nth-child(7){background:#EED492;border-color:#C3A65E;color:#3C2F13}
-#xm-root .xm-appbtn:nth-child(8){background:#F7C6C2;border-color:#C9847E;color:#421F1D}
-#xm-root .xm-appbtn:nth-child(9){background:#FFD1A1;border-color:#D99B62;color:#4A2710}
-#xm-root .xm-appbtn:nth-child(10){background:#D9E8D6;border-color:#98B892;color:#2F5233}
-#xm-root .xm-appbtn:nth-child(11){background:#CFE9E2;border-color:#7FB8A8;color:#1D3D35}
-#xm-root .xm-appbtn:hover{filter:brightness(0.95);transform:translateY(-1px)}
-#xm-root .xm-appbtn:active{transform:translateY(0);filter:brightness(0.91)}
-@media (max-width:640px){#xm-root .xm-appbar{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:6px;padding:2px 0 4px}#xm-root .xm-appbtn{flex:0 0 auto;min-width:80px;max-width:none;min-height:38px;padding:6px 14px;font-size:14px;letter-spacing:.5px}}
+#xm-root .xm-appbtn.xm-appico{flex:0 0 auto;width:48px;height:48px;min-width:48px;max-width:48px;min-height:48px;padding:0;border:0;border-radius:12px;background:transparent;overflow:hidden;box-shadow:0 2px 6px rgba(40,32,20,.16)}
+#xm-root .xm-appbtn.xm-appico img{width:100%;height:100%;display:block;object-fit:cover;border-radius:12px}
+#xm-root .xm-appbtn:hover{filter:brightness(0.95);transform:translateY(-2px)}
+#xm-root .xm-appbtn:active{transform:translateY(0) scale(0.95);filter:brightness(0.91)}
+@media (max-width:640px){#xm-root .xm-appbar{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:9px;padding:4px 2px 6px}#xm-root .xm-appbtn.xm-appico{width:44px;height:44px;min-width:44px;max-width:44px;min-height:44px;border-radius:11px}#xm-root .xm-appbtn.xm-appico img{border-radius:11px}}
 #xm-root .xm-secname{font-size:14.5px;font-weight:800;letter-spacing:1px}
 #xm-root .xm-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--xm-line);border-radius:12px;background:var(--xm-tray);margin-bottom:14px;padding:4px;box-shadow:0 1px 4px rgba(80,66,48,.05)}
 #xm-root table.xm-cols{border-collapse:separate;border-spacing:3px 3px;table-layout:fixed;width:100%;min-width:1232px;background:transparent}
@@ -633,11 +624,26 @@ function renderSections(){
   sectionsEl.innerHTML=h+'</table>';
   xmFitNames();
 }
+var XM_APP_ICONS={
+  "https://soso20261213.github.io/pppchin5/":"https://soso20261213.github.io/pppchin5/icons/icon-v7-192.svg",
+  "https://soso20261213.github.io/pppchin2/":"https://soso20261213.github.io/pppchin2/icon.svg",
+  "https://soso20261213.github.io/pppchin1/":"https://soso20261213.github.io/pppchin1/icons/icon-v3-192.svg",
+  "https://soso20261213.github.io/pppchin3/":"https://soso20261213.github.io/pppchin3/icons/icon-v1.svg",
+  "https://soso20261213.github.io/pppchin4/":"https://soso20261213.github.io/pppchin4/icons/icon-v2.svg",
+  "https://soso20261213.github.io/pppchin22/":"https://soso20261213.github.io/pppchin22/icon-192-v53.png",
+  "https://soso20261213.github.io/pppchin6/":"https://soso20261213.github.io/pppchin6/icon.svg",
+  "https://soso20261213.github.io/pppchin7/":"https://soso20261213.github.io/pppchin7/icons/icon.png?v=30",
+  "https://soso20261213.github.io/pppchin8/":"https://soso20261213.github.io/pppchin8/icons/icon.png?v=4.29",
+  "https://soso20261213.github.io/pppchin9/":"https://soso20261213.github.io/pppchin9/icons/icon.png?v=1.0",
+  "https://soso20261213.github.io/pppchin11/":"https://soso20261213.github.io/pppchin11/icon-192-v6.png",
+  "https://soso20261213.github.io/pppchin12/":"https://soso20261213.github.io/pppchin12/icon-192-v1.png"
+};
 function renderAppBar(){
   var bar=document.getElementById("xm-appbar");
   if(!bar||!CATS[0]||!CATS[0].links)return;
   bar.innerHTML=CATS[0].links.map(function(l){
-    var btnLabel=l[3]||l[0];
+    var btnLabel=l[3]||l[0],ic=XM_APP_ICONS[l[1]];
+    if(ic)return '<a class="xm-appbtn xm-appico" href="'+esc(l[1])+'" target="_blank" rel="noopener" title="'+esc(btnLabel)+'" aria-label="'+esc(btnLabel)+'"><img src="'+esc(ic)+'" alt="'+esc(btnLabel)+'" loading="lazy"></a>';
     return '<a class="xm-appbtn" href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(btnLabel)+'</a>';
   }).join("");
 }
