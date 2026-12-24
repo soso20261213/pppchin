@@ -29,7 +29,7 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 <style>.xm-version{text-align:center;color:#8c8070;font-size:11px;padding:10px 0 4px;font-family:system-ui,sans-serif;}</style>
 <title>嫻嫻沒事</title>
 <style>body{margin:0;padding:10px;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));background:#f6f2e8}</style>
-<meta name="app-version" content="v1.14">
+<meta name="app-version" content="v1.15">
 </head>
 <body>
 <div id="xian-gate" data-html2canvas-ignore="true">
@@ -142,7 +142,14 @@ function xianSha256(input){
 #xm-root .xm-clockbtn{display:inline-flex;align-items:center;text-decoration:none}
 #xm-root .xm-expbtn:hover{background:#e3d8c3;border-color:#c0ae92}
 #xm-root .xm-expbtn:active{background:#d9ccb4}
-@media (max-width:640px){#xm-root .xm-searchrow{flex-wrap:wrap}#xm-root .xm-search{flex:1 1 180px}#xm-root .xm-export-btns{margin-left:auto}#xm-root .xm-expbtn{height:34px;padding:0 12px;font-size:12px}}
+@media (max-width:640px){#xm-root .xm-searchrow{flex-wrap:nowrap;gap:6px}#xm-root .xm-search{flex:1 1 0;padding:0 12px}#xm-root .xm-clear{padding:0 10px;font-size:13px}#xm-root .xm-expbtn{height:34px;padding:0 12px;font-size:12px}}
+#xm-root .xm-savewrap{position:relative}
+#xm-root .xm-savemenu{position:absolute;top:calc(100% + 6px);right:0;z-index:60;width:236px;padding:6px;background:#fffdf8;border:1px solid #dfd6c6;border-radius:12px;box-shadow:0 6px 20px rgba(61,53,45,.18)}
+#xm-root .xm-savemenu[hidden]{display:none}
+#xm-root .xm-saveopt{display:block;width:100%;min-height:44px;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:#3d352d;text-align:left;font-family:inherit;cursor:pointer}
+#xm-root .xm-saveopt b{display:block;font-size:14px}
+#xm-root .xm-saveopt span{display:block;margin-top:2px;font-size:12px;color:#6b6052}
+#xm-root .xm-saveopt:hover,#xm-root .xm-saveopt:focus-visible{background:#eee5d6}
 @media print{#xm-root .xm-export-btns,#xm-root .xm-expbtn{display:none!important}}
 #xm-root .xm-searchmsg{display:none;font-size:13.5px;color:#b4432a;font-weight:700;margin:2px 4px 6px}
 #xm-root .xm-searchmsg.xm-on{display:block}
@@ -294,8 +301,13 @@ function xianSha256(input){
     <button class="xm-clear" id="xm-clear" type="button">清除</button>
     <div class="xm-export-btns">
       <a class="xm-expbtn xm-clockbtn" href="https://soso20261213.github.io/pppchin/clock/" target="_blank" rel="noopener" title="時鐘、鬧鐘、計時器、碼表">鬧鐘</a>
-      <button class="xm-expbtn" id="xm-save-html" type="button" title="下載目前完整離線網頁 (.html)">存網頁</button>
-      <button class="xm-expbtn" id="xm-save-list" type="button" title="下載 14 欄所有連結與收藏狀態 (.txt)">存清單</button>
+      <div class="xm-savewrap" id="xm-savewrap">
+        <button class="xm-expbtn" id="xm-save-btn" type="button" aria-expanded="false" aria-controls="xm-savemenu" title="選擇存檔方式">存檔</button>
+        <div class="xm-savemenu" id="xm-savemenu" hidden>
+          <button class="xm-saveopt" id="xm-save-html" type="button"><b>存網頁</b><span>整個網頁，沒網路也能開（.html）</span></button>
+          <button class="xm-saveopt" id="xm-save-list" type="button"><b>存清單</b><span>所有連結和收藏的文字檔（.txt）</span></button>
+        </div>
+      </div>
     </div>
   </div>
   <p class="xm-searchmsg" id="xm-searchmsg" role="status"></p>
@@ -761,8 +773,13 @@ function xmExportList(){
 }
 var saveHtmlBtn=document.getElementById("xm-save-html");
 var saveListBtn=document.getElementById("xm-save-list");
-if(saveHtmlBtn)saveHtmlBtn.addEventListener("click",xmExportHtml);
-if(saveListBtn)saveListBtn.addEventListener("click",xmExportList);
+var saveBtn=document.getElementById("xm-save-btn"),saveMenu=document.getElementById("xm-savemenu"),saveWrap=document.getElementById("xm-savewrap");
+function xmSaveMenu(open){saveMenu.hidden=!open;saveBtn.setAttribute("aria-expanded",open?"true":"false");}
+saveBtn.addEventListener("click",function(){xmSaveMenu(saveMenu.hidden);});
+saveHtmlBtn.addEventListener("click",function(){xmSaveMenu(false);xmExportHtml();});
+saveListBtn.addEventListener("click",function(){xmSaveMenu(false);xmExportList();});
+document.addEventListener("click",function(e){if(!saveMenu.hidden&&!saveWrap.contains(e.target))xmSaveMenu(false);});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!saveMenu.hidden){xmSaveMenu(false);saveBtn.focus();}});
 var CJ_DATA = [
   {g:"難碼X",c:"臼",k:"HX",z:"竹難",n:"經典難字字根（兒、舅、鼠共用）"},
   {g:"難碼X",c:"兒",k:"HXU",z:"竹難山",n:"臼＋儿（倪=OHXU）"},
@@ -1169,7 +1186,7 @@ if(location.hash==="#cangjie"||location.hash==="#xm-cangjie")setTimeout(cjScroll
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
-<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v1.14</div>
+<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v1.15</div>
 <style>@media print{#app-ver-pill{display:none!important}}</style>
 </body>
 </html>
