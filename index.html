@@ -22,14 +22,14 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#f6f2e8">
-<meta name="version" content="standalone69">
+<meta name="version" content="standalone70">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v2.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v2.svg">
 <style>.xm-version{text-align:center;color:#8c8070;font-size:11px;padding:10px 0 4px;font-family:system-ui,sans-serif;}</style>
 <title>嫻嫻沒事</title>
 <style>body{margin:0;padding:10px;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));background:#f6f2e8}</style>
-<meta name="app-version" content="v1.16">
+<meta name="app-version" content="v1.17">
 </head>
 <body>
 <div id="xian-gate" data-html2canvas-ignore="true">
@@ -166,6 +166,7 @@ function xianSha256(input){
 #xm-root .xm-appbtn:nth-child(8){background:#F7C6C2;border-color:#C9847E;color:#421F1D}
 #xm-root .xm-appbtn:nth-child(9){background:#FFD1A1;border-color:#D99B62;color:#4A2710}
 #xm-root .xm-appbtn:nth-child(10){background:#D9E8D6;border-color:#98B892;color:#2F5233}
+#xm-root .xm-appbtn:nth-child(11){background:#CFE9E2;border-color:#7FB8A8;color:#1D3D35}
 #xm-root .xm-appbtn:hover{filter:brightness(0.95);transform:translateY(-1px)}
 #xm-root .xm-appbtn:active{transform:translateY(0);filter:brightness(0.91)}
 @media (max-width:640px){#xm-root .xm-appbar{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:6px;padding:2px 0 4px}#xm-root .xm-appbtn{flex:0 0 auto;min-width:80px;max-width:none;min-height:38px;padding:6px 14px;font-size:14px;letter-spacing:.5px}}
@@ -322,6 +323,7 @@ function xianSha256(input){
     <a class="xm-appbtn" href="https://soso20261213.github.io/pppchin7/" target="_blank" rel="noopener">丸股票</a>
     <a class="xm-appbtn" href="https://soso20261213.github.io/pppchin8/" target="_blank" rel="noopener">SO里</a>
     <a class="xm-appbtn" href="https://soso20261213.github.io/pppchin9/" target="_blank" rel="noopener">丸烘培</a>
+    <a class="xm-appbtn" href="https://soso20261213.github.io/pppchin11/" target="_blank" rel="noopener">朱三丸記</a>
   </nav>
   <div class="xm-tablewrap" id="xm-sections"></div>
   <section id="xm-cangjie" aria-label="倉頡常用難字資料表"></section>
@@ -342,7 +344,8 @@ var CATS=[
 ["數字易經","https://soso20261213.github.io/pppchin6/","易經 易經問卦 生命密碼 心易問卦 八星磁場"],
 ["丸股票","https://soso20261213.github.io/pppchin7/","現股 股票 投資 除權息 股利 損益"],
 ["SO里","https://soso20261213.github.io/pppchin8/","SO里 有購好丸 阿里 阿里貿易 海快 集運 積材 交易明細 朱二"],
-["丸烘培","https://soso20261213.github.io/pppchin9/","丸烘培 烘焙 備料 抹醬 胖貝 小貝 磅蛋糕 費南雪 溫濕度"]
+["丸烘培","https://soso20261213.github.io/pppchin9/","丸烘培 烘焙 備料 抹醬 胖貝 小貝 磅蛋糕 費南雪 溫濕度"],
+["朱三丸記","https://soso20261213.github.io/pppchin11/","朱三丸記 記帳 語音記帳 記事 月曆 天氣"]
 ]},
 {name:"影音娛樂",color:"#ffedae",bg:"#ecc95e",head:"#f7de90",links:[
 ["youtube","https://www.youtube.com/"],
@@ -1184,11 +1187,11 @@ cjBuildSection();
 if(location.hash==="#cangjie"||location.hash==="#xm-cangjie")setTimeout(cjScrollTo,150);
 })();
 </script>
-<div class="xm-version">standalone69</div>
+<div class="xm-version">standalone70</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
-<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v1.16</div>
+<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v1.17</div>
 <style>@media print{#app-ver-pill{display:none!important}}</style>
 </body>
 </html>
