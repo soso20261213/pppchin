@@ -21,11 +21,11 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#b4432a">
-<meta name="app-version" content="v2.0">
+<meta name="app-version" content="v2.1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
-<title>台指夜盤即時</title>
+<title>台指夜盤・美股即時</title>
 <style>
 *{box-sizing:border-box}
 :root{
@@ -40,7 +40,7 @@ body.dark{
 }
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;font-size:16px;line-height:1.4;-webkit-text-size-adjust:100%}
 button,a{font:inherit;color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:10px 12px calc(52px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px}
+.wrap{max-width:1100px;margin:0 auto;padding:10px 12px calc(52px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px}
 
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:0 2px 10px rgba(64,49,28,.06)}
 .brand{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
@@ -57,13 +57,28 @@ button,a{font:inherit;color:inherit}
 .tool-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:38px;padding:5px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:800;text-decoration:none;cursor:pointer;white-space:nowrap}
 .tool-btn:hover{filter:brightness(.95)}
 
-.quote-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 2px 10px rgba(64,49,28,.06);display:flex;flex-direction:column;gap:12px}
+.ticker-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+@media(max-width:900px){.ticker-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:460px){.ticker-grid{grid-template-columns:repeat(2,1fr)}}
+.tk-card{display:flex;flex-direction:column;gap:3px;text-align:left;padding:9px 11px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 2px 8px rgba(64,49,28,.05);transition:border-color .15s ease,transform .1s ease,background-color .2s ease}
+.tk-card:hover{filter:brightness(.97)}
+.tk-card:active{transform:scale(.98)}
+.tk-card.on{border-color:var(--accent);box-shadow:0 0 0 2px rgba(180,67,42,.22),0 3px 10px rgba(180,67,42,.12);background:var(--card)}
+.tk-head{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.tk-name{font-size:14px;font-weight:900;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-tag{font-size:11px;font-weight:800;padding:1px 6px;border-radius:999px;background:var(--tray);color:var(--sub);white-space:nowrap}
+.tk-card.on .tk-tag{background:var(--accent);color:#fff}
+.tk-price{font-size:19px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.15;color:var(--ink)}
+.tk-chg{font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.quote-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 16px;box-shadow:0 2px 10px rgba(64,49,28,.06);display:flex;flex-direction:column;gap:11px}
 .quote-main{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.price-block{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.price-now{font-size:clamp(38px,7vw,54px);font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1;transition:background-color .25s ease;padding:2px 6px;border-radius:10px}
+.price-block{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.active-name{font-size:20px;font-weight:900;color:var(--ink);margin-right:2px}
+.price-now{font-size:clamp(34px,6.4vw,50px);font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1;transition:background-color .25s ease;padding:2px 6px;border-radius:10px}
 .price-now.flash-up{background:var(--up-bg)}
 .price-now.flash-down{background:var(--down-bg)}
-.price-chg{font-size:clamp(20px,3.6vw,26px);font-weight:900;font-variant-numeric:tabular-nums;padding:4px 10px;border-radius:10px}
+.price-chg{font-size:clamp(18px,3.2vw,24px);font-weight:900;font-variant-numeric:tabular-nums;padding:4px 10px;border-radius:10px}
 .is-up{color:var(--up)}
 .is-down{color:var(--down)}
 .is-flat{color:var(--flat)}
@@ -71,22 +86,22 @@ button,a{font:inherit;color:inherit}
 .price-chg.is-down{background:var(--down-bg)}
 .price-chg.is-flat{background:var(--tray)}
 
-.quote-meta{display:flex;flex-direction:column;align-items:flex-end;gap:3px;font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}
+.quote-meta{display:flex;flex-direction:column;align-items:flex-end;gap:3px;font-size:13.5px;color:var(--sub);font-variant-numeric:tabular-nums}
 .quote-meta b{color:var(--ink)}
-@media(max-width:600px){.quote-meta{align-items:flex-start}}
+@media(max-width:640px){.quote-meta{align-items:flex-start}}
 
 .stats-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
 @media(max-width:760px){.stats-grid{grid-template-columns:repeat(3,1fr)}}
 .stat-box{background:var(--tray);border:1px solid var(--line);border-radius:11px;padding:7px 10px;display:flex;flex-direction:column;gap:2px}
 .stat-lbl{font-size:12.5px;font-weight:700;color:var(--sub)}
-.stat-val{font-size:17px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--ink)}
+.stat-val{font-size:16.5px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--ink)}
 .stat-val.is-up{color:var(--up)}
 .stat-val.is-down{color:var(--down)}
 
 .chart-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 2px 10px rgba(64,49,28,.06);display:flex;flex-direction:column;gap:8px}
 .chart-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .mode-group{display:flex;gap:6px;flex-wrap:wrap}
-.mode-btn{min-height:38px;padding:5px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:800;cursor:pointer}
+.mode-btn{min-height:36px;padding:4px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:800;cursor:pointer}
 .mode-btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13.5px;font-weight:700;color:var(--sub)}
 .lg-item{display:inline-flex;align-items:center;gap:5px}
@@ -98,7 +113,7 @@ button,a{font:inherit;color:inherit}
 .inspect-bar .is-up{color:var(--up)}
 .inspect-bar .is-down{color:var(--down)}
 
-.canvas-wrap{position:relative;width:100%;height:clamp(340px,54dvh,540px);border-radius:12px;border:1px solid var(--line);overflow:hidden;background:var(--card);touch-action:pan-y}
+.canvas-wrap{position:relative;width:100%;height:clamp(330px,50dvh,520px);border-radius:12px;border:1px solid var(--line);overflow:hidden;background:var(--card);touch-action:pan-y}
 .canvas-wrap canvas{display:block;width:100%;height:100%;cursor:crosshair}
 .chart-status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:var(--sub);background:var(--card);z-index:2;padding:16px;text-align:center}
 .chart-status.hide{display:none}
@@ -109,7 +124,7 @@ button,a{font:inherit;color:inherit}
 <body>
 <div id="xian-gate" data-html2canvas-ignore="true">
   <form class="xian-gate-card" id="xian-gate-form" autocomplete="off">
-    <h1>台指夜盤即時</h1>
+    <h1>台指夜盤・美股即時</h1>
     <p>輸入一次，這台裝置會記住</p>
     <input id="xian-gate-input" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="密碼" placeholder="密碼">
     <button type="submit">進入</button>
@@ -174,8 +189,8 @@ button,a{font:inherit;color:inherit}
   <header class="topbar">
     <div class="brand">
       <img src="icon.svg" alt="台指夜盤">
-      <h1>台指夜盤即時</h1>
-      <span class="ver">v2.0</span>
+      <h1>台指夜盤・美股即時</h1>
+      <span class="ver">v2.1</span>
       <span class="session-pill" id="sessionPill"><span class="live-dot"></span><span id="sessionText">連線中…</span></span>
     </div>
     <div class="top-tools">
@@ -185,9 +200,12 @@ button,a{font:inherit;color:inherit}
     </div>
   </header>
 
-  <section class="quote-card" aria-label="台指期即時報價">
+  <nav class="ticker-grid" id="tickerGrid" aria-label="台指夜盤與美股即時報價列"></nav>
+
+  <section class="quote-card" aria-label="即時報價明細">
     <div class="quote-main">
       <div class="price-block">
+        <span class="active-name" id="activeName">台指夜盤</span>
         <div class="price-now is-flat" id="priceNow">-----</div>
         <div class="price-chg is-flat" id="priceChg">-- (--%)</div>
       </div>
@@ -202,12 +220,12 @@ button,a{font:inherit;color:inherit}
       <div class="stat-box"><span class="stat-lbl">最高</span><span class="stat-val" id="stHigh">--</span></div>
       <div class="stat-box"><span class="stat-lbl">最低</span><span class="stat-val" id="stLow">--</span></div>
       <div class="stat-box"><span class="stat-lbl">昨收參考</span><span class="stat-val" id="stPrev">--</span></div>
-      <div class="stat-box"><span class="stat-lbl">成交口數</span><span class="stat-val" id="stVol">--</span></div>
-      <div class="stat-box"><span class="stat-lbl">委買 / 委賣</span><span class="stat-val" id="stBidAsk">-- / --</span></div>
+      <div class="stat-box"><span class="stat-lbl" id="lblVol">成交口數</span><span class="stat-val" id="stVol">--</span></div>
+      <div class="stat-box"><span class="stat-lbl" id="lblExtra">委買 / 委賣</span><span class="stat-val" id="stExtra">-- / --</span></div>
     </div>
   </section>
 
-  <section class="chart-card" aria-label="台指夜盤即時走勢圖">
+  <section class="chart-card" aria-label="即時走勢圖">
     <div class="chart-head">
       <div class="mode-group" id="modeGroup" role="tablist">
         <button type="button" class="mode-btn on" data-mode="intraday">即時分時</button>
@@ -231,7 +249,7 @@ button,a{font:inherit;color:inherit}
     </div>
 
     <div class="foot-note">
-      <span id="feedInfo">資料來源：鉅亨網期貨即時行情（無延遲・每 2 秒自動跳動）</span>
+      <span id="feedInfo">資料來源：鉅亨網即時行情（無延遲・每 2 秒自動同步台指夜盤＋美股）</span>
       <span id="syncInfo">同步中…</span>
     </div>
   </section>
@@ -240,10 +258,22 @@ button,a{font:inherit;color:inherit}
 <script>
 (function(){
   "use strict";
-  var SYMBOL = "TWF:TXF:FUTURES";
-  var QUOTE_URL = "https://ws.api.cnyes.com/ws/api/v1/quote/quotes/" + SYMBOL + "?column=B,D";
+  var ITEMS = [
+    { id: "TWF:TXF:FUTURES", name: "台指夜盤", full: "台指期近月（TXF）", tag: "TXF", digits: 0, market: "tw", volLbl: "成交口數" },
+    { id: "GI:DJI:INDEX",    name: "道瓊",     full: "道瓊工業指數（DJI）", tag: "美股", digits: 2, market: "us", volLbl: "成交量" },
+    { id: "GI:IXIC:INDEX",   name: "那斯達克", full: "那斯達克綜合（IXIC）", tag: "美股", digits: 2, market: "us", volLbl: "成交量" },
+    { id: "GI:INX:INDEX",    name: "標普500",  full: "標普 500 指數（SPX）", tag: "美股", digits: 2, market: "us", volLbl: "成交量" },
+    { id: "GI:SOX:INDEX",    name: "費城半導體", full: "費城半導體指數（SOX）", tag: "美股", digits: 2, market: "us", volLbl: "成交量" },
+    { id: "USS:TSM:STOCK",   name: "台積電ADR", full: "台積電 ADR（TSM）", tag: "ADR",  digits: 2, market: "us", volLbl: "成交股數" }
+  ];
+  var ITEM_MAP = {};
+  ITEMS.forEach(function(it) { ITEM_MAP[it.id] = it; });
+
+  var BATCH_QUOTE_URL = "https://ws.api.cnyes.com/ws/api/v1/quote/quotes/" +
+    ITEMS.map(function(it) { return it.id; }).join(",") + "?column=B,D";
   var STORE_KEY = "xian-txf-v2-prefs";
 
+  // 一進去永遠先打開「台指夜盤」；僅記憶看盤模式與深淺色
   var prefs = { mode: "intraday", theme: "light" };
   try {
     var saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
@@ -254,23 +284,45 @@ button,a{font:inherit;color:inherit}
   } catch (e) {}
 
   var state = {
-    quote: null,
-    lastPrice: null,
-    sessions: [],
+    activeId: ITEMS[0].id,
+    quotes: {},
+    lastPrices: {},
+    sessionsById: {},
     bars: [],
+    hasVwap: false,
     hoverIdx: -1,
     isLive: false,
-    liveKind: "closed",
-    lastQuoteAt: 0,
-    lastChartAt: 0,
     quoteTimer: null,
     chartTimer: null,
     quoteBusy: false,
-    chartBusy: false
+    chartBusy: false,
+    chartReqSeq: 0
   };
+
+  function activeItem() {
+    return ITEM_MAP[state.activeId] || ITEMS[0];
+  }
 
   function savePrefs() {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(prefs)); } catch (e) {}
+  }
+
+  function buildTickerGrid() {
+    var grid = document.getElementById("tickerGrid");
+    if (!grid) return;
+    grid.innerHTML = ITEMS.map(function(it) {
+      return '<button type="button" class="tk-card' + (it.id === state.activeId ? ' on' : '') + '" data-sym="' + it.id + '">' +
+        '<div class="tk-head"><span class="tk-name">' + it.name + '</span><span class="tk-tag">' + it.tag + '</span></div>' +
+        '<div class="tk-price is-flat" data-price>--</div>' +
+        '<div class="tk-chg is-flat" data-chg>-- (--%)</div>' +
+      '</button>';
+    }).join("");
+  }
+
+  function syncTickerActive() {
+    document.querySelectorAll("#tickerGrid .tk-card").forEach(function(c) {
+      c.classList.toggle("on", c.getAttribute("data-sym") === state.activeId);
+    });
   }
 
   function applyTheme() {
@@ -285,21 +337,48 @@ button,a{font:inherit;color:inherit}
     document.querySelectorAll("#modeGroup .mode-btn").forEach(function(b) {
       b.classList.toggle("on", b.getAttribute("data-mode") === prefs.mode);
     });
+    updateLegend();
+  }
+
+  function updateLegend() {
     var isDaily = prefs.mode === "D";
     var lgVwap = document.getElementById("lgVwap");
     var lgPrev = document.getElementById("lgPrev");
-    if (lgVwap) lgVwap.innerHTML = isDaily
-      ? '<i class="lg-dot" style="background:var(--vwap)"></i>MA5 / <i class="lg-dot" style="background:#3b82f6"></i>MA20'
-      : '<i class="lg-dot" style="background:var(--vwap)"></i>均價線';
+    if (lgVwap) {
+      if (isDaily) {
+        lgVwap.style.display = "inline-flex";
+        lgVwap.innerHTML = '<i class="lg-dot" style="background:var(--vwap)"></i>MA5 / <i class="lg-dot" style="background:#3b82f6"></i>MA20';
+      } else if (state.hasVwap) {
+        lgVwap.style.display = "inline-flex";
+        lgVwap.innerHTML = '<i class="lg-dot" style="background:var(--vwap)"></i>均價線';
+      } else {
+        lgVwap.style.display = "none";
+      }
+    }
     if (lgPrev) lgPrev.style.display = isDaily ? "none" : "inline-flex";
   }
 
   function fmtNum(n, digits) {
     if (n == null || !isFinite(n)) return "--";
+    var d = digits || 0;
     return Number(n).toLocaleString("en-US", {
-      minimumFractionDigits: digits || 0,
-      maximumFractionDigits: digits || 0
+      minimumFractionDigits: d,
+      maximumFractionDigits: d
     });
+  }
+
+  function fmtVol(v) {
+    if (v == null || !isFinite(v) || v <= 0) return "--";
+    if (v >= 1e8) return (v / 1e8).toFixed(2) + "億";
+    if (v >= 1e5) return (v / 1e4).toFixed(1) + "萬";
+    return fmtNum(Math.round(v), 0);
+  }
+
+  function fmtAxisPrice(p, digits) {
+    if (!isFinite(p)) return "";
+    if (digits === 0 || Math.abs(p) >= 5000) return fmtNum(Math.round(p), 0);
+    if (Math.abs(p) >= 1000) return fmtNum(p, 1);
+    return fmtNum(p, 2);
   }
 
   function fmtTaipei(tsSec, mode) {
@@ -335,15 +414,28 @@ button,a{font:inherit;color:inherit}
     return "is-flat";
   }
 
+  function isAnySessionLive() {
+    var nowSec = Math.floor(Date.now() / 1000);
+    var keys = Object.keys(state.sessionsById);
+    for (var k = 0; k < keys.length; k++) {
+      var list = state.sessionsById[keys[k]] || [];
+      for (var i = 0; i < list.length; i++) {
+        if (Array.isArray(list[i]) && list[i].length >= 2 && nowSec >= list[i][0] && nowSec <= list[i][1]) return true;
+      }
+    }
+    return false;
+  }
+
   function updateSessionBadge() {
     var pill = document.getElementById("sessionPill");
     var text = document.getElementById("sessionText");
     var sub = document.getElementById("sessionSub");
     if (!pill || !text) return;
 
+    var it = activeItem();
     var nowSec = Math.floor(Date.now() / 1000);
     var nowTime = fmtTaipei(nowSec, "time");
-    var sessions = state.sessions || [];
+    var sessions = state.sessionsById[it.id] || [];
     var active = null;
     var nextOpen = null;
 
@@ -354,39 +446,75 @@ button,a{font:inherit;color:inherit}
       if (s[0] > nowSec && (!nextOpen || s[0] < nextOpen[0])) nextOpen = s;
     }
 
+    state.isLive = !!active || isAnySessionLive();
+
     if (active) {
-      var startHr = parseInt(fmtTaipei(active[0], "hm").slice(0, 2), 10);
-      var isNight = startHr >= 14 || startHr < 6;
-      state.isLive = true;
-      state.liveKind = isNight ? "night" : "day";
-      pill.className = "session-pill " + (isNight ? "night" : "live");
-      text.textContent = (isNight ? "夜盤即時中 " : "日盤即時中 ") + nowTime;
-      if (sub) sub.textContent = "本盤時段：" + fmtTaipei(active[0], "mdhm") + " ～ " + fmtTaipei(active[1], "hm");
+      if (it.market === "us") {
+        pill.className = "session-pill night";
+        text.textContent = "美股交易中 " + nowTime;
+      } else {
+        var startHr = parseInt(fmtTaipei(active[0], "hm").slice(0, 2), 10);
+        var isNight = startHr >= 14 || startHr < 6;
+        pill.className = "session-pill " + (isNight ? "night" : "live");
+        text.textContent = (isNight ? "夜盤即時中 " : "日盤即時中 ") + nowTime;
+      }
+      if (sub) sub.textContent = it.full + "｜本盤 " + fmtTaipei(active[0], "mdhm") + "～" + fmtTaipei(active[1], "hm");
     } else if (sessions.length) {
-      state.isLive = false;
-      state.liveKind = "closed";
       pill.className = "session-pill";
-      text.textContent = "休市中 " + nowTime;
+      text.textContent = (it.market === "us" ? "美股休市 " : "台指休市 ") + nowTime;
       if (sub) {
         var lastS = sessions[0];
         var nextTxt = nextOpen ? "｜下次開盤 " + fmtTaipei(nextOpen[0], "mdhm") : "";
-        var lastTxt = (lastS && lastS.length >= 2) ? ("最近一盤 " + fmtTaipei(lastS[0], "mdhm") + "～" + fmtTaipei(lastS[1], "hm")) : "台指期近月（TXF）";
-        sub.textContent = lastTxt + nextTxt;
+        var lastTxt = (lastS && lastS.length >= 2) ? ("最近一盤 " + fmtTaipei(lastS[0], "mdhm") + "～" + fmtTaipei(lastS[1], "hm")) : "";
+        sub.textContent = it.full + (lastTxt ? "｜" + lastTxt : "") + nextTxt;
       }
     } else {
-      // Fallback clock check before first API response
       var hr = parseInt(nowTime.slice(0, 2), 10);
       var mn = parseInt(nowTime.slice(3, 5), 10);
       var hm = hr * 60 + mn;
       var isNightFb = hm >= 15 * 60 || hm <= 5 * 60;
       var isDayFb = hm >= 8 * 60 + 45 && hm <= 13 * 60 + 45;
       pill.className = "session-pill" + (isNightFb ? " night" : isDayFb ? " live" : "");
-      text.textContent = (isNightFb ? "夜盤 " : isDayFb ? "日盤 " : "盤間 ") + nowTime;
+      text.textContent = (it.market === "us" ? "美股 " : (isNightFb ? "夜盤 " : isDayFb ? "日盤 " : "盤間 ")) + nowTime;
+      if (sub) sub.textContent = it.full;
     }
   }
 
-  function renderQuote(q) {
+  function renderTickerCards() {
+    ITEMS.forEach(function(it) {
+      var q = state.quotes[it.id];
+      var card = document.querySelector('#tickerGrid .tk-card[data-sym="' + it.id + '"]');
+      if (!card || !q) return;
+      var price = Number(q["6"]);
+      var prev = Number(q["21"]);
+      var chg = q["11"] != null ? Number(q["11"]) : (isFinite(price) && isFinite(prev) ? price - prev : NaN);
+      var pct = q["56"] != null ? Number(q["56"]) : (isFinite(chg) && prev ? (chg / prev) * 100 : NaN);
+      var cls = chg > 0 ? "is-up" : chg < 0 ? "is-down" : "is-flat";
+      var pEl = card.querySelector("[data-price]");
+      var cEl = card.querySelector("[data-chg]");
+      if (pEl) {
+        pEl.textContent = fmtNum(price, it.digits);
+        pEl.className = "tk-price " + cls;
+      }
+      if (cEl) {
+        var arrow = chg > 0 ? "▲" : chg < 0 ? "▼" : "";
+        var sign = pct > 0 ? "+" : "";
+        cEl.textContent = arrow + fmtNum(Math.abs(chg), it.digits) + " (" + sign + (isFinite(pct) ? pct.toFixed(2) : "--") + "%)";
+        cEl.className = "tk-chg " + cls;
+      }
+    });
+  }
+
+  function renderActiveQuote() {
+    var it = activeItem();
+    var nameEl = document.getElementById("activeName");
+    if (nameEl) nameEl.textContent = it.name;
+    var lblVol = document.getElementById("lblVol");
+    if (lblVol) lblVol.textContent = it.volLbl;
+
+    var q = state.quotes[it.id];
     if (!q) return;
+
     var price = Number(q["6"]);
     var prev = Number(q["21"]);
     var chg = q["11"] != null ? Number(q["11"]) : (isFinite(price) && isFinite(prev) ? price - prev : NaN);
@@ -402,22 +530,23 @@ button,a{font:inherit;color:inherit}
     var cls = chg > 0 ? "is-up" : chg < 0 ? "is-down" : "is-flat";
     var priceEl = document.getElementById("priceNow");
     var chgEl = document.getElementById("priceChg");
+    var prevLast = state.lastPrices[it.id];
 
     if (priceEl) {
-      priceEl.textContent = fmtNum(price, 0);
+      priceEl.textContent = fmtNum(price, it.digits);
       priceEl.className = "price-now " + cls;
-      if (state.lastPrice != null && isFinite(price) && price !== state.lastPrice) {
-        var flashCls = price > state.lastPrice ? "flash-up" : "flash-down";
+      if (prevLast != null && isFinite(price) && price !== prevLast) {
+        var flashCls = price > prevLast ? "flash-up" : "flash-down";
         priceEl.classList.add(flashCls);
         setTimeout(function() { priceEl.classList.remove(flashCls); }, 450);
       }
     }
-    state.lastPrice = price;
+    state.lastPrices[it.id] = price;
 
     if (chgEl) {
       var arrow = chg > 0 ? "▲ " : chg < 0 ? "▼ " : "— ";
       var sign = pct > 0 ? "+" : "";
-      chgEl.textContent = arrow + fmtNum(Math.abs(chg), 0) + " (" + sign + (isFinite(pct) ? pct.toFixed(2) : "--") + "%)";
+      chgEl.textContent = arrow + fmtNum(Math.abs(chg), it.digits) + " (" + sign + (isFinite(pct) ? pct.toFixed(2) : "--") + "%)";
       chgEl.className = "price-chg " + cls;
     }
 
@@ -430,19 +559,31 @@ button,a{font:inherit;color:inherit}
       el.textContent = text;
       el.className = "stat-val" + (c ? " " + c : "");
     };
-    setStat("stOpen", fmtNum(open, 0), colorClass(open, prev));
-    setStat("stHigh", fmtNum(high, 0), colorClass(high, prev));
-    setStat("stLow", fmtNum(low, 0), colorClass(low, prev));
-    setStat("stPrev", fmtNum(prev, 0), "");
-    setStat("stVol", fmtNum(vol, 0), "");
-    setStat("stBidAsk", (isFinite(bid) ? fmtNum(bid, 0) : "--") + " / " + (isFinite(ask) ? fmtNum(ask, 0) : "--"), "");
+    setStat("stOpen", fmtNum(open, it.digits), colorClass(open, prev));
+    setStat("stHigh", fmtNum(high, it.digits), colorClass(high, prev));
+    setStat("stLow", fmtNum(low, it.digits), colorClass(low, prev));
+    setStat("stPrev", fmtNum(prev, it.digits), "");
+    setStat("stVol", fmtVol(vol), "");
+
+    var lblExtra = document.getElementById("lblExtra");
+    if (isFinite(bid) || isFinite(ask)) {
+      if (lblExtra) lblExtra.textContent = "委買 / 委賣";
+      setStat("stExtra", (isFinite(bid) ? fmtNum(bid, it.digits) : "--") + " / " + (isFinite(ask) ? fmtNum(ask, it.digits) : "--"), "");
+    } else if (isFinite(high) && isFinite(low) && isFinite(prev) && prev > 0) {
+      if (lblExtra) lblExtra.textContent = "當日振幅";
+      var amp = ((high - low) / prev) * 100;
+      setStat("stExtra", fmtNum(high - low, it.digits) + " (" + amp.toFixed(2) + "%)", "");
+    } else {
+      if (lblExtra) lblExtra.textContent = "當日振幅";
+      setStat("stExtra", "--", "");
+    }
 
     var arrowTitle = chg > 0 ? "▲" : chg < 0 ? "▼" : "";
     if (isFinite(price)) {
-      document.title = fmtNum(price, 0) + " " + arrowTitle + fmtNum(Math.abs(chg), 0) + " 台指夜盤";
+      document.title = fmtNum(price, it.digits) + " " + arrowTitle + fmtNum(Math.abs(chg), it.digits) + " " + it.name;
     }
 
-    // Merge real-time tick price into rightmost bar so chart moves on every 2s poll
+    // Merge latest tick onto rightmost bar
     if (isFinite(price) && state.bars.length && prefs.mode !== "D") {
       var lastBar = state.bars[state.bars.length - 1];
       if (tradeTs && lastBar && tradeTs >= lastBar.t) {
@@ -456,7 +597,7 @@ button,a{font:inherit;color:inherit}
         } else if (curBucket > lastBar.t && state.isLive) {
           state.bars.push({
             t: curBucket, o: price, h: price, l: price, c: price, v: 0,
-            vwap: lastBar.vwap || price
+            vwap: lastBar.vwap != null ? lastBar.vwap : null
           });
           drawChart();
         }
@@ -498,7 +639,7 @@ button,a{font:inherit;color:inherit}
         l: Number(d.l[i]),
         c: c,
         v: Number(d.v[i]) || 0,
-        vwap: d.vwap && d.vwap[i] != null ? Number(d.vwap[i]) : null
+        vwap: d.vwap && d.vwap[i] != null && isFinite(Number(d.vwap[i])) ? Number(d.vwap[i]) : null
       });
     }
     raw.sort(function(a, b) { return a.t - b.t; });
@@ -519,22 +660,21 @@ button,a{font:inherit;color:inherit}
     return out;
   }
 
-  function fetchQuote() {
+  function fetchQuotes() {
     if (state.quoteBusy) return Promise.resolve();
     state.quoteBusy = true;
-    return fetch(QUOTE_URL, { cache: "no-store" })
+    return fetch(BATCH_QUOTE_URL, { cache: "no-store" })
       .then(function(r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function(j) {
-        var q = j && j.data && j.data[0];
-        if (q) {
-          state.quote = q;
-          if (Array.isArray(q["800003"]) && q["800003"].length) state.sessions = q["800003"];
-          state.lastQuoteAt = Date.now();
-          updateSessionBadge();
-          renderQuote(q);
-          var syncEl = document.getElementById("syncInfo");
-          if (syncEl) syncEl.textContent = "更新於 " + fmtTaipei(Math.floor(Date.now() / 1000), "time");
-        }
+        var list = j && Array.isArray(j.data) ? j.data : [];
+        list.forEach(function(q) {
+          if (q && q["0"]) state.quotes[q["0"]] = q;
+        });
+        renderTickerCards();
+        renderActiveQuote();
+        updateSessionBadge();
+        var syncEl = document.getElementById("syncInfo");
+        if (syncEl) syncEl.textContent = "更新於 " + fmtTaipei(Math.floor(Date.now() / 1000), "time");
       })
       .catch(function() {
         var syncEl = document.getElementById("syncInfo");
@@ -547,41 +687,49 @@ button,a{font:inherit;color:inherit}
   }
 
   function fetchChart(showLoading) {
-    if (state.chartBusy) return Promise.resolve();
+    var symId = state.activeId;
+    var mode = prefs.mode;
+    var seq = ++state.chartReqSeq;
     state.chartBusy = true;
     var statusEl = document.getElementById("chartStatus");
-    if (showLoading && statusEl && !state.bars.length) {
-      statusEl.textContent = "載入即時走勢圖中…";
+    if (showLoading && statusEl) {
+      statusEl.textContent = "載入 " + activeItem().name + " 走勢圖中…";
       statusEl.classList.remove("hide");
     }
-    var res = prefs.mode === "D" ? "D" : (prefs.mode === "5m" || prefs.mode === "15m") ? "5" : "1";
-    var url = "https://ws.api.cnyes.com/ws/api/v1/charting/history?symbol=" + encodeURIComponent(SYMBOL) + "&resolution=" + res + "&quote=1";
+    var res = mode === "D" ? "D" : (mode === "5m" || mode === "15m") ? "5" : "1";
+    var url = "https://ws.api.cnyes.com/ws/api/v1/charting/history?symbol=" + encodeURIComponent(symId) + "&resolution=" + res + "&quote=1";
     return fetch(url, { cache: "no-store" })
       .then(function(r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function(j) {
+        if (seq !== state.chartReqSeq) return; // outdated request after switching symbol/mode
         var d = j && j.data;
         if (!d || d.s !== "ok" || !d.t || !d.t.length) throw new Error("尚無走勢資料");
-        if (Array.isArray(d.session) && d.session.length) state.sessions = d.session;
-        if (d.quote && !state.quote) {
-          state.quote = d.quote;
-          renderQuote(d.quote);
+        if (Array.isArray(d.session) && d.session.length) state.sessionsById[symId] = d.session;
+        if (d.quote && !state.quotes[symId]) {
+          state.quotes[symId] = d.quote;
+          renderTickerCards();
+          renderActiveQuote();
         }
-        state.bars = parseHistory(d, prefs.mode);
-        state.lastChartAt = Date.now();
+        state.bars = parseHistory(d, mode);
+        state.hasVwap = state.bars.some(function(b) { return b.vwap != null; });
+        updateLegend();
         updateSessionBadge();
         if (statusEl) statusEl.classList.add("hide");
         drawChart();
         updateInspectBar();
       })
       .catch(function(err) {
-        if (statusEl && !state.bars.length) {
-          statusEl.textContent = "暫時無法取得走勢資料（" + (err && err.message ? err.message : "網路異常") + "），請按「立即更新」重試";
+        if (seq !== state.chartReqSeq) return;
+        if (statusEl) {
+          statusEl.textContent = "暫時無法取得 " + activeItem().name + " 走勢（" + (err && err.message ? err.message : "網路異常") + "），請按「立即更新」重試";
           statusEl.classList.remove("hide");
         }
       })
       .finally(function() {
-        state.chartBusy = false;
-        scheduleNextPolls();
+        if (seq === state.chartReqSeq) {
+          state.chartBusy = false;
+          scheduleNextPolls();
+        }
       });
   }
 
@@ -591,7 +739,7 @@ button,a{font:inherit;color:inherit}
     if (document.hidden) return;
     var quoteMs = state.isLive ? 2000 : 12000;
     var chartMs = state.isLive ? 6000 : 30000;
-    state.quoteTimer = setTimeout(fetchQuote, quoteMs);
+    state.quoteTimer = setTimeout(fetchQuotes, quoteMs);
     state.chartTimer = setTimeout(function() { fetchChart(false); }, chartMs);
   }
 
@@ -607,30 +755,32 @@ button,a{font:inherit;color:inherit}
       el.textContent = "載入中…";
       return;
     }
+    var it = activeItem();
     var idx = state.hoverIdx >= 0 && state.hoverIdx < bars.length ? state.hoverIdx : bars.length - 1;
     var b = bars[idx];
-    var prev = state.quote && isFinite(Number(state.quote["21"])) ? Number(state.quote["21"]) : null;
+    var q = state.quotes[it.id];
+    var prev = q && isFinite(Number(q["21"])) ? Number(q["21"]) : null;
     var isDaily = prefs.mode === "D";
     var timeTxt = isDaily ? fmtTaipei(b.t, "ymd") : fmtTaipei(b.t, "mdhm");
     var ref = isDaily ? (idx > 0 ? bars[idx - 1].c : b.o) : prev;
     var diff = ref != null ? b.c - ref : null;
     var cls = diff > 0 ? "is-up" : diff < 0 ? "is-down" : "";
-    var diffTxt = diff != null ? ((diff > 0 ? "+" : "") + fmtNum(diff, 0)) : "";
+    var diffTxt = diff != null ? ((diff > 0 ? "+" : "") + fmtNum(diff, it.digits)) : "";
 
     if (prefs.mode === "intraday") {
       el.innerHTML =
         '<span>時間 <b>' + timeTxt + '</b></span>' +
-        '<span>價 <b class="' + cls + '">' + fmtNum(b.c, 0) + (diffTxt ? ' (' + diffTxt + ')' : '') + '</b></span>' +
-        (b.vwap ? '<span>均價 <b style="color:var(--vwap)">' + fmtNum(b.vwap, 1) + '</b></span>' : '') +
-        '<span>量 <b>' + fmtNum(b.v, 0) + '</b></span>';
+        '<span>價 <b class="' + cls + '">' + fmtNum(b.c, it.digits) + (diffTxt ? ' (' + diffTxt + ')' : '') + '</b></span>' +
+        (b.vwap != null ? '<span>均價 <b style="color:var(--vwap)">' + fmtNum(b.vwap, Math.max(1, it.digits)) + '</b></span>' : '') +
+        (b.v > 0 ? '<span>量 <b>' + fmtVol(b.v) + '</b></span>' : '');
     } else {
       el.innerHTML =
         '<span>時間 <b>' + timeTxt + '</b></span>' +
-        '<span>開 <b>' + fmtNum(b.o, 0) + '</b></span>' +
-        '<span>高 <b class="is-up">' + fmtNum(b.h, 0) + '</b></span>' +
-        '<span>低 <b class="is-down">' + fmtNum(b.l, 0) + '</b></span>' +
-        '<span>收 <b class="' + cls + '">' + fmtNum(b.c, 0) + (diffTxt ? ' (' + diffTxt + ')' : '') + '</b></span>' +
-        '<span>量 <b>' + fmtNum(b.v, 0) + '</b></span>';
+        '<span>開 <b>' + fmtNum(b.o, it.digits) + '</b></span>' +
+        '<span>高 <b class="is-up">' + fmtNum(b.h, it.digits) + '</b></span>' +
+        '<span>低 <b class="is-down">' + fmtNum(b.l, it.digits) + '</b></span>' +
+        '<span>收 <b class="' + cls + '">' + fmtNum(b.c, it.digits) + (diffTxt ? ' (' + diffTxt + ')' : '') + '</b></span>' +
+        (b.v > 0 ? '<span>量 <b>' + fmtVol(b.v) + '</b></span>' : '');
     }
   }
 
@@ -663,22 +813,17 @@ button,a{font:inherit;color:inherit}
     ctx.fillRect(0, 0, W, H);
     if (!bars.length) return;
 
-    var padL = 10, padR = 68, padT = 16, padB = 26;
-    var plotW = W - padL - padR;
-    var volH = Math.max(46, Math.floor((H - padT - padB) * 0.21));
-    var gapH = 10;
-    var priceH = H - padT - padB - volH - gapH;
-    var volTop = padT + priceH + gapH;
-
+    var it = activeItem();
+    var q = state.quotes[it.id];
     var isDaily = prefs.mode === "D";
     var isIntraday = prefs.mode === "intraday";
-    var prev = (!isDaily && state.quote && isFinite(Number(state.quote["21"]))) ? Number(state.quote["21"]) : null;
+    var prev = (!isDaily && q && isFinite(Number(q["21"]))) ? Number(q["21"]) : null;
 
-    var minP = Infinity, maxP = -Infinity, maxV = 1;
+    var minP = Infinity, maxP = -Infinity, maxV = 0;
     for (var i = 0; i < bars.length; i++) {
       var b = bars[i];
-      var hi = isIntraday ? Math.max(b.c, b.vwap || b.c) : b.h;
-      var lo = isIntraday ? Math.min(b.c, b.vwap || b.c) : b.l;
+      var hi = isIntraday ? Math.max(b.c, b.vwap != null ? b.vwap : b.c) : b.h;
+      var lo = isIntraday ? Math.min(b.c, b.vwap != null ? b.vwap : b.c) : b.l;
       if (hi > maxP) maxP = hi;
       if (lo < minP) minP = lo;
       if (b.v > maxV) maxV = b.v;
@@ -687,10 +832,21 @@ button,a{font:inherit;color:inherit}
       if (prev > maxP) maxP = prev;
       if (prev < minP) minP = prev;
     }
-    if (maxP === minP) { maxP += 20; minP -= 20; }
+    if (maxP === minP) {
+      var padFlat = Math.max(Math.abs(maxP) * 0.005, 1);
+      maxP += padFlat; minP -= padFlat;
+    }
     var span = maxP - minP;
     maxP += span * 0.08;
     minP -= span * 0.08;
+
+    var hasVol = maxV > 0;
+    var padL = 10, padR = 74, padT = 16, padB = 26;
+    var plotW = W - padL - padR;
+    var volH = hasVol ? Math.max(46, Math.floor((H - padT - padB) * 0.21)) : 0;
+    var gapH = hasVol ? 10 : 0;
+    var priceH = H - padT - padB - volH - gapH;
+    var volTop = padT + priceH + gapH;
 
     var slots = isIntraday ? Math.max(bars.length, 30) : Math.max(bars.length, 12);
     var stepX = plotW / slots;
@@ -719,7 +875,7 @@ button,a{font:inherit;color:inherit}
 
       ctx.fillStyle = cSub;
       ctx.textAlign = "left";
-      ctx.fillText(fmtNum(Math.round(gp), 0), W - padR + 6, gy);
+      ctx.fillText(fmtAxisPrice(gp, it.digits), W - padR + 6, gy);
     }
 
     // Vertical time grid + bottom labels
@@ -741,27 +897,28 @@ button,a{font:inherit;color:inherit}
       ctx.fillText(lbl, Math.min(Math.max(vx, padL + 20), W - padR - 20), H - padB + 6);
     }
 
-    // Volume separator line
-    ctx.strokeStyle = cGrid;
-    ctx.beginPath();
-    ctx.moveTo(padL, volTop - 4.5);
-    ctx.lineTo(W - padR, volTop - 4.5);
-    ctx.stroke();
+    // Volume bars (if symbol provides volume)
+    if (hasVol) {
+      ctx.strokeStyle = cGrid;
+      ctx.beginPath();
+      ctx.moveTo(padL, volTop - 4.5);
+      ctx.lineTo(W - padR, volTop - 4.5);
+      ctx.stroke();
 
-    // Volume bars
-    var volW = Math.max(1.5, Math.min(10, stepX * 0.68));
-    for (var vi = 0; vi < bars.length; vi++) {
-      var vb = bars[vi];
-      var vh = (vb.v / maxV) * (volH - 4);
-      var bx = xOf(vi) - volW / 2;
-      var upVol = isIntraday
-        ? (vi === 0 ? (prev == null || vb.c >= prev) : vb.c >= bars[vi - 1].c)
-        : (vb.c >= vb.o);
-      ctx.fillStyle = upVol ? cUp : cDown;
-      ctx.globalAlpha = 0.5;
-      ctx.fillRect(bx, volTop + volH - vh, volW, Math.max(1, vh));
+      var volW = Math.max(1.5, Math.min(10, stepX * 0.68));
+      for (var vi = 0; vi < bars.length; vi++) {
+        var vb = bars[vi];
+        var vh = (vb.v / maxV) * (volH - 4);
+        var bx = xOf(vi) - volW / 2;
+        var upVol = isIntraday
+          ? (vi === 0 ? (prev == null || vb.c >= prev) : vb.c >= bars[vi - 1].c)
+          : (vb.c >= vb.o);
+        ctx.fillStyle = upVol ? cUp : cDown;
+        ctx.globalAlpha = 0.5;
+        ctx.fillRect(bx, volTop + volH - vh, volW, Math.max(1, vh));
+      }
+      ctx.globalAlpha = 1;
     }
-    ctx.globalAlpha = 1;
 
     // PrevClose dashed reference line
     if (prev != null && prev >= minP && prev <= maxP) {
@@ -776,19 +933,16 @@ button,a{font:inherit;color:inherit}
       ctx.stroke();
       ctx.restore();
 
-      // Small prev close pill on right axis
       ctx.fillStyle = cSub;
       ctx.fillRect(W - padR + 2, py - 9, padR - 4, 18);
       ctx.fillStyle = cBg;
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
-      ctx.fillText(fmtNum(Math.round(prev), 0), W - padR + 6, py);
+      ctx.fillText(fmtAxisPrice(prev, it.digits), W - padR + 6, py);
     }
 
     if (isIntraday) {
-      // Split red (above prev) / green (below prev) area & line using clip regions!
       var refY = prev != null ? yOf(prev) : padT + priceH;
-
       var strokePricePath = function(closeArea) {
         ctx.beginPath();
         for (var k = 0; k < bars.length; k++) {
@@ -837,17 +991,19 @@ button,a{font:inherit;color:inherit}
       ctx.restore();
 
       // VWAP orange line
-      ctx.beginPath();
-      var started = false;
-      for (var w = 0; w < bars.length; w++) {
-        if (bars[w].vwap == null || !isFinite(bars[w].vwap)) continue;
-        var wx = xOf(w), wy = yOf(bars[w].vwap);
-        if (!started) { ctx.moveTo(wx, wy); started = true; } else ctx.lineTo(wx, wy);
-      }
-      if (started) {
-        ctx.strokeStyle = cVwap;
-        ctx.lineWidth = 1.6;
-        ctx.stroke();
+      if (state.hasVwap) {
+        ctx.beginPath();
+        var started = false;
+        for (var w = 0; w < bars.length; w++) {
+          if (bars[w].vwap == null) continue;
+          var wx = xOf(w), wy = yOf(bars[w].vwap);
+          if (!started) { ctx.moveTo(wx, wy); started = true; } else ctx.lineTo(wx, wy);
+        }
+        if (started) {
+          ctx.strokeStyle = cVwap;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+        }
       }
     } else {
       // Candlestick K-line
@@ -869,17 +1025,16 @@ button,a{font:inherit;color:inherit}
         ctx.fillRect(cx - cw / 2, topY, cw, bodyH);
       }
 
-      // Overlay VWAP for intraday K-lines, or MA5/MA20 for Daily K
-      if (!isDaily) {
+      if (!isDaily && state.hasVwap) {
         ctx.beginPath();
         var st2 = false;
         for (var w2 = 0; w2 < bars.length; w2++) {
-          if (bars[w2].vwap == null || !isFinite(bars[w2].vwap)) continue;
+          if (bars[w2].vwap == null) continue;
           var wx2 = xOf(w2), wy2 = yOf(bars[w2].vwap);
           if (!st2) { ctx.moveTo(wx2, wy2); st2 = true; } else ctx.lineTo(wx2, wy2);
         }
         if (st2) { ctx.strokeStyle = cVwap; ctx.lineWidth = 1.5; ctx.stroke(); }
-      } else {
+      } else if (isDaily) {
         var drawMA = function(arr, color) {
           ctx.beginPath();
           var stM = false;
@@ -914,9 +1069,9 @@ button,a{font:inherit;color:inherit}
     ctx.fillStyle = "#ffffff";
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
-    ctx.fillText(fmtNum(Math.round(lastB.c), 0), W - padR + 6, lastY);
+    ctx.fillText(fmtAxisPrice(lastB.c, it.digits), W - padR + 6, lastY);
 
-    // Crosshair when hovering/touching
+    // Crosshair
     if (state.hoverIdx >= 0 && state.hoverIdx < bars.length) {
       var hb = bars[state.hoverIdx];
       var hx = xOf(state.hoverIdx);
@@ -942,7 +1097,6 @@ button,a{font:inherit;color:inherit}
       ctx.stroke();
     }
 
-    // Store geometry for pointer hit-test
     canvas._geom = { padL: padL, plotW: plotW, slots: slots, isIntraday: isIntraday, count: bars.length };
   }
 
@@ -952,12 +1106,9 @@ button,a{font:inherit;color:inherit}
     var g = canvas._geom;
     var rect = canvas.getBoundingClientRect();
     var x = clientX - rect.left - g.padL;
-    var idx;
-    if (g.isIntraday) {
-      idx = Math.round((x / g.plotW) * Math.max(g.slots - 1, 1));
-    } else {
-      idx = Math.floor((x / g.plotW) * g.slots);
-    }
+    var idx = g.isIntraday
+      ? Math.round((x / g.plotW) * Math.max(g.slots - 1, 1))
+      : Math.floor((x / g.plotW) * g.slots);
     idx = Math.max(0, Math.min(g.count - 1, idx));
     if (idx !== state.hoverIdx) {
       state.hoverIdx = idx;
@@ -981,6 +1132,20 @@ button,a{font:inherit;color:inherit}
     state.hoverIdx = -1; drawChart(); updateInspectBar();
   });
 
+  document.getElementById("tickerGrid").addEventListener("click", function(e) {
+    var card = e.target.closest(".tk-card");
+    if (!card) return;
+    var sym = card.getAttribute("data-sym");
+    if (!sym || sym === state.activeId) return;
+    state.activeId = sym;
+    state.bars = [];
+    state.hoverIdx = -1;
+    syncTickerActive();
+    renderActiveQuote();
+    updateSessionBadge();
+    fetchChart(true);
+  });
+
   document.getElementById("modeGroup").addEventListener("click", function(e) {
     var b = e.target.closest(".mode-btn");
     if (!b) return;
@@ -1000,13 +1165,13 @@ button,a{font:inherit;color:inherit}
   });
 
   document.getElementById("btnReload").addEventListener("click", function() {
-    fetchQuote();
+    fetchQuotes();
     fetchChart(true);
   });
 
   document.addEventListener("visibilitychange", function() {
     if (!document.hidden) {
-      fetchQuote();
+      fetchQuotes();
       fetchChart(false);
     } else {
       clearTimeout(state.quoteTimer);
@@ -1029,11 +1194,12 @@ button,a{font:inherit;color:inherit}
     }
   }
 
+  buildTickerGrid();
   applyTheme();
   syncModeButtons();
   updateSessionBadge();
   setInterval(updateSessionBadge, 1000);
-  fetchQuote();
+  fetchQuotes();
   fetchChart(true);
 
   if ("serviceWorker" in navigator) {
