@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex,nofollow">
+<script>try{if(localStorage.getItem("xian-apps-gate-v1")!=="9228d90da73a7e612b0a88642a52cfcabf49f406476a3cbd0bce8132e3232ad1"&&localStorage.getItem("xian-apps-share-v1:xian-xian-mei-shi")!=="2cd7d99d06df9c57fd029799668518128d8d1fe057c64df3983ca8609981bc94")document.documentElement.classList.add("xian-gate-locked");}catch(e){document.documentElement.classList.add("xian-gate-locked");}</script>
+<style>
+html.xian-gate-locked body>*:not(#xian-gate){display:none!important;}
+html.xian-gate-locked body{overflow:hidden!important;}
+html:not(.xian-gate-locked) #xian-gate{display:none!important;}
+#xian-gate{position:fixed;inset:0;z-index:2147483647;background:#f6f2e8;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;}
+#xian-gate .xian-gate-card{background:#fffdf8;color:#3d352d;border:1px solid #dfd2bc;border-radius:18px;padding:28px 24px;width:100%;max-width:320px;box-sizing:border-box;text-align:center;box-shadow:0 10px 30px rgba(74,58,38,.12);}
+#xian-gate h1{font-size:22px;margin:0 0 6px;font-weight:800;letter-spacing:.04em;color:#3f3528;}
+#xian-gate p{font-size:13px;margin:0 0 18px;color:#7a6f5f;}
+#xian-gate input{width:100%;box-sizing:border-box;font-size:20px;text-align:center;letter-spacing:.35em;padding:12px 10px;border:2px solid #d4a017;border-radius:12px;background:#fcf9f2;color:#3d352d;outline:none;}
+#xian-gate button{width:100%;margin-top:14px;font-size:17px;font-weight:700;padding:12px;border:0;border-radius:12px;background:#b4432a;color:#fffdf8;cursor:pointer;}
+#xian-gate .xian-gate-err{min-height:20px;margin-top:10px;font-size:14px;color:#c0392b;font-weight:600;}
+#xian-gate-lock{position:fixed;right:10px;bottom:10px;z-index:2147483646;font-size:11px;line-height:1;padding:6px 9px;border:1px solid rgba(128,128,128,.45);border-radius:999px;background:rgba(255,255,255,.72);color:#555;cursor:pointer;font-family:system-ui,sans-serif;}
+</style>
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b4432a">
+<meta name="app-version" content="v1.0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>嫻嫻台指期</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f6f2e8;--card:#fffdf8;--tray:#eee5d6;--ink:#3d352d;--sub:#6f6455;--line:#dfd6c6;--red:#b4432a;--red-deep:#8f2f1a;--green:#1b7a3d;--green-bg:#e3f3e8;--amber:#9a5608}
+body.dark{--bg:#131722;--card:#1e222d;--tray:#2a2e39;--ink:#eceef5;--sub:#a3a8b8;--line:#363a45;--green-bg:#1a3625}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%}
+button,a{font:inherit;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:12px 12px calc(56px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 2px 10px rgba(64,49,28,.06)}
+.brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand img{width:38px;height:38px;border-radius:10px;display:block}
+.brand h1{margin:0;font-size:22px;font-weight:900;letter-spacing:.04em}
+.ver{font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--tray);color:var(--sub);border:1px solid var(--line)}
+.session-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:15px;font-weight:800;background:var(--tray);color:var(--ink);border:1px solid var(--line);white-space:nowrap}
+.session-pill.live{background:var(--green-bg);color:var(--green);border-color:#8fd4a4}
+.session-pill.night{background:#242947;color:#fde68a;border-color:#535c91}
+.top-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tool-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:42px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;font-weight:800;text-decoration:none;cursor:pointer;white-space:nowrap}
+.tool-btn:hover{filter:brightness(.95)}
+
+.live-bar{display:flex;gap:8px;flex-wrap:wrap}
+.live-btn{flex:1 1 200px;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:50px;padding:10px 16px;border-radius:14px;border:2px solid var(--red-deep);background:linear-gradient(135deg,#c94b30,#9e311a);color:#fff;font-size:19px;font-weight:900;text-decoration:none;box-shadow:0 3px 10px rgba(180,67,42,.26);text-align:center}
+.live-btn.sub{flex:1 1 130px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);font-size:17px;font-weight:800;box-shadow:none}
+.live-btn:active{transform:scale(.98)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 2px 10px rgba(64,49,28,.06)}
+.sym-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+@media(max-width:540px){.sym-tabs{grid-template-columns:repeat(2,1fr)}}
+.sym-btn{min-height:48px;padding:8px 6px;border-radius:12px;border:1.5px solid var(--line);background:var(--tray);color:var(--ink);font-size:18px;font-weight:800;cursor:pointer;white-space:nowrap}
+.sym-btn.on{background:var(--red);border-color:var(--red-deep);color:#fff;box-shadow:0 2px 8px rgba(180,67,42,.25)}
+
+.ctrl-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px}
+.int-group{display:flex;gap:6px;flex-wrap:wrap}
+.int-btn{min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;font-weight:800;cursor:pointer}
+.int-btn.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+
+.tv-info-wrap{margin-top:10px;border-radius:12px;overflow:hidden;border:1px solid var(--line);min-height:140px}
+.tv-chart-wrap{margin-top:10px;border-radius:12px;overflow:hidden;border:1px solid var(--line);height:clamp(410px,60dvh,640px)}
+.note{margin:10px 2px 0;font-size:14.5px;color:var(--sub);line-height:1.6}
+</style>
+</head>
+<body>
+<div id="xian-gate" data-html2canvas-ignore="true">
+  <form class="xian-gate-card" id="xian-gate-form" autocomplete="off">
+    <h1>嫻嫻台指期</h1>
+    <p>輸入一次，這台裝置會記住</p>
+    <input id="xian-gate-input" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="密碼" placeholder="密碼">
+    <button type="submit">進入</button>
+    <div class="xian-gate-err" id="xian-gate-err" role="alert"></div>
+  </form>
+</div>
+<button id="xian-gate-lock" type="button" data-html2canvas-ignore="true" aria-label="鎖定">鎖定</button>
+<script>
+(function(){
+  var HASH="9228d90da73a7e612b0a88642a52cfcabf49f406476a3cbd0bce8132e3232ad1";
+  var SHARE_HASH="2cd7d99d06df9c57fd029799668518128d8d1fe057c64df3983ca8609981bc94";
+  var SHARE_KEY="xian-apps-share-v1:xian-xian-mei-shi";
+  function xianSha256(input){
+    var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+    var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    var bytes=[];var utf8=unescape(encodeURIComponent(input));
+    for(var i=0;i<utf8.length;i++)bytes.push(utf8.charCodeAt(i)&0xff);
+    var bitLen=bytes.length*8;bytes.push(0x80);
+    while(bytes.length%64!==56)bytes.push(0);
+    for(var i=7;i>=0;i--)bytes.push(Math.floor(bitLen/Math.pow(2,i*8))&0xff);
+    function rotr(x,n){return (x>>>n)|(x<<(32-n));}
+    for(var chunk=0;chunk<bytes.length;chunk+=64){
+      var w=new Array(64);
+      for(var t=0;t<16;t++)w[t]=(bytes[chunk+t*4]<<24)|(bytes[chunk+t*4+1]<<16)|(bytes[chunk+t*4+2]<<8)|bytes[chunk+t*4+3];
+      for(var t=16;t<64;t++){var s0=rotr(w[t-15],7)^rotr(w[t-15],18)^(w[t-15]>>>3);var s1=rotr(w[t-2],17)^rotr(w[t-2],19)^(w[t-2]>>>10);w[t]=(w[t-16]+s0+w[t-7]+s1)|0;}
+      var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+      for(var t=0;t<64;t++){var S1=rotr(e,6)^rotr(e,11)^rotr(e,25);var ch=(e&f)^(~e&g);var temp1=(h+S1+ch+K[t]+w[t])|0;var S0=rotr(a,2)^rotr(a,13)^rotr(a,22);var maj=(a&b)^(a&c)^(b&c);var temp2=(S0+maj)|0;h=g;g=f;f=e;e=(d+temp1)|0;d=c;c=b;b=a;a=(temp1+temp2)|0;}
+      H[0]=(H[0]+a)|0;H[1]=(H[1]+b)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0;
+    }
+    return H.map(function(x){return ("00000000"+(x>>>0).toString(16)).slice(-8);}).join("");
+  }
+  function digest(prefix,value){
+    var text=prefix+value;
+    if(window.crypto&&crypto.subtle&&window.TextEncoder){
+      return crypto.subtle.digest("SHA-256",new TextEncoder().encode(text)).then(function(buf){
+        return Array.prototype.map.call(new Uint8Array(buf),function(b){return ("0"+b.toString(16)).slice(-2);}).join("");
+      }).catch(function(){return xianSha256(text);});
+    }
+    return Promise.resolve(xianSha256(text));
+  }
+  var form=document.getElementById("xian-gate-form"),input=document.getElementById("xian-gate-input"),err=document.getElementById("xian-gate-err");
+  if(document.documentElement.classList.contains("xian-gate-locked"))setTimeout(function(){try{input.focus();}catch(e){}},60);
+  form.addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var value=input.value;
+    Promise.all([digest("xian-apps-gate-v1:",value),digest("xian-apps-share-v1:xian-xian-mei-shi:",value)]).then(function(hexes){
+      if(hexes[0]===HASH){try{localStorage.setItem("xian-apps-gate-v1",HASH);}catch(e){}}
+      else if(hexes[1]===SHARE_HASH){try{localStorage.setItem(SHARE_KEY,SHARE_HASH);}catch(e){}}
+      else{err.textContent="密碼不對，再試一次";input.value="";input.focus();return;}
+      document.documentElement.classList.remove("xian-gate-locked");input.value="";err.textContent="";window.scrollTo(0,0);
+    });
+  });
+  document.getElementById("xian-gate-lock").addEventListener("click",function(){
+    try{localStorage.removeItem("xian-apps-gate-v1");localStorage.removeItem(SHARE_KEY);}catch(e){}
+    document.documentElement.classList.add("xian-gate-locked");input.value="";err.textContent="";
+    setTimeout(function(){try{input.focus();}catch(e){}},60);
+  });
+})();
+</script>
+
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <img src="icon.svg" alt="台指期">
+      <h1>台指期看盤</h1>
+      <span class="ver">v1.0</span>
+      <span class="session-pill" id="sessionPill">載入時間…</span>
+    </div>
+    <div class="top-tools">
+      <button type="button" class="tool-btn" id="btnReload">↻ 重整圖表</button>
+      <button type="button" class="tool-btn" id="btnTheme">🌙 深色</button>
+      <a class="tool-btn" href="https://soso20261213.github.io/pppchin/">🏠 回嫻嫻沒事</a>
+    </div>
+  </header>
+
+  <div class="live-bar">
+    <a class="live-btn" href="https://www.cmoney.tw/forum/futures/TXF1?s=p" target="_blank" rel="noopener">⚡ 開啟秒級即時夜盤（含內外盤）</a>
+    <a class="live-btn sub" href="https://www.cmoney.tw/forum/futures/TXF1" target="_blank" rel="noopener">☀️ CMoney 日盤即時</a>
+    <a class="live-btn sub" href="https://tw.stock.yahoo.com/future/futures.html" target="_blank" rel="noopener">📊 Yahoo 股市期貨</a>
+  </div>
+
+  <section class="card" aria-label="台指期走勢圖">
+    <div class="sym-tabs" id="symTabs" role="tablist">
+      <button type="button" class="sym-btn on" data-sym="TAIFEX:TXF1!">台指期（大台）</button>
+      <button type="button" class="sym-btn" data-sym="TAIFEX:MXF1!">小台指</button>
+      <button type="button" class="sym-btn" data-sym="TWSE:TAIEX">加權指數</button>
+      <button type="button" class="sym-btn" data-sym="CME_MINI:NQ1!">小那斯達克期</button>
+    </div>
+
+    <div class="ctrl-row">
+      <div class="int-group" id="intGroup" role="group" aria-label="K線週期">
+        <button type="button" class="int-btn" data-int="1">1分</button>
+        <button type="button" class="int-btn on" data-int="5">5分</button>
+        <button type="button" class="int-btn" data-int="15">15分</button>
+        <button type="button" class="int-btn" data-int="60">60分</button>
+        <button type="button" class="int-btn" data-int="D">日線</button>
+      </div>
+    </div>
+
+    <div class="tv-info-wrap" id="tvInfoWrap"></div>
+    <div class="tv-chart-wrap" id="tvChartWrap"></div>
+
+    <p class="note">
+      💡 畫面無廣告、無留言干擾。圖表由 TradingView 官方提供（台指期免費源約延遲 15 分鐘）；要看<b>秒級即時跳動與內外盤張數</b>，請直接點上方紅色的「⚡ 開啟秒級即時夜盤」。
+    </p>
+  </section>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var STORE_KEY = "xian-txf-prefs-v1";
+  var prefs = { sym: "TAIFEX:TXF1!", interval: "5", theme: "light" };
+  try {
+    var saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+    if (saved && typeof saved === "object") {
+      if (saved.sym) prefs.sym = saved.sym;
+      if (saved.interval) prefs.interval = saved.interval;
+      if (saved.theme === "dark" || saved.theme === "light") prefs.theme = saved.theme;
+    }
+  } catch (e) {}
+
+  function savePrefs() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(prefs)); } catch (e) {}
+  }
+
+  function applyTheme() {
+    var isDark = prefs.theme === "dark";
+    document.body.classList.toggle("dark", isDark);
+    var btn = document.getElementById("btnTheme");
+    if (btn) btn.textContent = isDark ? "☀️ 淺色" : "🌙 深色";
+  }
+
+  function syncActiveButtons() {
+    document.querySelectorAll("#symTabs .sym-btn").forEach(function(b) {
+      b.classList.toggle("on", b.getAttribute("data-sym") === prefs.sym);
+    });
+    document.querySelectorAll("#intGroup .int-btn").forEach(function(b) {
+      b.classList.toggle("on", b.getAttribute("data-int") === prefs.interval);
+    });
+  }
+
+  function renderWidgets() {
+    var infoWrap = document.getElementById("tvInfoWrap");
+    var chartWrap = document.getElementById("tvChartWrap");
+    if (!infoWrap || !chartWrap) return;
+
+    infoWrap.innerHTML = "";
+    var infoContainer = document.createElement("div");
+    infoContainer.className = "tradingview-widget-container";
+    var infoTarget = document.createElement("div");
+    infoTarget.className = "tradingview-widget-container__widget";
+    infoContainer.appendChild(infoTarget);
+    var s1 = document.createElement("script");
+    s1.type = "text/javascript";
+    s1.async = true;
+    s1.src = "https://s3.tradingview.com/external-embedding/embed-widget-symbol-info.js";
+    s1.textContent = JSON.stringify({
+      symbol: prefs.sym,
+      width: "100%",
+      locale: "zh_TW",
+      colorTheme: prefs.theme,
+      isTransparent: false
+    });
+    infoContainer.appendChild(s1);
+    infoWrap.appendChild(infoContainer);
+
+    chartWrap.innerHTML = "";
+    var chartContainer = document.createElement("div");
+    chartContainer.className = "tradingview-widget-container";
+    chartContainer.style.height = "100%";
+    chartContainer.style.width = "100%";
+    var chartTarget = document.createElement("div");
+    chartTarget.className = "tradingview-widget-container__widget";
+    chartTarget.style.height = "100%";
+    chartTarget.style.width = "100%";
+    chartContainer.appendChild(chartTarget);
+    var s2 = document.createElement("script");
+    s2.type = "text/javascript";
+    s2.async = true;
+    s2.src = "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
+    s2.textContent = JSON.stringify({
+      autosize: true,
+      symbol: prefs.sym,
+      interval: prefs.interval,
+      timezone: "Asia/Taipei",
+      theme: prefs.theme,
+      style: "1",
+      locale: "zh_TW",
+      allow_symbol_change: true,
+      calendar: false,
+      hide_side_toolbar: true,
+      support_host: "https://www.tradingview.com"
+    });
+    chartContainer.appendChild(s2);
+    chartWrap.appendChild(chartContainer);
+  }
+
+  function updateSessionClock() {
+    var pill = document.getElementById("sessionPill");
+    if (!pill) return;
+    try {
+      var now = new Date();
+      var parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Taipei",
+        weekday: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+      }).formatToParts(now);
+      var map = {};
+      parts.forEach(function(p) { map[p.type] = p.value; });
+      var wd = map.weekday;
+      var hh = parseInt(map.hour, 10) % 24;
+      var mm = parseInt(map.minute, 10);
+      var hm = hh * 60 + mm;
+      var timeStr = String(hh).padStart(2, "0") + ":" + String(mm).padStart(2, "0") + ":" + map.second;
+      var isWk = (wd !== "Sat" && wd !== "Sun");
+      var isDay = isWk && hm >= 8 * 60 + 45 && hm <= 13 * 60 + 45;
+      var isNight = (isWk && hm >= 15 * 60) || ((wd === "Tue" || wd === "Wed" || wd === "Thu" || wd === "Fri" || wd === "Sat") && hm <= 5 * 60);
+      pill.className = "session-pill" + (isDay ? " live" : isNight ? " night" : "");
+      pill.textContent = (isDay ? "🟢 日盤交易中 " : isNight ? "🌙 夜盤交易中 " : "⏸ 休市／盤間 ") + timeStr;
+    } catch (e) {}
+  }
+
+  document.getElementById("symTabs").addEventListener("click", function(e) {
+    var b = e.target.closest(".sym-btn");
+    if (!b) return;
+    prefs.sym = b.getAttribute("data-sym");
+    savePrefs();
+    syncActiveButtons();
+    renderWidgets();
+  });
+
+  document.getElementById("intGroup").addEventListener("click", function(e) {
+    var b = e.target.closest(".int-btn");
+    if (!b) return;
+    prefs.interval = b.getAttribute("data-int");
+    savePrefs();
+    syncActiveButtons();
+    renderWidgets();
+  });
+
+  document.getElementById("btnTheme").addEventListener("click", function() {
+    prefs.theme = prefs.theme === "dark" ? "light" : "dark";
+    savePrefs();
+    applyTheme();
+    renderWidgets();
+  });
+
+  document.getElementById("btnReload").addEventListener("click", function() {
+    renderWidgets();
+  });
+
+  applyTheme();
+  syncActiveButtons();
+  renderWidgets();
+  updateSessionClock();
+  setInterval(updateSessionClock, 1000);
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js").catch(function() {});
+  }
+})();
+</script>
+</body>
+</html>

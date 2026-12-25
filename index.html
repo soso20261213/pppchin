@@ -22,14 +22,14 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#f6f2e8">
-<meta name="version" content="standalone97">
+<meta name="version" content="standalone98">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-v2.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-v2.svg">
 <style>.xm-version{text-align:center;color:#8c8070;font-size:11px;padding:10px 0 4px;font-family:system-ui,sans-serif;}</style>
 <title>嫻嫻沒事</title>
 <style>body{margin:0;padding:10px;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));background:#f6f2e8}</style>
-<meta name="app-version" content="v1.18">
+<meta name="app-version" content="v1.19">
 </head>
 <body>
 <div id="xian-gate" data-html2canvas-ignore="true">
@@ -292,6 +292,7 @@ function xianSha256(input){
     <input class="xm-search" id="xm-search" type="search" placeholder="搜尋連結名稱，例：銀行、youtube、姓名" aria-label="搜尋連結" />
     <button class="xm-clear" id="xm-clear" type="button">清除</button>
     <div class="xm-export-btns">
+      <a class="xm-expbtn xm-clockbtn" href="https://soso20261213.github.io/pppchin/txf/" target="_blank" rel="noopener" title="台指期大台、小台、加權走勢與即時夜盤">台指期</a>
       <a class="xm-expbtn xm-clockbtn" href="https://soso20261213.github.io/pppchin/clock/" target="_blank" rel="noopener" title="時鐘、鬧鐘、計時器、碼表">鬧鐘</a>
       <div class="xm-savewrap" id="xm-savewrap">
         <button class="xm-expbtn" id="xm-save-btn" type="button" aria-expanded="false" aria-controls="xm-savemenu" title="選擇存檔方式">存檔</button>
@@ -338,7 +339,8 @@ var CATS=[
 ["SO里","https://soso20261213.github.io/pppchin8/","SO里 有購好丸 阿里 阿里貿易 海快 集運 積材 交易明細 朱二"],
 ["丸烘培","https://soso20261213.github.io/pppchin9/","丸烘培 烘焙 備料 抹醬 胖貝 小貝 磅蛋糕 費南雪 溫濕度"],
 ["錢用不丸","https://soso20261213.github.io/pppchin11/","錢用不丸 朱三丸記 記帳 語音記帳 記事 月曆 天氣"],
-["台日韓天氣","https://soso20261213.github.io/pppchin12/","台日韓天氣 台灣 日本 韓國 天氣 雷達 機場 颱風 地震"]
+["台日韓天氣","https://soso20261213.github.io/pppchin12/","台日韓天氣 台灣 日本 韓國 天氣 雷達 機場 颱風 地震"],
+["台指期","https://soso20261213.github.io/pppchin/txf/","台指期 TXF1 大台 小台 夜盤 期貨 走勢"]
 ]},
 {name:"影音娛樂",color:"#ffedae",bg:"#ecc95e",head:"#f7de90",links:[
 ["youtube","https://www.youtube.com/"],
@@ -1195,11 +1197,11 @@ cjBuildSection();
 if(location.hash==="#cangjie"||location.hash==="#xm-cangjie")setTimeout(cjScrollTo,150);
 })();
 </script>
-<div class="xm-version">standalone97</div>
+<div class="xm-version">standalone98</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
-<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v1.18</div>
+<div id="app-ver-pill" aria-label="版本" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:8px;z-index:7999;padding:2px 7px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid rgba(110,95,75,.28);color:#5c5042;font-size:10.5px;font-weight:700;letter-spacing:.3px;pointer-events:none;font-family:ui-monospace,Consolas,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.08)">v1.19</div>
 <style>@media print{#app-ver-pill{display:none!important}}</style>
 </body>
 </html>
