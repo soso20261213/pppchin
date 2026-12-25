@@ -21,56 +21,95 @@ html:not(.xian-gate-locked) #xian-gate{display:none!important;}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#b4432a">
-<meta name="app-version" content="v1.0">
+<meta name="app-version" content="v2.0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
-<title>嫻嫻台指期</title>
+<title>台指夜盤即時</title>
 <style>
 *{box-sizing:border-box}
-:root{--bg:#f6f2e8;--card:#fffdf8;--tray:#eee5d6;--ink:#3d352d;--sub:#6f6455;--line:#dfd6c6;--red:#b4432a;--red-deep:#8f2f1a;--green:#1b7a3d;--green-bg:#e3f3e8;--amber:#9a5608}
-body.dark{--bg:#131722;--card:#1e222d;--tray:#2a2e39;--ink:#eceef5;--sub:#a3a8b8;--line:#363a45;--green-bg:#1a3625}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%}
+:root{
+  --bg:#f6f2e8;--card:#fffdf8;--tray:#eee5d6;--ink:#2f2922;--sub:#6f6455;--line:#dfd6c6;
+  --up:#d93025;--up-bg:#fdecea;--down:#137333;--down-bg:#e6f4ea;--flat:#6f6455;
+  --vwap:#d97706;--accent:#b4432a;--grid:rgba(120,104,82,.15);--cross:rgba(60,50,38,.45);
+}
+body.dark{
+  --bg:#121620;--card:#1b202c;--tray:#262c3b;--ink:#eef1f7;--sub:#9ba3b4;--line:#313849;
+  --up:#ff5b57;--up-bg:rgba(255,91,87,.16);--down:#26c281;--down-bg:rgba(38,194,129,.16);--flat:#9ba3b4;
+  --vwap:#fbbf24;--accent:#d95b43;--grid:rgba(160,174,198,.12);--cross:rgba(220,228,242,.45);
+}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;font-size:16px;line-height:1.4;-webkit-text-size-adjust:100%}
 button,a{font:inherit;color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:12px 12px calc(56px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}
+.wrap{max-width:1080px;margin:0 auto;padding:10px 12px calc(52px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px}
 
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 2px 10px rgba(64,49,28,.06)}
-.brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.brand img{width:38px;height:38px;border-radius:10px;display:block}
-.brand h1{margin:0;font-size:22px;font-weight:900;letter-spacing:.04em}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:0 2px 10px rgba(64,49,28,.06)}
+.brand{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.brand img{width:34px;height:34px;border-radius:9px;display:block}
+.brand h1{margin:0;font-size:21px;font-weight:900;letter-spacing:.03em}
 .ver{font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--tray);color:var(--sub);border:1px solid var(--line)}
-.session-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:15px;font-weight:800;background:var(--tray);color:var(--ink);border:1px solid var(--line);white-space:nowrap}
-.session-pill.live{background:var(--green-bg);color:var(--green);border-color:#8fd4a4}
-.session-pill.night{background:#242947;color:#fde68a;border-color:#535c91}
-.top-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.tool-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:42px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;font-weight:800;text-decoration:none;cursor:pointer;white-space:nowrap}
+.session-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:14px;font-weight:800;background:var(--tray);color:var(--ink);border:1px solid var(--line);white-space:nowrap}
+.session-pill.live{background:var(--down-bg);color:var(--down);border-color:rgba(19,115,51,.35)}
+.session-pill.night{background:#1f2544;color:#fde68a;border-color:#4b5588}
+.live-dot{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
+.session-pill.live .live-dot,.session-pill.night .live-dot{animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
+.top-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tool-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:38px;padding:5px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:800;text-decoration:none;cursor:pointer;white-space:nowrap}
 .tool-btn:hover{filter:brightness(.95)}
 
-.live-bar{display:flex;gap:8px;flex-wrap:wrap}
-.live-btn{flex:1 1 200px;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:50px;padding:10px 16px;border-radius:14px;border:2px solid var(--red-deep);background:linear-gradient(135deg,#c94b30,#9e311a);color:#fff;font-size:19px;font-weight:900;text-decoration:none;box-shadow:0 3px 10px rgba(180,67,42,.26);text-align:center}
-.live-btn.sub{flex:1 1 130px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);font-size:17px;font-weight:800;box-shadow:none}
-.live-btn:active{transform:scale(.98)}
+.quote-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 2px 10px rgba(64,49,28,.06);display:flex;flex-direction:column;gap:12px}
+.quote-main{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.price-block{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.price-now{font-size:clamp(38px,7vw,54px);font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1;transition:background-color .25s ease;padding:2px 6px;border-radius:10px}
+.price-now.flash-up{background:var(--up-bg)}
+.price-now.flash-down{background:var(--down-bg)}
+.price-chg{font-size:clamp(20px,3.6vw,26px);font-weight:900;font-variant-numeric:tabular-nums;padding:4px 10px;border-radius:10px}
+.is-up{color:var(--up)}
+.is-down{color:var(--down)}
+.is-flat{color:var(--flat)}
+.price-chg.is-up{background:var(--up-bg)}
+.price-chg.is-down{background:var(--down-bg)}
+.price-chg.is-flat{background:var(--tray)}
 
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 2px 10px rgba(64,49,28,.06)}
-.sym-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-@media(max-width:540px){.sym-tabs{grid-template-columns:repeat(2,1fr)}}
-.sym-btn{min-height:48px;padding:8px 6px;border-radius:12px;border:1.5px solid var(--line);background:var(--tray);color:var(--ink);font-size:18px;font-weight:800;cursor:pointer;white-space:nowrap}
-.sym-btn.on{background:var(--red);border-color:var(--red-deep);color:#fff;box-shadow:0 2px 8px rgba(180,67,42,.25)}
+.quote-meta{display:flex;flex-direction:column;align-items:flex-end;gap:3px;font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}
+.quote-meta b{color:var(--ink)}
+@media(max-width:600px){.quote-meta{align-items:flex-start}}
 
-.ctrl-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px}
-.int-group{display:flex;gap:6px;flex-wrap:wrap}
-.int-btn{min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;font-weight:800;cursor:pointer}
-.int-btn.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.stats-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+@media(max-width:760px){.stats-grid{grid-template-columns:repeat(3,1fr)}}
+.stat-box{background:var(--tray);border:1px solid var(--line);border-radius:11px;padding:7px 10px;display:flex;flex-direction:column;gap:2px}
+.stat-lbl{font-size:12.5px;font-weight:700;color:var(--sub)}
+.stat-val{font-size:17px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--ink)}
+.stat-val.is-up{color:var(--up)}
+.stat-val.is-down{color:var(--down)}
 
-.tv-info-wrap{margin-top:10px;border-radius:12px;overflow:hidden;border:1px solid var(--line);min-height:140px}
-.tv-chart-wrap{margin-top:10px;border-radius:12px;overflow:hidden;border:1px solid var(--line);height:clamp(410px,60dvh,640px)}
-.note{margin:10px 2px 0;font-size:14.5px;color:var(--sub);line-height:1.6}
+.chart-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 2px 10px rgba(64,49,28,.06);display:flex;flex-direction:column;gap:8px}
+.chart-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.mode-group{display:flex;gap:6px;flex-wrap:wrap}
+.mode-btn{min-height:38px;padding:5px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:800;cursor:pointer}
+.mode-btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13.5px;font-weight:700;color:var(--sub)}
+.lg-item{display:inline-flex;align-items:center;gap:5px}
+.lg-dot{width:10px;height:3px;border-radius:2px;display:inline-block}
+.lg-dash{width:12px;height:0;border-top:2px dashed var(--sub);display:inline-block}
+
+.inspect-bar{min-height:26px;padding:4px 10px;border-radius:9px;background:var(--tray);border:1px solid var(--line);font-size:13.5px;font-weight:700;color:var(--sub);display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.inspect-bar b{color:var(--ink)}
+.inspect-bar .is-up{color:var(--up)}
+.inspect-bar .is-down{color:var(--down)}
+
+.canvas-wrap{position:relative;width:100%;height:clamp(340px,54dvh,540px);border-radius:12px;border:1px solid var(--line);overflow:hidden;background:var(--card);touch-action:pan-y}
+.canvas-wrap canvas{display:block;width:100%;height:100%;cursor:crosshair}
+.chart-status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:var(--sub);background:var(--card);z-index:2;padding:16px;text-align:center}
+.chart-status.hide{display:none}
+
+.foot-note{margin:2px 2px 0;font-size:13px;color:var(--sub);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 </style>
 </head>
 <body>
 <div id="xian-gate" data-html2canvas-ignore="true">
   <form class="xian-gate-card" id="xian-gate-form" autocomplete="off">
-    <h1>嫻嫻台指期</h1>
+    <h1>台指夜盤即時</h1>
     <p>輸入一次，這台裝置會記住</p>
     <input id="xian-gate-input" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="密碼" placeholder="密碼">
     <button type="submit">進入</button>
@@ -134,64 +173,101 @@ button,a{font:inherit;color:inherit}
 <div class="wrap">
   <header class="topbar">
     <div class="brand">
-      <img src="icon.svg" alt="台指期">
-      <h1>台指期看盤</h1>
-      <span class="ver">v1.0</span>
-      <span class="session-pill" id="sessionPill">載入時間…</span>
+      <img src="icon.svg" alt="台指夜盤">
+      <h1>台指夜盤即時</h1>
+      <span class="ver">v2.0</span>
+      <span class="session-pill" id="sessionPill"><span class="live-dot"></span><span id="sessionText">連線中…</span></span>
     </div>
     <div class="top-tools">
-      <button type="button" class="tool-btn" id="btnReload">↻ 重整圖表</button>
+      <button type="button" class="tool-btn" id="btnReload">↻ 立即更新</button>
       <button type="button" class="tool-btn" id="btnTheme">🌙 深色</button>
       <a class="tool-btn" href="https://soso20261213.github.io/pppchin/">🏠 回嫻嫻沒事</a>
     </div>
   </header>
 
-  <div class="live-bar">
-    <a class="live-btn" href="https://www.cmoney.tw/forum/futures/TXF1?s=p" target="_blank" rel="noopener">⚡ 開啟秒級即時夜盤（含內外盤）</a>
-    <a class="live-btn sub" href="https://www.cmoney.tw/forum/futures/TXF1" target="_blank" rel="noopener">☀️ CMoney 日盤即時</a>
-    <a class="live-btn sub" href="https://tw.stock.yahoo.com/future/futures.html" target="_blank" rel="noopener">📊 Yahoo 股市期貨</a>
-  </div>
-
-  <section class="card" aria-label="台指期走勢圖">
-    <div class="sym-tabs" id="symTabs" role="tablist">
-      <button type="button" class="sym-btn on" data-sym="TAIFEX:TXF1!">台指期（大台）</button>
-      <button type="button" class="sym-btn" data-sym="TAIFEX:MXF1!">小台指</button>
-      <button type="button" class="sym-btn" data-sym="TWSE:TAIEX">加權指數</button>
-      <button type="button" class="sym-btn" data-sym="CME_MINI:NQ1!">小那斯達克期</button>
-    </div>
-
-    <div class="ctrl-row">
-      <div class="int-group" id="intGroup" role="group" aria-label="K線週期">
-        <button type="button" class="int-btn" data-int="1">1分</button>
-        <button type="button" class="int-btn on" data-int="5">5分</button>
-        <button type="button" class="int-btn" data-int="15">15分</button>
-        <button type="button" class="int-btn" data-int="60">60分</button>
-        <button type="button" class="int-btn" data-int="D">日線</button>
+  <section class="quote-card" aria-label="台指期即時報價">
+    <div class="quote-main">
+      <div class="price-block">
+        <div class="price-now is-flat" id="priceNow">-----</div>
+        <div class="price-chg is-flat" id="priceChg">-- (--%)</div>
+      </div>
+      <div class="quote-meta">
+        <div>最新成交：<b id="tradeTime">--:--:--</b></div>
+        <div id="sessionSub">台指期近月（TXF・夜盤＋日盤即時）</div>
       </div>
     </div>
 
-    <div class="tv-info-wrap" id="tvInfoWrap"></div>
-    <div class="tv-chart-wrap" id="tvChartWrap"></div>
+    <div class="stats-grid">
+      <div class="stat-box"><span class="stat-lbl">開盤</span><span class="stat-val" id="stOpen">--</span></div>
+      <div class="stat-box"><span class="stat-lbl">最高</span><span class="stat-val" id="stHigh">--</span></div>
+      <div class="stat-box"><span class="stat-lbl">最低</span><span class="stat-val" id="stLow">--</span></div>
+      <div class="stat-box"><span class="stat-lbl">昨收參考</span><span class="stat-val" id="stPrev">--</span></div>
+      <div class="stat-box"><span class="stat-lbl">成交口數</span><span class="stat-val" id="stVol">--</span></div>
+      <div class="stat-box"><span class="stat-lbl">委買 / 委賣</span><span class="stat-val" id="stBidAsk">-- / --</span></div>
+    </div>
+  </section>
 
-    <p class="note">
-      💡 畫面無廣告、無留言干擾。圖表由 TradingView 官方提供（台指期免費源約延遲 15 分鐘）；要看<b>秒級即時跳動與內外盤張數</b>，請直接點上方紅色的「⚡ 開啟秒級即時夜盤」。
-    </p>
+  <section class="chart-card" aria-label="台指夜盤即時走勢圖">
+    <div class="chart-head">
+      <div class="mode-group" id="modeGroup" role="tablist">
+        <button type="button" class="mode-btn on" data-mode="intraday">即時分時</button>
+        <button type="button" class="mode-btn" data-mode="1m">1分K</button>
+        <button type="button" class="mode-btn" data-mode="5m">5分K</button>
+        <button type="button" class="mode-btn" data-mode="15m">15分K</button>
+        <button type="button" class="mode-btn" data-mode="D">日K</button>
+      </div>
+      <div class="legend" id="chartLegend">
+        <span class="lg-item"><i class="lg-dot" style="background:var(--up)"></i>漲 / <i class="lg-dot" style="background:var(--down)"></i>跌</span>
+        <span class="lg-item" id="lgVwap"><i class="lg-dot" style="background:var(--vwap)"></i>均價線</span>
+        <span class="lg-item" id="lgPrev"><i class="lg-dash"></i>昨收線</span>
+      </div>
+    </div>
+
+    <div class="inspect-bar" id="inspectBar">滑鼠移過或手指滑動圖表可查看各時間點價量</div>
+
+    <div class="canvas-wrap" id="canvasWrap">
+      <canvas id="txfCanvas"></canvas>
+      <div class="chart-status" id="chartStatus">載入即時走勢圖中…</div>
+    </div>
+
+    <div class="foot-note">
+      <span id="feedInfo">資料來源：鉅亨網期貨即時行情（無延遲・每 2 秒自動跳動）</span>
+      <span id="syncInfo">同步中…</span>
+    </div>
   </section>
 </div>
 
 <script>
 (function(){
   "use strict";
-  var STORE_KEY = "xian-txf-prefs-v1";
-  var prefs = { sym: "TAIFEX:TXF1!", interval: "5", theme: "light" };
+  var SYMBOL = "TWF:TXF:FUTURES";
+  var QUOTE_URL = "https://ws.api.cnyes.com/ws/api/v1/quote/quotes/" + SYMBOL + "?column=B,D";
+  var STORE_KEY = "xian-txf-v2-prefs";
+
+  var prefs = { mode: "intraday", theme: "light" };
   try {
     var saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
     if (saved && typeof saved === "object") {
-      if (saved.sym) prefs.sym = saved.sym;
-      if (saved.interval) prefs.interval = saved.interval;
+      if (["intraday","1m","5m","15m","D"].indexOf(saved.mode) >= 0) prefs.mode = saved.mode;
       if (saved.theme === "dark" || saved.theme === "light") prefs.theme = saved.theme;
     }
   } catch (e) {}
+
+  var state = {
+    quote: null,
+    lastPrice: null,
+    sessions: [],
+    bars: [],
+    hoverIdx: -1,
+    isLive: false,
+    liveKind: "closed",
+    lastQuoteAt: 0,
+    lastChartAt: 0,
+    quoteTimer: null,
+    chartTimer: null,
+    quoteBusy: false,
+    chartBusy: false
+  };
 
   function savePrefs() {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(prefs)); } catch (e) {}
@@ -202,135 +278,763 @@ button,a{font:inherit;color:inherit}
     document.body.classList.toggle("dark", isDark);
     var btn = document.getElementById("btnTheme");
     if (btn) btn.textContent = isDark ? "☀️ 淺色" : "🌙 深色";
+    drawChart();
   }
 
-  function syncActiveButtons() {
-    document.querySelectorAll("#symTabs .sym-btn").forEach(function(b) {
-      b.classList.toggle("on", b.getAttribute("data-sym") === prefs.sym);
+  function syncModeButtons() {
+    document.querySelectorAll("#modeGroup .mode-btn").forEach(function(b) {
+      b.classList.toggle("on", b.getAttribute("data-mode") === prefs.mode);
     });
-    document.querySelectorAll("#intGroup .int-btn").forEach(function(b) {
-      b.classList.toggle("on", b.getAttribute("data-int") === prefs.interval);
+    var isDaily = prefs.mode === "D";
+    var lgVwap = document.getElementById("lgVwap");
+    var lgPrev = document.getElementById("lgPrev");
+    if (lgVwap) lgVwap.innerHTML = isDaily
+      ? '<i class="lg-dot" style="background:var(--vwap)"></i>MA5 / <i class="lg-dot" style="background:#3b82f6"></i>MA20'
+      : '<i class="lg-dot" style="background:var(--vwap)"></i>均價線';
+    if (lgPrev) lgPrev.style.display = isDaily ? "none" : "inline-flex";
+  }
+
+  function fmtNum(n, digits) {
+    if (n == null || !isFinite(n)) return "--";
+    return Number(n).toLocaleString("en-US", {
+      minimumFractionDigits: digits || 0,
+      maximumFractionDigits: digits || 0
     });
   }
 
-  function renderWidgets() {
-    var infoWrap = document.getElementById("tvInfoWrap");
-    var chartWrap = document.getElementById("tvChartWrap");
-    if (!infoWrap || !chartWrap) return;
-
-    infoWrap.innerHTML = "";
-    var infoContainer = document.createElement("div");
-    infoContainer.className = "tradingview-widget-container";
-    var infoTarget = document.createElement("div");
-    infoTarget.className = "tradingview-widget-container__widget";
-    infoContainer.appendChild(infoTarget);
-    var s1 = document.createElement("script");
-    s1.type = "text/javascript";
-    s1.async = true;
-    s1.src = "https://s3.tradingview.com/external-embedding/embed-widget-symbol-info.js";
-    s1.textContent = JSON.stringify({
-      symbol: prefs.sym,
-      width: "100%",
-      locale: "zh_TW",
-      colorTheme: prefs.theme,
-      isTransparent: false
-    });
-    infoContainer.appendChild(s1);
-    infoWrap.appendChild(infoContainer);
-
-    chartWrap.innerHTML = "";
-    var chartContainer = document.createElement("div");
-    chartContainer.className = "tradingview-widget-container";
-    chartContainer.style.height = "100%";
-    chartContainer.style.width = "100%";
-    var chartTarget = document.createElement("div");
-    chartTarget.className = "tradingview-widget-container__widget";
-    chartTarget.style.height = "100%";
-    chartTarget.style.width = "100%";
-    chartContainer.appendChild(chartTarget);
-    var s2 = document.createElement("script");
-    s2.type = "text/javascript";
-    s2.async = true;
-    s2.src = "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
-    s2.textContent = JSON.stringify({
-      autosize: true,
-      symbol: prefs.sym,
-      interval: prefs.interval,
-      timezone: "Asia/Taipei",
-      theme: prefs.theme,
-      style: "1",
-      locale: "zh_TW",
-      allow_symbol_change: true,
-      calendar: false,
-      hide_side_toolbar: true,
-      support_host: "https://www.tradingview.com"
-    });
-    chartContainer.appendChild(s2);
-    chartWrap.appendChild(chartContainer);
+  function fmtTaipei(tsSec, mode) {
+    if (!tsSec) return "--";
+    var d = new Date(tsSec * 1000);
+    var opts = { timeZone: "Asia/Taipei", hour12: false };
+    if (mode === "time") {
+      opts.hour = "2-digit"; opts.minute = "2-digit"; opts.second = "2-digit";
+    } else if (mode === "hm") {
+      opts.hour = "2-digit"; opts.minute = "2-digit";
+    } else if (mode === "mdhm") {
+      opts.month = "2-digit"; opts.day = "2-digit"; opts.hour = "2-digit"; opts.minute = "2-digit";
+    } else if (mode === "md") {
+      opts.month = "2-digit"; opts.day = "2-digit";
+    } else {
+      opts.year = "numeric"; opts.month = "2-digit"; opts.day = "2-digit";
+    }
+    var parts = new Intl.DateTimeFormat("en-US", opts).formatToParts(d);
+    var m = {};
+    parts.forEach(function(p) { m[p.type] = p.value; });
+    var hh = m.hour ? String(parseInt(m.hour, 10) % 24).padStart(2, "0") : "";
+    if (mode === "time") return hh + ":" + m.minute + ":" + m.second;
+    if (mode === "hm") return hh + ":" + m.minute;
+    if (mode === "mdhm") return m.month + "/" + m.day + " " + hh + ":" + m.minute;
+    if (mode === "md") return m.month + "/" + m.day;
+    return m.year + "/" + m.month + "/" + m.day;
   }
 
-  function updateSessionClock() {
+  function colorClass(val, ref) {
+    if (val == null || ref == null || !isFinite(val) || !isFinite(ref)) return "is-flat";
+    if (val > ref) return "is-up";
+    if (val < ref) return "is-down";
+    return "is-flat";
+  }
+
+  function updateSessionBadge() {
     var pill = document.getElementById("sessionPill");
-    if (!pill) return;
-    try {
-      var now = new Date();
-      var parts = new Intl.DateTimeFormat("en-US", {
-        timeZone: "Asia/Taipei",
-        weekday: "short",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false
-      }).formatToParts(now);
-      var map = {};
-      parts.forEach(function(p) { map[p.type] = p.value; });
-      var wd = map.weekday;
-      var hh = parseInt(map.hour, 10) % 24;
-      var mm = parseInt(map.minute, 10);
-      var hm = hh * 60 + mm;
-      var timeStr = String(hh).padStart(2, "0") + ":" + String(mm).padStart(2, "0") + ":" + map.second;
-      var isWk = (wd !== "Sat" && wd !== "Sun");
-      var isDay = isWk && hm >= 8 * 60 + 45 && hm <= 13 * 60 + 45;
-      var isNight = (isWk && hm >= 15 * 60) || ((wd === "Tue" || wd === "Wed" || wd === "Thu" || wd === "Fri" || wd === "Sat") && hm <= 5 * 60);
-      pill.className = "session-pill" + (isDay ? " live" : isNight ? " night" : "");
-      pill.textContent = (isDay ? "🟢 日盤交易中 " : isNight ? "🌙 夜盤交易中 " : "⏸ 休市／盤間 ") + timeStr;
-    } catch (e) {}
+    var text = document.getElementById("sessionText");
+    var sub = document.getElementById("sessionSub");
+    if (!pill || !text) return;
+
+    var nowSec = Math.floor(Date.now() / 1000);
+    var nowTime = fmtTaipei(nowSec, "time");
+    var sessions = state.sessions || [];
+    var active = null;
+    var nextOpen = null;
+
+    for (var i = 0; i < sessions.length; i++) {
+      var s = sessions[i];
+      if (!Array.isArray(s) || s.length < 2) continue;
+      if (nowSec >= s[0] && nowSec <= s[1]) { active = s; break; }
+      if (s[0] > nowSec && (!nextOpen || s[0] < nextOpen[0])) nextOpen = s;
+    }
+
+    if (active) {
+      var startHr = parseInt(fmtTaipei(active[0], "hm").slice(0, 2), 10);
+      var isNight = startHr >= 14 || startHr < 6;
+      state.isLive = true;
+      state.liveKind = isNight ? "night" : "day";
+      pill.className = "session-pill " + (isNight ? "night" : "live");
+      text.textContent = (isNight ? "夜盤即時中 " : "日盤即時中 ") + nowTime;
+      if (sub) sub.textContent = "本盤時段：" + fmtTaipei(active[0], "mdhm") + " ～ " + fmtTaipei(active[1], "hm");
+    } else if (sessions.length) {
+      state.isLive = false;
+      state.liveKind = "closed";
+      pill.className = "session-pill";
+      text.textContent = "休市中 " + nowTime;
+      if (sub) {
+        var lastS = sessions[0];
+        var nextTxt = nextOpen ? "｜下次開盤 " + fmtTaipei(nextOpen[0], "mdhm") : "";
+        var lastTxt = (lastS && lastS.length >= 2) ? ("最近一盤 " + fmtTaipei(lastS[0], "mdhm") + "～" + fmtTaipei(lastS[1], "hm")) : "台指期近月（TXF）";
+        sub.textContent = lastTxt + nextTxt;
+      }
+    } else {
+      // Fallback clock check before first API response
+      var hr = parseInt(nowTime.slice(0, 2), 10);
+      var mn = parseInt(nowTime.slice(3, 5), 10);
+      var hm = hr * 60 + mn;
+      var isNightFb = hm >= 15 * 60 || hm <= 5 * 60;
+      var isDayFb = hm >= 8 * 60 + 45 && hm <= 13 * 60 + 45;
+      pill.className = "session-pill" + (isNightFb ? " night" : isDayFb ? " live" : "");
+      text.textContent = (isNightFb ? "夜盤 " : isDayFb ? "日盤 " : "盤間 ") + nowTime;
+    }
   }
 
-  document.getElementById("symTabs").addEventListener("click", function(e) {
-    var b = e.target.closest(".sym-btn");
-    if (!b) return;
-    prefs.sym = b.getAttribute("data-sym");
-    savePrefs();
-    syncActiveButtons();
-    renderWidgets();
+  function renderQuote(q) {
+    if (!q) return;
+    var price = Number(q["6"]);
+    var prev = Number(q["21"]);
+    var chg = q["11"] != null ? Number(q["11"]) : (isFinite(price) && isFinite(prev) ? price - prev : NaN);
+    var pct = q["56"] != null ? Number(q["56"]) : (isFinite(chg) && prev ? (chg / prev) * 100 : NaN);
+    var open = Number(q["19"]);
+    var high = Number(q["12"]);
+    var low = Number(q["13"]);
+    var vol = Number(q["200013"] != null ? q["200013"] : q["800001"]);
+    var bid = q["22"] != null ? Number(q["22"]) : NaN;
+    var ask = q["25"] != null ? Number(q["25"]) : NaN;
+    var tradeTs = Number(q["200007"]);
+
+    var cls = chg > 0 ? "is-up" : chg < 0 ? "is-down" : "is-flat";
+    var priceEl = document.getElementById("priceNow");
+    var chgEl = document.getElementById("priceChg");
+
+    if (priceEl) {
+      priceEl.textContent = fmtNum(price, 0);
+      priceEl.className = "price-now " + cls;
+      if (state.lastPrice != null && isFinite(price) && price !== state.lastPrice) {
+        var flashCls = price > state.lastPrice ? "flash-up" : "flash-down";
+        priceEl.classList.add(flashCls);
+        setTimeout(function() { priceEl.classList.remove(flashCls); }, 450);
+      }
+    }
+    state.lastPrice = price;
+
+    if (chgEl) {
+      var arrow = chg > 0 ? "▲ " : chg < 0 ? "▼ " : "— ";
+      var sign = pct > 0 ? "+" : "";
+      chgEl.textContent = arrow + fmtNum(Math.abs(chg), 0) + " (" + sign + (isFinite(pct) ? pct.toFixed(2) : "--") + "%)";
+      chgEl.className = "price-chg " + cls;
+    }
+
+    var tEl = document.getElementById("tradeTime");
+    if (tEl) tEl.textContent = tradeTs ? fmtTaipei(tradeTs, "mdhm") + ":" + fmtTaipei(tradeTs, "time").slice(6) : "--";
+
+    var setStat = function(id, text, c) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = text;
+      el.className = "stat-val" + (c ? " " + c : "");
+    };
+    setStat("stOpen", fmtNum(open, 0), colorClass(open, prev));
+    setStat("stHigh", fmtNum(high, 0), colorClass(high, prev));
+    setStat("stLow", fmtNum(low, 0), colorClass(low, prev));
+    setStat("stPrev", fmtNum(prev, 0), "");
+    setStat("stVol", fmtNum(vol, 0), "");
+    setStat("stBidAsk", (isFinite(bid) ? fmtNum(bid, 0) : "--") + " / " + (isFinite(ask) ? fmtNum(ask, 0) : "--"), "");
+
+    var arrowTitle = chg > 0 ? "▲" : chg < 0 ? "▼" : "";
+    if (isFinite(price)) {
+      document.title = fmtNum(price, 0) + " " + arrowTitle + fmtNum(Math.abs(chg), 0) + " 台指夜盤";
+    }
+
+    // Merge real-time tick price into rightmost bar so chart moves on every 2s poll
+    if (isFinite(price) && state.bars.length && prefs.mode !== "D") {
+      var lastBar = state.bars[state.bars.length - 1];
+      if (tradeTs && lastBar && tradeTs >= lastBar.t) {
+        var bucketSec = prefs.mode === "15m" ? 900 : prefs.mode === "5m" ? 300 : 60;
+        var curBucket = Math.floor(tradeTs / bucketSec) * bucketSec;
+        if (curBucket === lastBar.t) {
+          lastBar.c = price;
+          if (price > lastBar.h) lastBar.h = price;
+          if (price < lastBar.l) lastBar.l = price;
+          drawChart();
+        } else if (curBucket > lastBar.t && state.isLive) {
+          state.bars.push({
+            t: curBucket, o: price, h: price, l: price, c: price, v: 0,
+            vwap: lastBar.vwap || price
+          });
+          drawChart();
+        }
+      }
+    }
+  }
+
+  function aggregateBars(bars, secPerBar) {
+    if (!bars.length) return [];
+    var out = [];
+    var cur = null;
+    for (var i = 0; i < bars.length; i++) {
+      var b = bars[i];
+      var bt = Math.floor(b.t / secPerBar) * secPerBar;
+      if (!cur || cur.t !== bt) {
+        cur = { t: bt, o: b.o, h: b.h, l: b.l, c: b.c, v: b.v || 0, vwap: b.vwap };
+        out.push(cur);
+      } else {
+        if (b.h > cur.h) cur.h = b.h;
+        if (b.l < cur.l) cur.l = b.l;
+        cur.c = b.c;
+        cur.v += (b.v || 0);
+        if (b.vwap != null) cur.vwap = b.vwap;
+      }
+    }
+    return out;
+  }
+
+  function parseHistory(d, mode) {
+    var n = (d && Array.isArray(d.t)) ? d.t.length : 0;
+    var raw = [];
+    for (var i = 0; i < n; i++) {
+      var c = Number(d.c[i]);
+      if (!isFinite(c)) continue;
+      raw.push({
+        t: Number(d.t[i]),
+        o: Number(d.o[i]),
+        h: Number(d.h[i]),
+        l: Number(d.l[i]),
+        c: c,
+        v: Number(d.v[i]) || 0,
+        vwap: d.vwap && d.vwap[i] != null ? Number(d.vwap[i]) : null
+      });
+    }
+    raw.sort(function(a, b) { return a.t - b.t; });
+    if (mode === "15m") return aggregateBars(raw, 900);
+    if (mode === "1m" && raw.length > 160) return raw.slice(raw.length - 160);
+    if (mode === "D" && raw.length > 90) return raw.slice(raw.length - 90);
+    return raw;
+  }
+
+  function calcMA(bars, period) {
+    var out = new Array(bars.length);
+    var sum = 0;
+    for (var i = 0; i < bars.length; i++) {
+      sum += bars[i].c;
+      if (i >= period) sum -= bars[i - period].c;
+      out[i] = i >= period - 1 ? sum / period : null;
+    }
+    return out;
+  }
+
+  function fetchQuote() {
+    if (state.quoteBusy) return Promise.resolve();
+    state.quoteBusy = true;
+    return fetch(QUOTE_URL, { cache: "no-store" })
+      .then(function(r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function(j) {
+        var q = j && j.data && j.data[0];
+        if (q) {
+          state.quote = q;
+          if (Array.isArray(q["800003"]) && q["800003"].length) state.sessions = q["800003"];
+          state.lastQuoteAt = Date.now();
+          updateSessionBadge();
+          renderQuote(q);
+          var syncEl = document.getElementById("syncInfo");
+          if (syncEl) syncEl.textContent = "更新於 " + fmtTaipei(Math.floor(Date.now() / 1000), "time");
+        }
+      })
+      .catch(function() {
+        var syncEl = document.getElementById("syncInfo");
+        if (syncEl) syncEl.textContent = "連線重試中…";
+      })
+      .finally(function() {
+        state.quoteBusy = false;
+        scheduleNextPolls();
+      });
+  }
+
+  function fetchChart(showLoading) {
+    if (state.chartBusy) return Promise.resolve();
+    state.chartBusy = true;
+    var statusEl = document.getElementById("chartStatus");
+    if (showLoading && statusEl && !state.bars.length) {
+      statusEl.textContent = "載入即時走勢圖中…";
+      statusEl.classList.remove("hide");
+    }
+    var res = prefs.mode === "D" ? "D" : (prefs.mode === "5m" || prefs.mode === "15m") ? "5" : "1";
+    var url = "https://ws.api.cnyes.com/ws/api/v1/charting/history?symbol=" + encodeURIComponent(SYMBOL) + "&resolution=" + res + "&quote=1";
+    return fetch(url, { cache: "no-store" })
+      .then(function(r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function(j) {
+        var d = j && j.data;
+        if (!d || d.s !== "ok" || !d.t || !d.t.length) throw new Error("尚無走勢資料");
+        if (Array.isArray(d.session) && d.session.length) state.sessions = d.session;
+        if (d.quote && !state.quote) {
+          state.quote = d.quote;
+          renderQuote(d.quote);
+        }
+        state.bars = parseHistory(d, prefs.mode);
+        state.lastChartAt = Date.now();
+        updateSessionBadge();
+        if (statusEl) statusEl.classList.add("hide");
+        drawChart();
+        updateInspectBar();
+      })
+      .catch(function(err) {
+        if (statusEl && !state.bars.length) {
+          statusEl.textContent = "暫時無法取得走勢資料（" + (err && err.message ? err.message : "網路異常") + "），請按「立即更新」重試";
+          statusEl.classList.remove("hide");
+        }
+      })
+      .finally(function() {
+        state.chartBusy = false;
+        scheduleNextPolls();
+      });
+  }
+
+  function scheduleNextPolls() {
+    clearTimeout(state.quoteTimer);
+    clearTimeout(state.chartTimer);
+    if (document.hidden) return;
+    var quoteMs = state.isLive ? 2000 : 12000;
+    var chartMs = state.isLive ? 6000 : 30000;
+    state.quoteTimer = setTimeout(fetchQuote, quoteMs);
+    state.chartTimer = setTimeout(function() { fetchChart(false); }, chartMs);
+  }
+
+  function cssVar(name) {
+    return getComputedStyle(document.body).getPropertyValue(name).trim();
+  }
+
+  function updateInspectBar() {
+    var el = document.getElementById("inspectBar");
+    if (!el) return;
+    var bars = state.bars;
+    if (!bars.length) {
+      el.textContent = "載入中…";
+      return;
+    }
+    var idx = state.hoverIdx >= 0 && state.hoverIdx < bars.length ? state.hoverIdx : bars.length - 1;
+    var b = bars[idx];
+    var prev = state.quote && isFinite(Number(state.quote["21"])) ? Number(state.quote["21"]) : null;
+    var isDaily = prefs.mode === "D";
+    var timeTxt = isDaily ? fmtTaipei(b.t, "ymd") : fmtTaipei(b.t, "mdhm");
+    var ref = isDaily ? (idx > 0 ? bars[idx - 1].c : b.o) : prev;
+    var diff = ref != null ? b.c - ref : null;
+    var cls = diff > 0 ? "is-up" : diff < 0 ? "is-down" : "";
+    var diffTxt = diff != null ? ((diff > 0 ? "+" : "") + fmtNum(diff, 0)) : "";
+
+    if (prefs.mode === "intraday") {
+      el.innerHTML =
+        '<span>時間 <b>' + timeTxt + '</b></span>' +
+        '<span>價 <b class="' + cls + '">' + fmtNum(b.c, 0) + (diffTxt ? ' (' + diffTxt + ')' : '') + '</b></span>' +
+        (b.vwap ? '<span>均價 <b style="color:var(--vwap)">' + fmtNum(b.vwap, 1) + '</b></span>' : '') +
+        '<span>量 <b>' + fmtNum(b.v, 0) + '</b></span>';
+    } else {
+      el.innerHTML =
+        '<span>時間 <b>' + timeTxt + '</b></span>' +
+        '<span>開 <b>' + fmtNum(b.o, 0) + '</b></span>' +
+        '<span>高 <b class="is-up">' + fmtNum(b.h, 0) + '</b></span>' +
+        '<span>低 <b class="is-down">' + fmtNum(b.l, 0) + '</b></span>' +
+        '<span>收 <b class="' + cls + '">' + fmtNum(b.c, 0) + (diffTxt ? ' (' + diffTxt + ')' : '') + '</b></span>' +
+        '<span>量 <b>' + fmtNum(b.v, 0) + '</b></span>';
+    }
+  }
+
+  function drawChart() {
+    var wrap = document.getElementById("canvasWrap");
+    var canvas = document.getElementById("txfCanvas");
+    if (!wrap || !canvas) return;
+    var bars = state.bars;
+    var rect = wrap.getBoundingClientRect();
+    var W = Math.max(300, Math.floor(rect.width));
+    var H = Math.max(260, Math.floor(rect.height));
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (canvas.width !== Math.floor(W * dpr) || canvas.height !== Math.floor(H * dpr)) {
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+    }
+    var ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    var cBg = cssVar("--card") || "#fffdf8";
+    var cInk = cssVar("--ink") || "#2f2922";
+    var cSub = cssVar("--sub") || "#6f6455";
+    var cUp = cssVar("--up") || "#d93025";
+    var cDown = cssVar("--down") || "#137333";
+    var cVwap = cssVar("--vwap") || "#d97706";
+    var cGrid = cssVar("--grid") || "rgba(120,104,82,.15)";
+    var cCross = cssVar("--cross") || "rgba(60,50,38,.45)";
+
+    ctx.fillStyle = cBg;
+    ctx.fillRect(0, 0, W, H);
+    if (!bars.length) return;
+
+    var padL = 10, padR = 68, padT = 16, padB = 26;
+    var plotW = W - padL - padR;
+    var volH = Math.max(46, Math.floor((H - padT - padB) * 0.21));
+    var gapH = 10;
+    var priceH = H - padT - padB - volH - gapH;
+    var volTop = padT + priceH + gapH;
+
+    var isDaily = prefs.mode === "D";
+    var isIntraday = prefs.mode === "intraday";
+    var prev = (!isDaily && state.quote && isFinite(Number(state.quote["21"]))) ? Number(state.quote["21"]) : null;
+
+    var minP = Infinity, maxP = -Infinity, maxV = 1;
+    for (var i = 0; i < bars.length; i++) {
+      var b = bars[i];
+      var hi = isIntraday ? Math.max(b.c, b.vwap || b.c) : b.h;
+      var lo = isIntraday ? Math.min(b.c, b.vwap || b.c) : b.l;
+      if (hi > maxP) maxP = hi;
+      if (lo < minP) minP = lo;
+      if (b.v > maxV) maxV = b.v;
+    }
+    if (prev != null) {
+      if (prev > maxP) maxP = prev;
+      if (prev < minP) minP = prev;
+    }
+    if (maxP === minP) { maxP += 20; minP -= 20; }
+    var span = maxP - minP;
+    maxP += span * 0.08;
+    minP -= span * 0.08;
+
+    var slots = isIntraday ? Math.max(bars.length, 30) : Math.max(bars.length, 12);
+    var stepX = plotW / slots;
+    var xOf = function(idx) {
+      return isIntraday
+        ? padL + (bars.length === 1 ? plotW * 0.1 : (idx / Math.max(slots - 1, 1)) * plotW)
+        : padL + (idx + 0.5) * stepX;
+    };
+    var yOf = function(p) {
+      return padT + ((maxP - p) / (maxP - minP)) * priceH;
+    };
+
+    // Horizontal price grid + right labels
+    ctx.font = '700 12px ui-monospace, Consolas, "PingFang TC", sans-serif';
+    ctx.textBaseline = "middle";
+    var gridRows = 5;
+    for (var g = 0; g <= gridRows; g++) {
+      var gy = padT + (priceH * g) / gridRows;
+      var gp = maxP - ((maxP - minP) * g) / gridRows;
+      ctx.strokeStyle = cGrid;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padL, Math.round(gy) + 0.5);
+      ctx.lineTo(W - padR, Math.round(gy) + 0.5);
+      ctx.stroke();
+
+      ctx.fillStyle = cSub;
+      ctx.textAlign = "left";
+      ctx.fillText(fmtNum(Math.round(gp), 0), W - padR + 6, gy);
+    }
+
+    // Vertical time grid + bottom labels
+    var xLabelCount = W < 500 ? 4 : 6;
+    var stepIdx = Math.max(1, Math.floor((bars.length - 1) / xLabelCount));
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+    for (var xi = 0; xi < bars.length; xi += stepIdx) {
+      var vx = xOf(xi);
+      ctx.strokeStyle = cGrid;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(Math.round(vx) + 0.5, padT);
+      ctx.lineTo(Math.round(vx) + 0.5, H - padB);
+      ctx.stroke();
+
+      ctx.fillStyle = cSub;
+      var lbl = isDaily ? fmtTaipei(bars[xi].t, "md") : fmtTaipei(bars[xi].t, "hm");
+      ctx.fillText(lbl, Math.min(Math.max(vx, padL + 20), W - padR - 20), H - padB + 6);
+    }
+
+    // Volume separator line
+    ctx.strokeStyle = cGrid;
+    ctx.beginPath();
+    ctx.moveTo(padL, volTop - 4.5);
+    ctx.lineTo(W - padR, volTop - 4.5);
+    ctx.stroke();
+
+    // Volume bars
+    var volW = Math.max(1.5, Math.min(10, stepX * 0.68));
+    for (var vi = 0; vi < bars.length; vi++) {
+      var vb = bars[vi];
+      var vh = (vb.v / maxV) * (volH - 4);
+      var bx = xOf(vi) - volW / 2;
+      var upVol = isIntraday
+        ? (vi === 0 ? (prev == null || vb.c >= prev) : vb.c >= bars[vi - 1].c)
+        : (vb.c >= vb.o);
+      ctx.fillStyle = upVol ? cUp : cDown;
+      ctx.globalAlpha = 0.5;
+      ctx.fillRect(bx, volTop + volH - vh, volW, Math.max(1, vh));
+    }
+    ctx.globalAlpha = 1;
+
+    // PrevClose dashed reference line
+    if (prev != null && prev >= minP && prev <= maxP) {
+      var py = yOf(prev);
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = cSub;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(padL, Math.round(py) + 0.5);
+      ctx.lineTo(W - padR, Math.round(py) + 0.5);
+      ctx.stroke();
+      ctx.restore();
+
+      // Small prev close pill on right axis
+      ctx.fillStyle = cSub;
+      ctx.fillRect(W - padR + 2, py - 9, padR - 4, 18);
+      ctx.fillStyle = cBg;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(fmtNum(Math.round(prev), 0), W - padR + 6, py);
+    }
+
+    if (isIntraday) {
+      // Split red (above prev) / green (below prev) area & line using clip regions!
+      var refY = prev != null ? yOf(prev) : padT + priceH;
+
+      var strokePricePath = function(closeArea) {
+        ctx.beginPath();
+        for (var k = 0; k < bars.length; k++) {
+          var px = xOf(k), py2 = yOf(bars[k].c);
+          if (k === 0) ctx.moveTo(px, py2); else ctx.lineTo(px, py2);
+        }
+        if (closeArea) {
+          ctx.lineTo(xOf(bars.length - 1), refY);
+          ctx.lineTo(xOf(0), refY);
+          ctx.closePath();
+        }
+      };
+
+      // Above prevClose (RED)
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(padL, padT, plotW, Math.max(0, refY - padT));
+      ctx.clip();
+      strokePricePath(true);
+      var gradUp = ctx.createLinearGradient(0, padT, 0, refY);
+      gradUp.addColorStop(0, "rgba(217,48,37,0.28)");
+      gradUp.addColorStop(1, "rgba(217,48,37,0.03)");
+      ctx.fillStyle = gradUp;
+      ctx.fill();
+      strokePricePath(false);
+      ctx.strokeStyle = cUp;
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+      ctx.restore();
+
+      // Below prevClose (GREEN)
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(padL, refY, plotW, Math.max(0, padT + priceH - refY));
+      ctx.clip();
+      strokePricePath(true);
+      var gradDn = ctx.createLinearGradient(0, refY, 0, padT + priceH);
+      gradDn.addColorStop(0, "rgba(19,115,51,0.04)");
+      gradDn.addColorStop(1, "rgba(19,115,51,0.28)");
+      ctx.fillStyle = gradDn;
+      ctx.fill();
+      strokePricePath(false);
+      ctx.strokeStyle = cDown;
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+      ctx.restore();
+
+      // VWAP orange line
+      ctx.beginPath();
+      var started = false;
+      for (var w = 0; w < bars.length; w++) {
+        if (bars[w].vwap == null || !isFinite(bars[w].vwap)) continue;
+        var wx = xOf(w), wy = yOf(bars[w].vwap);
+        if (!started) { ctx.moveTo(wx, wy); started = true; } else ctx.lineTo(wx, wy);
+      }
+      if (started) {
+        ctx.strokeStyle = cVwap;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      }
+    } else {
+      // Candlestick K-line
+      var cw = Math.max(2, Math.min(12, stepX * 0.68));
+      for (var ci = 0; ci < bars.length; ci++) {
+        var kb = bars[ci];
+        var cx = xOf(ci);
+        var yo = yOf(kb.o), yc = yOf(kb.c), yh = yOf(kb.h), yl = yOf(kb.l);
+        var isUp = kb.c >= kb.o;
+        ctx.strokeStyle = isUp ? cUp : cDown;
+        ctx.fillStyle = isUp ? cUp : cDown;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(Math.round(cx) + 0.5, yh);
+        ctx.lineTo(Math.round(cx) + 0.5, yl);
+        ctx.stroke();
+        var topY = Math.min(yo, yc);
+        var bodyH = Math.max(1.5, Math.abs(yc - yo));
+        ctx.fillRect(cx - cw / 2, topY, cw, bodyH);
+      }
+
+      // Overlay VWAP for intraday K-lines, or MA5/MA20 for Daily K
+      if (!isDaily) {
+        ctx.beginPath();
+        var st2 = false;
+        for (var w2 = 0; w2 < bars.length; w2++) {
+          if (bars[w2].vwap == null || !isFinite(bars[w2].vwap)) continue;
+          var wx2 = xOf(w2), wy2 = yOf(bars[w2].vwap);
+          if (!st2) { ctx.moveTo(wx2, wy2); st2 = true; } else ctx.lineTo(wx2, wy2);
+        }
+        if (st2) { ctx.strokeStyle = cVwap; ctx.lineWidth = 1.5; ctx.stroke(); }
+      } else {
+        var drawMA = function(arr, color) {
+          ctx.beginPath();
+          var stM = false;
+          for (var m = 0; m < arr.length; m++) {
+            if (arr[m] == null) continue;
+            var mx = xOf(m), my = yOf(arr[m]);
+            if (!stM) { ctx.moveTo(mx, my); stM = true; } else ctx.lineTo(mx, my);
+          }
+          if (stM) { ctx.strokeStyle = color; ctx.lineWidth = 1.5; ctx.stroke(); }
+        };
+        drawMA(calcMA(bars, 5), cVwap);
+        drawMA(calcMA(bars, 20), "#3b82f6");
+      }
+    }
+
+    // Latest price badge on right axis
+    var lastB = bars[bars.length - 1];
+    var lastY = yOf(lastB.c);
+    var lastColor = prev != null ? (lastB.c > prev ? cUp : lastB.c < prev ? cDown : cSub) : (lastB.c >= lastB.o ? cUp : cDown);
+    ctx.save();
+    ctx.setLineDash([2, 3]);
+    ctx.strokeStyle = lastColor;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(padL, Math.round(lastY) + 0.5);
+    ctx.lineTo(W - padR, Math.round(lastY) + 0.5);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = lastColor;
+    ctx.fillRect(W - padR + 2, lastY - 10, padR - 4, 20);
+    ctx.fillStyle = "#ffffff";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText(fmtNum(Math.round(lastB.c), 0), W - padR + 6, lastY);
+
+    // Crosshair when hovering/touching
+    if (state.hoverIdx >= 0 && state.hoverIdx < bars.length) {
+      var hb = bars[state.hoverIdx];
+      var hx = xOf(state.hoverIdx);
+      var hy = yOf(hb.c);
+      ctx.save();
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = cCross;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(Math.round(hx) + 0.5, padT);
+      ctx.lineTo(Math.round(hx) + 0.5, H - padB);
+      ctx.moveTo(padL, Math.round(hy) + 0.5);
+      ctx.lineTo(W - padR, Math.round(hy) + 0.5);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.beginPath();
+      ctx.arc(hx, hy, 4, 0, Math.PI * 2);
+      ctx.fillStyle = cInk;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = cBg;
+      ctx.stroke();
+    }
+
+    // Store geometry for pointer hit-test
+    canvas._geom = { padL: padL, plotW: plotW, slots: slots, isIntraday: isIntraday, count: bars.length };
+  }
+
+  function handlePointer(clientX) {
+    var canvas = document.getElementById("txfCanvas");
+    if (!canvas || !canvas._geom || !state.bars.length) return;
+    var g = canvas._geom;
+    var rect = canvas.getBoundingClientRect();
+    var x = clientX - rect.left - g.padL;
+    var idx;
+    if (g.isIntraday) {
+      idx = Math.round((x / g.plotW) * Math.max(g.slots - 1, 1));
+    } else {
+      idx = Math.floor((x / g.plotW) * g.slots);
+    }
+    idx = Math.max(0, Math.min(g.count - 1, idx));
+    if (idx !== state.hoverIdx) {
+      state.hoverIdx = idx;
+      drawChart();
+      updateInspectBar();
+    }
+  }
+
+  var canvasEl = document.getElementById("txfCanvas");
+  canvasEl.addEventListener("mousemove", function(e) { handlePointer(e.clientX); });
+  canvasEl.addEventListener("mouseleave", function() {
+    if (state.hoverIdx !== -1) { state.hoverIdx = -1; drawChart(); updateInspectBar(); }
+  });
+  canvasEl.addEventListener("touchstart", function(e) {
+    if (e.touches && e.touches[0]) handlePointer(e.touches[0].clientX);
+  }, { passive: true });
+  canvasEl.addEventListener("touchmove", function(e) {
+    if (e.touches && e.touches[0]) handlePointer(e.touches[0].clientX);
+  }, { passive: true });
+  canvasEl.addEventListener("touchend", function() {
+    state.hoverIdx = -1; drawChart(); updateInspectBar();
   });
 
-  document.getElementById("intGroup").addEventListener("click", function(e) {
-    var b = e.target.closest(".int-btn");
+  document.getElementById("modeGroup").addEventListener("click", function(e) {
+    var b = e.target.closest(".mode-btn");
     if (!b) return;
-    prefs.interval = b.getAttribute("data-int");
+    var m = b.getAttribute("data-mode");
+    if (m === prefs.mode) return;
+    prefs.mode = m;
+    state.hoverIdx = -1;
     savePrefs();
-    syncActiveButtons();
-    renderWidgets();
+    syncModeButtons();
+    fetchChart(true);
   });
 
   document.getElementById("btnTheme").addEventListener("click", function() {
     prefs.theme = prefs.theme === "dark" ? "light" : "dark";
     savePrefs();
     applyTheme();
-    renderWidgets();
   });
 
   document.getElementById("btnReload").addEventListener("click", function() {
-    renderWidgets();
+    fetchQuote();
+    fetchChart(true);
   });
 
+  document.addEventListener("visibilitychange", function() {
+    if (!document.hidden) {
+      fetchQuote();
+      fetchChart(false);
+    } else {
+      clearTimeout(state.quoteTimer);
+      clearTimeout(state.chartTimer);
+    }
+  });
+
+  var resizeTimer = null;
+  window.addEventListener("resize", function() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(drawChart, 80);
+  });
+  if (typeof ResizeObserver === "function") {
+    var wrapEl = document.getElementById("canvasWrap");
+    if (wrapEl) {
+      new ResizeObserver(function() {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(drawChart, 30);
+      }).observe(wrapEl);
+    }
+  }
+
   applyTheme();
-  syncActiveButtons();
-  renderWidgets();
-  updateSessionClock();
-  setInterval(updateSessionClock, 1000);
+  syncModeButtons();
+  updateSessionBadge();
+  setInterval(updateSessionBadge, 1000);
+  fetchQuote();
+  fetchChart(true);
 
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(function() {});
