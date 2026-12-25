@@ -1,6 +1,6 @@
 // 同網域的 App 共用快取空間：只清自己前綴的舊快取，不動其他 App
 const PREFIX = 'xian-txf-';
-const CACHE = 'xian-txf-v3';
+const CACHE = 'xian-txf-v4';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
