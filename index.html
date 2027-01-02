@@ -324,6 +324,7 @@ function xianSha256(input){
     <a class="xm-appbtn" href="https://soso20261213.github.io/pppchin16/" target="_blank" rel="noopener">五行部位</a>
     <a class="xm-appbtn" href="https://soso20261213.github.io/pppchin17/" target="_blank" rel="noopener">推背圖</a>
     <a class="xm-appbtn" href="https://soso20261213.github.io/pppchin18/" target="_blank" rel="noopener">擇日</a>
+    <a class="xm-appbtn" href="https://soso20261213.github.io/pppchin19/" target="_blank" rel="noopener">丸彈珠</a>
   </nav>
   <div class="xm-tablewrap" id="xm-sections"></div>
   <section id="xm-cangjie" aria-label="倉頡常用難字資料表"></section>
@@ -353,7 +354,8 @@ var CATS=[
 ["明媒正娶","https://soso20261213.github.io/pppchin15/","明媒正娶 媒人模擬 媒人 訂婚 結婚 迎娶 聘禮 回禮 三金 吉祥話 流程 模擬"],
 ["五行部位","https://soso20261213.github.io/pppchin16/","五行 五行部位 相生 相剋 木剋土 情緒 情志 怒傷肝 喜傷心 以悲勝怒 臟腑 養生"],
 ["推背圖","https://soso20261213.github.io/pppchin17/","推背圖 六十象 金聖歎 預言 拆字 易經 卦象 原文 白話 歷史 占象"],
-["擇日","https://soso20261213.github.io/pppchin18/","擇日 通書 黃道吉日 農民曆 嫁娶 入宅 動土 坐山 羅盤 二十四山 生肖 吉時 吉課單"]
+["擇日","https://soso20261213.github.io/pppchin18/","擇日 通書 黃道吉日 農民曆 嫁娶 入宅 動土 坐山 羅盤 二十四山 生肖 吉時 吉課單"],
+["丸彈珠","https://soso20261213.github.io/pppchin19/","丸彈珠 彈珠台 復古彈珠 夜市 遊戲 獎品 擋板 發射"]
 ]},
 {name:"影音娛樂",color:"#ffedae",bg:"#ecc95e",head:"#f7de90",links:[
 ["youtube","https://www.youtube.com/"],
@@ -661,7 +663,8 @@ var XM_APP_ICONS={
   "https://soso20261213.github.io/pppchin15/":"https://soso20261213.github.io/pppchin15/icon-192-v3.svg",
   "https://soso20261213.github.io/pppchin16/":"app-icons/16-pppchin16.png?v=1",
   "https://soso20261213.github.io/pppchin17/":"app-icons/17-pppchin17.png?v=2",
-  "https://soso20261213.github.io/pppchin18/":"app-icons/18-pppchin18.png?v=2"
+  "https://soso20261213.github.io/pppchin18/":"app-icons/18-pppchin18.png?v=2",
+  "https://soso20261213.github.io/pppchin19/":"https://soso20261213.github.io/pppchin19/icon.svg"
 };
 function renderAppBar(){
   var bar=document.getElementById("xm-appbar");
@@ -1220,7 +1223,7 @@ cjBuildSection();
 if(location.hash==="#cangjie"||location.hash==="#xm-cangjie")setTimeout(cjScrollTo,150);
 })();
 </script>
-<div class="xm-version">standalone132</div>
+<div class="xm-version">standalone133</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
